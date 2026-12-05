@@ -34,7 +34,7 @@ rise needed = (100 / (100 + from high) − 1) × 100
 
 **Indicators.** Two boxes above the chart add two common tools of chart readers. Like the averages, they describe the past and do not predict.
 
-*Bollinger bands*, John Bollinger's, are a grey band around the 20-day average (the dotted line), two standard deviations of the last 20 closes above and below it:
+*Bollinger bands*, John Bollinger's, are a gray band around the 20-day average (the dotted line), two standard deviations of the last 20 closes above and below it:
 
 ```
 middle(t) = average of the last 20 closes

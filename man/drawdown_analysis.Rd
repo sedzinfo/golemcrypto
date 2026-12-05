@@ -16,7 +16,7 @@ the high.}
 \value{
 \code{NULL} when there are fewer than 2 prices, or a list with:
 \describe{
-\item{coin, first_date, last_date, min_depth}{What was analysed.}
+\item{coin, first_date, last_date, min_depth}{What was analyzed.}
 \item{now}{\code{date} and \code{close} of the last day, \code{drawdown_pct}, \code{high_date}
 and \code{high_price} of the all-time high, \code{days_since_high}, and
 \code{rise_needed_pct} to get back to it. While the price is below the

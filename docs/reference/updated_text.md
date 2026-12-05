@@ -30,7 +30,7 @@ followed by `problem`, or `NULL` when there is no `time`.
 
 ``` r
 golemcrypto:::updated_text(Sys.time())
-#> [1] "Data: CoinMarketCap, updated 21:45"
+#> [1] "Data: CoinMarketCap, updated 18:22"
 golemcrypto:::updated_text(Sys.time(), "The market data cannot be downloaded right now.")
-#> [1] "Data: CoinMarketCap, updated 21:45. The market data cannot be downloaded right now."
+#> [1] "Data: CoinMarketCap, updated 18:22. The market data cannot be downloaded right now."
 ```

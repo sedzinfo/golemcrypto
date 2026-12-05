@@ -122,7 +122,7 @@ plot_timeseries <- function(history, mode = "light", averages = c(50, 200), show
   }
   price <- price %>%
     plotly::layout(
-      # on the left, as the legend is centred above the chart
+      # on the left, as the legend is centered above the chart
       title = list(text = unique(history$name), x = 0.01, xanchor = "left"),
       legend = list(orientation = "h", x = 0.5, xanchor = "center"),
       yaxis = list(title = "USD"),
@@ -323,7 +323,7 @@ plot_scales <- function(mode = "light") {
 #' @description Each box is sized by market cap and colored from red to green
 #' by the 24h price change. The color limits are the 5th and 95th percentiles
 #' of the changes, so a few outliers do not wash out the rest. Coins without
-#' 24h change are labelled n/a and colored white.
+#' 24h change are labeled n/a and colored white.
 #' @param listings The `data` of [get_listings()].
 #' @inheritParams plot_timeseries
 #' @return A plotly object.

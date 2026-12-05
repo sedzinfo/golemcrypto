@@ -24,7 +24,7 @@
   align-items: center;
 }
 
-/* without the padding, the text of the pickers has to be centred on its own */
+/* without the padding, the text of the pickers has to be centered on its own */
 .bootstrap-select > .dropdown-toggle .filter-option {
   display: flex;
   align-items: center;

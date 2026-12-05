@@ -133,58 +133,58 @@ year before the month or the last days, otherwise a list with
 btc <- get_history("Bitcoin (BTC)", as.Date("2013-04-29"))
 analysis <- volatility_analysis(btc)
 analysis$month$level
-#> [1] "normal"
+#> [1] "elevated"
 analysis$recent$days
-#>         date return_pct    garch_z one_in_days      volume volume_ratio volume_one_in_days
-#> 1 2026-11-20  -5.012517 -1.8067770   36.909810 60703101498     2.192394           23.23267
-#> 2 2026-11-21   2.202607  0.6915258    6.074621 58412154472     2.109652           20.58333
+#>         date return_pct   garch_z one_in_days       volume volume_ratio volume_one_in_days
+#> 1 2026-12-03  -10.37424 -4.486579    456.0607 137902486079     4.522770          470.60000
+#> 2 2026-12-04  -14.03047 -4.012970    329.5601  95890660337     3.071326           60.33333
 analysis$forecast$days
 #>         date    sigma      low   low_50   median  high_50     high
-#> 1 2026-11-22 3.051407 56790.60 59287.42 60118.42 60961.08 63641.25
-#> 2 2026-11-23 3.065145 55446.16 58872.21 60149.07 61440.97 65240.98
-#> 3 2026-11-24 3.078693 54479.37 58547.04 60161.03 61822.96 66458.90
-#> 4 2026-11-25 3.092053 53627.16 58313.16 60204.84 62172.71 67477.88
-#> 5 2026-11-26 3.105229 52894.42 58064.16 60242.91 62470.33 68548.48
-#> 6 2026-11-27 3.118226 52212.10 57877.77 60254.63 62732.29 69407.79
-#> 7 2026-11-28 3.131046 51595.69 57707.20 60284.22 62964.09 70244.95
+#> 1 2026-12-05 5.438211 41033.68 44284.26 45375.13 46492.88 50175.92
+#> 2 2026-12-06 5.432451 39437.26 43711.65 45368.67 47125.12 52286.35
+#> 3 2026-12-07 5.426735 38167.12 43274.94 45375.85 47612.98 54035.11
+#> 4 2026-12-08 5.421061 37223.59 42940.90 45415.57 48042.18 55783.55
+#> 5 2026-12-09 5.415430 36321.05 42645.06 45422.60 48409.78 57080.78
+#> 6 2026-12-10 5.409842 35512.57 42403.17 45452.35 48736.76 58297.62
+#> 7 2026-12-11 5.404296 34828.78 42178.68 45485.50 49058.41 59389.83
 volatility_text(analysis)
 #> $month
 #> $month$headline
-#> [1] "Volatility of the last 30 days: normal"
+#> [1] "Volatility of the last 30 days: elevated"
 #> 
 #> $month$points
-#> [1] "46.4% a year, against 44.3% in the year before and a median of 55.7% for all 30-day periods since 2013: the 34th percentile."             
-#> [2] "No significant difference from the year before (variance ratio 1.10, p = 0.34 and 0.48)."                                                 
-#> [3] "The largest day, 14 Nov (−6.04%), was 2.7 standard deviations of the year before: common, as days that large come about 8.6 times a year."
-#> [4] "The return of the 30 days, −26.1%, is in the 5th percentile of all 30-day periods: one of the most extreme months."                       
+#> [1] "72.1% a year, against 44.1% in the year before and a median of 55.7% for all 30-day periods since 2013: the 72nd percentile."                                                             
+#> [2] "Its variance is 2.7 times that of the year before (F test p = 0.000013), but the robust Fligner test finds no difference (p = 0.068): a few very large days, not a rougher month overall."
+#> [3] "The largest day, 4 Dec (−14.03%), was 6.5 standard deviations of the year before: rare, as days that large come about once every 4.2 years."                                              
+#> [4] "The return of the 30 days, −43.6%, is in the 0th percentile of all 30-day periods: one of the most extreme months."                                                                       
 #> 
 #> 
 #> $recent
 #> $recent$headline
-#> [1] "Last 2 days: −2.9% together, a normal fall"
+#> [1] "Last 2 days: −22.9% together, a rare fall"
 #> 
 #> $recent$points
-#> [1] "Day by day: 20 Nov −5.01%, 21 Nov +2.20%."                                                                                                                                                                     
-#> [2] "Since 2013, 2-day moves this large came about 67 times a year (the 18th percentile)."                                                                                                                          
-#> [3] "Against the volatility of the year before, the move is −0.9 standard deviations, which came about 41 times a year."                                                                                            
-#> [4] "A GARCH model fitted to the 4 years before saw −1.8 and +0.7 standard deviations (−0.7 together), given the volatility it expected: about 1 in 6 days. The days went opposite ways, so they partly cancel out."
-#> [5] "The most extreme single day, 20 Nov (−5.01%), was −1.8 standard deviations: an unusual fall, about 1 in 37 days (about 9.9 times a year)."                                                                     
-#> [6] "Volume: 20 Nov $60.7bn and 21 Nov $58.4bn, 2.2 and 2.1 times the median of the 30 days before; 20 Nov is normal for the coin, as volume that far above its month came about 16 times a year."                  
+#> [1] "Day by day: 3 Dec −10.37%, 4 Dec −14.03%."                                                                                                                                                    
+#> [2] "Since 2013, 2-day moves this large came about once every 1.4 years (the 0th percentile)."                                                                                                     
+#> [3] "Against the volatility of the year before, the move is −8.0 standard deviations, which came about once every 12.6 years."                                                                     
+#> [4] "A GARCH model fitted to the 4 years before saw −4.5 and −4.0 standard deviations (−5.8 together), given the volatility it expected: about 1 in 977 days."                                     
+#> [5] "The most extreme single day, 3 Dec (−10.37%), was −4.5 standard deviations: a rare fall, about 1 in 456 days (about once every 1.2 years)."                                                   
+#> [6] "Volume: 3 Dec $137.9bn and 4 Dec $95.9bn, 4.5 and 3.1 times the median of the 30 days before; 3 Dec is rare for the coin, as volume that far above its month came about once every 1.3 years."
 #> 
 #> 
 #> $forecast
 #> $forecast$headline
-#> [1] "Expected move on 22 Nov (95% range): −5.5% to +5.9%"
+#> [1] "Expected move on 5 Dec (95% range): −9.5% to +10.6%"
 #> 
 #> $forecast$points
-#> [1] "Over the next 7 days, to 28 Nov (95% range): −14.1% to +16.9%, a close between $51,596 and $70,245."                                               
-#> [2] "The model expects the volatility on 22 Nov to be 28% below its long-run level of the last 4 years: it should rise towards it, half-way in 73 days."
-#> [3] "Value at risk: on 1 day in 20, the loss on 22 Nov would exceed 4.1%, and average 6.5% on those days (the 95% VaR and expected shortfall)."         
-#> [4] "In the last year, the worst 5% of days lost at least 3.5%, and 5.2% on average."                                                                   
-#> [5] "Check: losses beyond the model's daily VaR came on 18 of the last 365 days (4.9%), in line with the 5% expected (Kupiec test p = 0.95)."           
+#> [1] "Over the next 7 days, to 11 Dec (95% range): −23.2% to +30.9%, a close between $34,829 and $59,390."                                      
+#> [2] "The model expects the volatility on 5 Dec to be 15% above its long-run level of the last 4 years: it should ease, half-way in 81 days."   
+#> [3] "Value at risk: on 1 day in 20, the loss on 5 Dec would exceed 7.1%, and average 11.2% on those days (the 95% VaR and expected shortfall)."
+#> [4] "In the last year, the worst 5% of days lost at least 3.6%, and 6.0% on average."                                                          
+#> [5] "Check: losses beyond the model's daily VaR came on 19 of the last 365 days (5.2%), in line with the 5% expected (Kupiec test p = 0.86)."  
 #> 
 #> 
 # the volatility of the last week, and the move of the last day
 volatility_text(volatility_analysis(btc, month_days = 7, recent_days = 1))$month$headline
-#> [1] "Volatility of the last 7 days: normal"
+#> [1] "Volatility of the last 7 days: high"
 ```

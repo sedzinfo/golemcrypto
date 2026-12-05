@@ -53,7 +53,7 @@ mod_volatility_ui <- function(id) {
 #
 ##########################################################################################
 #' @title Volatility module - server
-#' @description Analyses the price history of the coin selected in the
+#' @description Analyzes the price history of the coin selected in the
 #' Timeseries tab with [volatility_analysis()], with the days of the
 #' volatility window and of the recent move chosen above the chart, and
 #' shows it in words and as a chart. The CSV file, named like

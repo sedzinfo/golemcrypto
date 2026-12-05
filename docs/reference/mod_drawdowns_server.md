@@ -1,6 +1,6 @@
 # Drawdowns module - server
 
-Analyses the falls of the coin selected in the Timeseries tab from its
+Analyzes the falls of the coin selected in the Timeseries tab from its
 all-time high with
 [`drawdown_analysis()`](https://sedzinfo.github.io/golemcrypto/reference/drawdown_analysis.md),
 and shows them in words, as a chart and as a table. The CSV file, named

@@ -60,7 +60,7 @@ mod_seasonality_ui <- function(id) {
 #
 ##########################################################################################
 #' @title Seasonality module - server
-#' @description Analyses the returns of the coin selected in the Timeseries
+#' @description Analyzes the returns of the coin selected in the Timeseries
 #' tab by day of the week, week of the year, month or year of the halving
 #' cycle, or by a calendar effect, with [seasonality_analysis()], and shows
 #' them in words, as a chart

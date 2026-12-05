@@ -30,7 +30,7 @@ rolling_sum <- function(x, width) {
 #' @rdname rolling_sum
 #' @keywords internal
 rolling_sd <- function(x, width) {
-  # centred first, so the sums of squares stay small and exact enough
+  # centered first, so the sums of squares stay small and exact enough
   x <- x - mean(x)
   mean_x <- rolling_sum(x, width) / width
   variance <- (rolling_sum(x^2, width) - width * mean_x^2) / (width - 1)
