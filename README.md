@@ -135,7 +135,7 @@ The application will open in your default web browser. Any [`shiny::shinyApp()`]
 ![Monthly returns of Bitcoin by year](https://github.com/sedzinfo/golemcrypto/raw/main/screenshots/crypto5.png)
 
 ### Seasonality (dark mode)
-![Bitcoin's monthly returns by month since 2013, with the best and the worst month and a Kruskal-Wallis test of whether the differences could be chance](https://github.com/sedzinfo/golemcrypto/raw/main/screenshots/crypto8.png)
+![Bitcoin's monthly returns by month since 2013: the mean and median return of each month, and how often it rose](https://github.com/sedzinfo/golemcrypto/raw/main/screenshots/crypto8.png)
 
 ### Volatility
 ![Whether the volatility of Bitcoin's last 30 days and the move of its last 2 days are normal, and the forecast of its next 7 days with the value at risk, with pickers for the length of both windows, its 30-day volatility since 2013 and its last 90 days in GARCH standard deviations](https://github.com/sedzinfo/golemcrypto/raw/main/screenshots/crypto6.png)
