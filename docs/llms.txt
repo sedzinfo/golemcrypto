@@ -195,14 +195,12 @@ Monthly returns of Bitcoin by year
 
 ### Seasonality (dark mode)
 
-![Bitcoin’s monthly returns by month since 2013, with the best and the
-worst month and a Kruskal-Wallis test of whether the differences could
-be
-chance](https://github.com/sedzinfo/golemcrypto/raw/main/screenshots/crypto8.png)
+![Bitcoin’s monthly returns by month since 2013: the mean and median
+return of each month, and how often it
+rose](https://github.com/sedzinfo/golemcrypto/raw/main/screenshots/crypto8.png)
 
-Bitcoin’s monthly returns by month since 2013, with the best and the
-worst month and a Kruskal-Wallis test of whether the differences could
-be chance
+Bitcoin’s monthly returns by month since 2013: the mean and median
+return of each month, and how often it rose
 
 ### Volatility
 
