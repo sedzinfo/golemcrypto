@@ -59,7 +59,7 @@ app_meta <- list(
   url = "https://sedzinfo-golemcrypto.share.connect.posit.cloud/",
   title = "Crypto Time Series Analyzer",
   description = "Explore cryptocurrency prices since 2013 with interactive candlestick charts, the top 100 coins by market cap, returns, volatility and drawdowns.",
-  image = "https://raw.githubusercontent.com/sedzinfo/golemcrypto/main/screenshots/crypto1.png"
+  image = "https://raw.githubusercontent.com/sedzinfo/golemcrypto/main/man/figures/crypto1.png"
 )
 ##########################################################################################
 #

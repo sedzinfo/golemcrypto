@@ -117,31 +117,31 @@ The application will open in your default web browser. Any [`shiny::shinyApp()`]
 ## Screenshots
 
 ### Cryptocurrency Price Chart
-![Candlestick, volume and drawdown chart of Bitcoin since 2013, on a log scale](https://github.com/sedzinfo/golemcrypto/raw/main/screenshots/crypto1.png)
+![Candlestick, volume and drawdown chart of Bitcoin since 2013, on a log scale](man/figures/crypto1.png)
 
 ### Zoomed In
-![The last 3 months of Bitcoin, with the vertical axes fitted to the days in view](https://github.com/sedzinfo/golemcrypto/raw/main/screenshots/crypto9.png)
+![The last 3 months of Bitcoin, with the vertical axes fitted to the days in view](man/figures/crypto9.png)
 
 ### Top 100 Market Overview
-![Table of the top 100 coins with color-coded price changes](https://github.com/sedzinfo/golemcrypto/raw/main/screenshots/crypto2.png)
+![Table of the top 100 coins with color-coded price changes](man/figures/crypto2.png)
 
 ### Coin Comparison
-![Close prices of Bitcoin, Ethereum and Tether normalized to 100](https://github.com/sedzinfo/golemcrypto/raw/main/screenshots/crypto3.png)
+![Close prices of Bitcoin, Ethereum and Tether normalized to 100](man/figures/crypto3.png)
 
 ### Market Treemap (dark mode)
-![Treemap of the top 100 coins sized by market cap and colored by 24h change](https://github.com/sedzinfo/golemcrypto/raw/main/screenshots/crypto4.png)
+![Treemap of the top 100 coins sized by market cap and colored by 24h change](man/figures/crypto4.png)
 
 ### Returns Calendar (dark mode)
-![Monthly returns of Bitcoin by year](https://github.com/sedzinfo/golemcrypto/raw/main/screenshots/crypto5.png)
+![Monthly returns of Bitcoin by year](man/figures/crypto5.png)
 
 ### Seasonality (dark mode)
-![Bitcoin's monthly returns by month since 2013: the mean and median return of each month, and how often it rose](https://github.com/sedzinfo/golemcrypto/raw/main/screenshots/crypto8.png)
+![Bitcoin's monthly returns by month since 2013: the mean and median return of each month, and how often it rose](man/figures/crypto8.png)
 
 ### Volatility
-![Whether the volatility of Bitcoin's last 30 days and the move of its last 2 days are normal, and the forecast of its next 7 days with the value at risk, with pickers for the length of both windows, its 30-day volatility since 2013 and its last 90 days in GARCH standard deviations](https://github.com/sedzinfo/golemcrypto/raw/main/screenshots/crypto6.png)
+![Whether the volatility of Bitcoin's last 30 days and the move of its last 2 days are normal, and the forecast of its next 7 days with the value at risk, with pickers for the length of both windows, its 30-day volatility since 2013 and its last 90 days in GARCH standard deviations](man/figures/crypto6.png)
 
 ### Drawdowns
-![How far Bitcoin is below its all-time high and its 15 falls of 20% or more since 2013, on a log-scale price chart and a chart of the distance from the high](https://github.com/sedzinfo/golemcrypto/raw/main/screenshots/crypto7.png)
+![How far Bitcoin is below its all-time high and its 15 falls of 20% or more since 2013, on a log-scale price chart and a chart of the distance from the high](man/figures/crypto7.png)
 
 ## Using the Functions in R
 
