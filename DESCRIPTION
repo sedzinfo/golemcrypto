@@ -1,7 +1,7 @@
 Package: golemcrypto
 Title: Interactive Cryptocurrency Time Series and Market Data Explorer
 Version: 0.1.0
-Author: person("Dimitrios", "Zacharatos", , "dzacharatos@yahoo.com", role = c("aut", "cre"),
+Authors@R: person("Dimitrios", "Zacharatos", , "dzacharatos@yahoo.com", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0003-1789-8294"))
 Maintainer: Dimitrios Zacharatos <dzacharatos@yahoo.com>
 Description: A 'shiny' application for exploring cryptocurrency exchange rates.

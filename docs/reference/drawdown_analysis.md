@@ -79,10 +79,6 @@ drawdown_analysis(history, min_depth = 20)
 
 ``` r
 btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
-#> ❯ Scraping historical crypto data
-#> 
-#> ❯ Processing historical crypto data
-#> 
 analysis <- drawdown_analysis(history = btc)
 analysis$now$drawdown_pct
 #> [1] -65.51706
