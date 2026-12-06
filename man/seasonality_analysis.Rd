@@ -47,9 +47,9 @@ The calendar effects (\code{"turn"}, \code{"santa"} and \code{"half"}, see
 rest, for which the test is the same as a Wilcoxon rank-sum test.
 }
 \examples{
-btc <- get_history("Bitcoin (BTC)", as.Date("2013-04-29"))
-analysis <- seasonality_analysis(btc, "month")
+btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
+analysis <- seasonality_analysis(history = btc, period = "month")
 analysis$groups
 analysis$p_value
-seasonality_text(analysis)
+seasonality_text(analysis = analysis)
 }

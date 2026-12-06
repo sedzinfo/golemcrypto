@@ -24,6 +24,6 @@ follows the coin's volume as it grows over the years. Days without volume
 are left out, and a day needs volume on two thirds of the days before it.
 }
 \examples{
-golemcrypto:::volume_ratio(c(rep(100, 30), 300, 50), days = 30)
+golemcrypto:::volume_ratio(volume = c(rep(100, 30), 300, 50), days = 30)
 }
 \keyword{internal}

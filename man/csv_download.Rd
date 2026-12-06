@@ -25,7 +25,7 @@ the download fails and the app keeps running.
 \examples{
 \dontrun{
 # inside a module server, with downloadButton(ns("csv"), "CSV") in its UI:
-output$csv <- golemcrypto:::csv_download(reactive(head(mtcars)), "cars")
+output$csv <- golemcrypto:::csv_download(data = reactive(head(mtcars)), stem = "cars")
 }
 }
 \keyword{internal}

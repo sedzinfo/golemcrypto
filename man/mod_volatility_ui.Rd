@@ -21,7 +21,7 @@ window and the recent move are normal, and what the next days may bring.
 }
 \examples{
 \dontrun{
-shiny::fluidPage(golemcrypto:::mod_volatility_ui("volatility"))
+shiny::fluidPage(golemcrypto:::mod_volatility_ui(id = "volatility"))
 }
 }
 \keyword{internal}

@@ -23,7 +23,7 @@ with a dashed line at 50\%. Hover over a bar for all the numbers of its
 group.
 }
 \examples{
-btc <- get_history("Bitcoin (BTC)", as.Date("2013-04-29"))
-plot_seasonality(seasonality_analysis(btc, "month"))
-plot_seasonality(seasonality_analysis(btc, "day"), mode = "dark")
+btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
+plot_seasonality(analysis = seasonality_analysis(history = btc, period = "month"))
+plot_seasonality(analysis = seasonality_analysis(history = btc, period = "day"), mode = "dark")
 }

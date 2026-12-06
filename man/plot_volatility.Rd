@@ -32,6 +32,6 @@ half and of probability \code{level} (see \code{\link[=volatility_analysis]{vola
 GARCH model only the upper panel is drawn.
 }
 \examples{
-btc <- get_history("Bitcoin (BTC)", as.Date("2013-04-29"))
-plot_volatility(volatility_analysis(btc))
+btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
+plot_volatility(analysis = volatility_analysis(history = btc))
 }

@@ -22,6 +22,6 @@ likelihood ratio test of Kupiec (1995) compares the share of days with a
 loss beyond it with the share it promises, such as 5\%.
 }
 \examples{
-golemcrypto:::kupiec_test(c(18, 40), days = 365, p = 0.05)
+golemcrypto:::kupiec_test(exceedances = c(18, 40), days = 365, p = 0.05)
 }
 \keyword{internal}

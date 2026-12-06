@@ -13,8 +13,8 @@
 #' @examples
 #' \dontrun{
 #' coins <- get_coins()
-#' shiny::shinyApp(ui = app_ui(coins, get_listings()$data$name_symbol),
-#'                 server = app_server(coins))
+#' shiny::shinyApp(ui = app_ui(coins = coins, top_coins = get_listings()$data$name_symbol),
+#'                 server = app_server(coins = coins))
 #' }
 app_server <- function(coins) {
   function(input, output, session) {

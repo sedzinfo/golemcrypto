@@ -51,10 +51,10 @@ high. The Linear and Log buttons switch the axis of the prices; on the log
 axis equal distances are equal percentages, which suits the whole history.
 }
 \examples{
-btc <- get_history("Bitcoin (BTC)", as.Date("2013-04-29"))
-plot_timeseries(btc)
+btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
+plot_timeseries(history = btc)
 # shorter averages, and no drawdown chart
-plot_timeseries(btc, averages = c(20, 100), show_drawdown = FALSE)
+plot_timeseries(history = btc, averages = c(20, 100), show_drawdown = FALSE)
 # with the Bollinger bands and the RSI
-plot_timeseries(btc, bollinger = TRUE, show_rsi = TRUE)
+plot_timeseries(history = btc, bollinger = TRUE, show_rsi = TRUE)
 }

@@ -20,7 +20,8 @@ of its groups, however few the returns of the effect, and how the effect
 is defined.
 }
 \examples{
-btc <- get_history("Bitcoin (BTC)", as.Date("2013-04-29"))
-golemcrypto:::seasonality_groups_text(seasonality_analysis(btc, "month"))
+btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
+analysis <- seasonality_analysis(history = btc, period = "month")
+golemcrypto:::seasonality_groups_text(analysis = analysis)
 }
 \keyword{internal}

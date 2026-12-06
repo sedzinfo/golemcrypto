@@ -22,8 +22,8 @@ of its forecast, for the CSV button of the Volatility tab.
 }
 \examples{
 \dontrun{
-btc <- get_history("Bitcoin (BTC)", as.Date("2013-04-29"))
-utils::tail(golemcrypto:::volatility_csv(volatility_analysis(btc)), 10)
+btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
+utils::tail(golemcrypto:::volatility_csv(analysis = volatility_analysis(history = btc)), 10)
 }
 }
 \keyword{internal}

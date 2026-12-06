@@ -19,7 +19,7 @@ coins.
 }
 \examples{
 \dontrun{
-shiny::fluidPage(golemcrypto:::mod_top100_ui("top100"))
+shiny::fluidPage(golemcrypto:::mod_top100_ui(id = "top100"))
 }
 }
 \keyword{internal}

@@ -23,7 +23,7 @@ t - width + 1 to t, and the first \code{width - 1} days are \code{NA}. Computed 
 cumulative sums, so a long history takes no time.
 }
 \examples{
-golemcrypto:::rolling_sum(1:5, 2)
-golemcrypto:::rolling_sd(c(1, 3, 2, 5, 4), 3)
+golemcrypto:::rolling_sum(x = 1:5, width = 2)
+golemcrypto:::rolling_sd(x = c(1, 3, 2, 5, 4), width = 3)
 }
 \keyword{internal}

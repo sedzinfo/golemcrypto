@@ -19,6 +19,6 @@ day t holds the value of day t - days.
 Shift a vector later by some days
 }
 \examples{
-golemcrypto:::shift(1:5, 2)
+golemcrypto:::shift(x = 1:5, days = 2)
 }
 \keyword{internal}

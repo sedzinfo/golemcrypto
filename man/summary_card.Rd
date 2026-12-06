@@ -18,7 +18,7 @@ A card of the Volatility and Drawdowns tabs: a headline and
 a list of sentences.
 }
 \examples{
-golemcrypto:::summary_card(list(
+golemcrypto:::summary_card(part = list(
   headline = "Last 2 days: +1.0\% together, a normal rise",
   points = c("Day by day: 4 Nov +0.4\%, 5 Nov +0.6\%.", "...")
 ))

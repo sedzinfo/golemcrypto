@@ -15,7 +15,7 @@
 #'   timestamp = rep(as.Date("2024-01-01") + 0:2, 2),
 #'   close = c(10, 11, 12, 200, 180, 220)
 #' )
-#' normalize_prices(history)
+#' normalize_prices(history = history)
 normalize_prices <- function(history) {
   first_date <- as.Date(
     max(tapply(as.numeric(history$timestamp), history$name_symbol, min)),
@@ -47,7 +47,7 @@ normalize_prices <- function(history) {
 #'   timestamp = rep(as.Date("2024-01-01") + 0:2, 2),
 #'   close = c(10, 11, 12, 200, 180, 220)
 #' )
-#' relative_prices(normalize_prices(history), "Beta (B)")
+#' relative_prices(prices = normalize_prices(history = history), base = "Beta (B)")
 relative_prices <- function(prices, base) {
   if (!base %in% prices$name_symbol) stop("base must be one of the coins of prices", call. = FALSE)
   base_prices <- prices[prices$name_symbol == base, ]
@@ -80,7 +80,7 @@ relative_prices <- function(prices, base) {
 #'   timestamp = as.Date(c("2024-01-31", "2024-02-29", "2024-03-31")),
 #'   close = c(100, 110, 121)
 #' )
-#' monthly_returns(history)
+#' monthly_returns(history = history)
 monthly_returns <- function(history) {
   check_one_coin(history)
   month_close <- tapply(history$close, format(history$timestamp, "%Y-%m"), function(x) x[length(x)])
@@ -108,7 +108,7 @@ monthly_returns <- function(history) {
 #'   as for a coin younger than the average.
 #' @export
 #' @examples
-#' moving_average(c(1, 2, 3, 4, 5), days = 3)
+#' moving_average(close = c(1, 2, 3, 4, 5), days = 3)
 moving_average <- function(close, days) {
   if (days > length(close)) {
     return(rep(NA_real_, length(close)))
@@ -133,7 +133,7 @@ moving_average <- function(close, days) {
 #'   `lower`, `NA` for the first `days - 1` days.
 #' @export
 #' @examples
-#' bollinger_bands(c(10, 11, 12, 11, 10, 12, 14), days = 3)
+#' bollinger_bands(close = c(10, 11, 12, 11, 10, 12, 14), days = 3)
 bollinger_bands <- function(close, days = 20, width = 2) {
   middle <- moving_average(close, days)
   n <- length(close)
@@ -164,7 +164,7 @@ bollinger_bands <- function(close, days = 20, width = 2) {
 #'   days, 100 when the coin only rose and 50 when it did not move.
 #' @export
 #' @examples
-#' rsi(c(100, 101, 102, 101, 103, 104, 103, 105), days = 3)
+#' rsi(close = c(100, 101, 102, 101, 103, 104, 103, 105), days = 3)
 rsi <- function(close, days = 14) {
   n <- length(close)
   out <- rep(NA_real_, n)
@@ -198,7 +198,7 @@ rsi <- function(close, days = 14) {
 #' @return A numeric vector as long as `close`, from -100 to 0.
 #' @export
 #' @examples
-#' drawdown(c(100, 120, 90, 130, 65))
+#' drawdown(close = c(100, 120, 90, 130, 65))
 drawdown <- function(close) {
   (close / cummax(close) - 1) * 100
 }

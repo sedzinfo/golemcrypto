@@ -47,7 +47,7 @@ cycle_names <- c("Halving year", "Halving + 1", "Halving + 2", "Halving + 3")
 #' @return A list with the `start` and the `end` of the period of each date.
 #' @keywords internal
 #' @examples
-#' golemcrypto:::period_bounds(as.Date(c("2024-02-14", "2024-12-31")), "week")
+#' golemcrypto:::period_bounds(date = as.Date(c("2024-02-14", "2024-12-31")), period = "week")
 period_bounds <- function(date, period) {
   date <- as.Date(date)
   year <- as.POSIXlt(date)$year + 1900
@@ -83,7 +83,7 @@ period_bounds <- function(date, period) {
 #' @return Integers from 1 to 53.
 #' @keywords internal
 #' @examples
-#' golemcrypto:::iso_week(as.Date(c("2021-01-03", "2024-01-01", "2024-12-30")))
+#' golemcrypto:::iso_week(date = as.Date(c("2021-01-03", "2024-01-01", "2024-12-30")))
 iso_week <- function(date) {
   date <- as.Date(date)
   thursday <- date - (as.POSIXlt(date)$wday + 6) %% 7 + 3
@@ -107,7 +107,7 @@ iso_week <- function(date) {
 #' @keywords internal
 #' @examples
 #' days <- as.Date("2024-12-25") + 0:10
-#' data.frame(days, group = golemcrypto:::effect_days(days, "santa"))
+#' data.frame(days, group = golemcrypto:::effect_days(date = days, period = "santa"))
 effect_days <- function(date, period = c("turn", "santa")) {
   period <- match.arg(period)
   date <- as.Date(date)
@@ -156,8 +156,8 @@ effect_days <- function(date, period = c("turn", "santa")) {
 #'   timestamp = as.Date("2024-01-01") + 0:120,
 #'   close = 100 * cumprod(c(1, rep(1.002, 120)))
 #' )
-#' seasonal_returns(history, "month")
-#' head(seasonal_returns(history, "day"))
+#' seasonal_returns(history = history, period = "month")
+#' head(seasonal_returns(history = history, period = "day"))
 seasonal_returns <- function(history, period = c("day", "week", "month", "year", "turn", "santa", "half")) {
   period <- match.arg(period)
   check_one_coin(history)
@@ -234,11 +234,11 @@ seasonal_returns <- function(history, period = c("day", "week", "month", "year",
 #'   }
 #' @export
 #' @examples
-#' btc <- get_history("Bitcoin (BTC)", as.Date("2013-04-29"))
-#' analysis <- seasonality_analysis(btc, "month")
+#' btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
+#' analysis <- seasonality_analysis(history = btc, period = "month")
 #' analysis$groups
 #' analysis$p_value
-#' seasonality_text(analysis)
+#' seasonality_text(analysis = analysis)
 seasonality_analysis <- function(history, period = c("day", "week", "month", "year", "turn", "santa", "half")) {
   period <- match.arg(period)
   returns <- seasonal_returns(history, period)
@@ -309,8 +309,8 @@ group_line <- function(row, period) {
 #'   `points`, a character vector of sentences.
 #' @export
 #' @examples
-#' btc <- get_history("Bitcoin (BTC)", as.Date("2013-04-29"))
-#' seasonality_text(seasonality_analysis(btc, "day"))
+#' btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
+#' seasonality_text(analysis = seasonality_analysis(history = btc, period = "day"))
 seasonality_text <- function(analysis) {
   list(groups = seasonality_groups_text(analysis), chance = seasonality_chance_text(analysis))
 }
@@ -327,8 +327,9 @@ seasonality_text <- function(analysis) {
 #' @return A list with a `headline` and `points`.
 #' @keywords internal
 #' @examples
-#' btc <- get_history("Bitcoin (BTC)", as.Date("2013-04-29"))
-#' golemcrypto:::seasonality_groups_text(seasonality_analysis(btc, "month"))
+#' btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
+#' analysis <- seasonality_analysis(history = btc, period = "month")
+#' golemcrypto:::seasonality_groups_text(analysis = analysis)
 seasonality_groups_text <- function(analysis) {
   words <- seasonality_periods[[analysis$period]]
   digits <- return_digits(analysis$period)
@@ -393,8 +394,9 @@ seasonality_groups_text <- function(analysis) {
 #' @return A list with a `headline` and `points`.
 #' @keywords internal
 #' @examples
-#' btc <- get_history("Bitcoin (BTC)", as.Date("2013-04-29"))
-#' golemcrypto:::seasonality_chance_text(seasonality_analysis(btc, "month"))
+#' btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
+#' analysis <- seasonality_analysis(history = btc, period = "month")
+#' golemcrypto:::seasonality_chance_text(analysis = analysis)
 seasonality_chance_text <- function(analysis) {
   words <- seasonality_periods[[analysis$period]]
   groups <- analysis$groups
@@ -443,8 +445,8 @@ seasonality_chance_text <- function(analysis) {
 #'   group column named after the period, such as `month`.
 #' @keywords internal
 #' @examples
-#' btc <- get_history("Bitcoin (BTC)", as.Date("2013-04-29"))
-#' golemcrypto:::seasonality_csv(seasonality_analysis(btc, "month"))
+#' btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
+#' golemcrypto:::seasonality_csv(analysis = seasonality_analysis(history = btc, period = "month"))
 seasonality_csv <- function(analysis) {
   groups <- analysis$groups
   names(groups)[1] <- gsub(" ", "_", tolower(seasonality_periods[[analysis$period]]$group))

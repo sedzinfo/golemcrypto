@@ -52,12 +52,12 @@ average_colors <- c("#3b82f6", "#a855f7", "#14b8a6", "#eab308")
 #' @return A plotly object.
 #' @export
 #' @examples
-#' btc <- get_history("Bitcoin (BTC)", as.Date("2013-04-29"))
-#' plot_timeseries(btc)
+#' btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
+#' plot_timeseries(history = btc)
 #' # shorter averages, and no drawdown chart
-#' plot_timeseries(btc, averages = c(20, 100), show_drawdown = FALSE)
+#' plot_timeseries(history = btc, averages = c(20, 100), show_drawdown = FALSE)
 #' # with the Bollinger bands and the RSI
-#' plot_timeseries(btc, bollinger = TRUE, show_rsi = TRUE)
+#' plot_timeseries(history = btc, bollinger = TRUE, show_rsi = TRUE)
 plot_timeseries <- function(history, mode = "light", averages = c(50, 200), show_drawdown = TRUE,
                             bollinger = FALSE, show_rsi = FALSE) {
   check_one_coin(history)
@@ -219,10 +219,12 @@ plot_timeseries <- function(history, mode = "light", averages = c(50, 200), show
 #' @return A plotly object.
 #' @export
 #' @examples
-#' history <- get_history(c("Bitcoin (BTC)", "Ethereum (ETH)", "Solana (SOL)"))
-#' plot_compare(normalize_prices(history))
+#' history <- get_history(labels = c("Bitcoin (BTC)", "Ethereum (ETH)", "Solana (SOL)"))
+#' plot_compare(prices = normalize_prices(history = history))
 #' # against Bitcoin
-#' plot_compare(relative_prices(normalize_prices(history), "Bitcoin (BTC)"), base = "Bitcoin (BTC)")
+#' plot_compare(prices = relative_prices(prices = normalize_prices(history = history),
+#'                                       base = "Bitcoin (BTC)"),
+#'              base = "Bitcoin (BTC)")
 plot_compare <- function(prices, mode = "light", base = NULL) {
   title <- if (is.null(base)) {
     paste0("Normalized close (", min(prices$timestamp), " = 100)")
@@ -329,7 +331,7 @@ plot_scales <- function(mode = "light") {
 #' @return A plotly object.
 #' @export
 #' @examplesIf nzchar(Sys.getenv("COINMARKETCAP_APIKEY"))
-#' plot_treemap(get_listings()$data)
+#' plot_treemap(listings = get_listings()$data)
 plot_treemap <- function(listings, mode = "light") {
   top <- utils::head(listings, 100)
   market_cap <- top$USD_market_cap
@@ -376,8 +378,8 @@ plot_treemap <- function(listings, mode = "light") {
 #' @return A plotly object.
 #' @export
 #' @examples
-#' btc <- get_history("Bitcoin (BTC)", as.Date("2013-04-29"))
-#' plot_returns_calendar(monthly_returns(btc), "Bitcoin (BTC)")
+#' btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
+#' plot_returns_calendar(calendar = monthly_returns(history = btc), label = "Bitcoin (BTC)")
 plot_returns_calendar <- function(calendar, label = NULL, mode = "light") {
   limit <- unname(stats::quantile(abs(calendar), .95, na.rm = TRUE))
   plotly::plot_ly(
@@ -419,8 +421,8 @@ plot_returns_calendar <- function(calendar, label = NULL, mode = "light") {
 #' @return A plotly object.
 #' @export
 #' @examples
-#' btc <- get_history("Bitcoin (BTC)", as.Date("2013-04-29"))
-#' plot_volatility(volatility_analysis(btc))
+#' btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
+#' plot_volatility(analysis = volatility_analysis(history = btc))
 plot_volatility <- function(analysis, mode = "light", days = 90, context_days = 30) {
   series <- analysis$series
   month <- analysis$settings$month_days
@@ -495,10 +497,11 @@ plot_volatility <- function(analysis, mode = "light", days = 90, context_days = 
 #' @return A plotly object.
 #' @export
 #' @examples
-#' btc <- get_history("Bitcoin (BTC)", as.Date("2013-04-29"))
-#' plot_forecast(volatility_analysis(btc))
+#' btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
+#' plot_forecast(analysis = volatility_analysis(history = btc))
 #' # the next 14 days after the last 60 closes
-#' plot_forecast(volatility_analysis(btc, forecast_days = 14), context_days = 60)
+#' plot_forecast(analysis = volatility_analysis(history = btc, forecast_days = 14),
+#'               context_days = 60)
 plot_forecast <- function(analysis, mode = "light", context_days = 30) {
   if (is.null(analysis$forecast)) {
     stop("The analysis has no forecast, as the GARCH model could not be fitted: see volatility_analysis().", call. = FALSE)
@@ -557,8 +560,8 @@ plot_forecast <- function(analysis, mode = "light", context_days = 30) {
 #' @return A plotly object.
 #' @export
 #' @examples
-#' btc <- get_history("Bitcoin (BTC)", as.Date("2013-04-29"))
-#' plot_drawdowns(drawdown_analysis(btc))
+#' btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
+#' plot_drawdowns(analysis = drawdown_analysis(history = btc))
 plot_drawdowns <- function(analysis, mode = "light") {
   series <- analysis$series
   episodes <- analysis$episodes
@@ -654,8 +657,8 @@ plot_drawdowns <- function(analysis, mode = "light") {
 #' @return A DT datatable.
 #' @export
 #' @examples
-#' btc <- get_history("Bitcoin (BTC)", as.Date("2013-04-29"))
-#' drawdown_table(drawdown_analysis(btc))
+#' btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
+#' drawdown_table(analysis = drawdown_analysis(history = btc))
 drawdown_table <- function(analysis) {
   episodes <- analysis$episodes
   table <- data.frame(
@@ -719,9 +722,9 @@ drawdown_table <- function(analysis) {
 #' @return A plotly object.
 #' @export
 #' @examples
-#' btc <- get_history("Bitcoin (BTC)", as.Date("2013-04-29"))
-#' plot_seasonality(seasonality_analysis(btc, "month"))
-#' plot_seasonality(seasonality_analysis(btc, "day"), mode = "dark")
+#' btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
+#' plot_seasonality(analysis = seasonality_analysis(history = btc, period = "month"))
+#' plot_seasonality(analysis = seasonality_analysis(history = btc, period = "day"), mode = "dark")
 plot_seasonality <- function(analysis, mode = "light") {
   groups <- analysis$groups
   words <- seasonality_periods[[analysis$period]]
@@ -795,8 +798,8 @@ plot_seasonality <- function(analysis, mode = "light") {
 #' @return A DT datatable.
 #' @export
 #' @examples
-#' btc <- get_history("Bitcoin (BTC)", as.Date("2013-04-29"))
-#' seasonality_table(seasonality_analysis(btc, "month"))
+#' btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
+#' seasonality_table(analysis = seasonality_analysis(history = btc, period = "month"))
 seasonality_table <- function(analysis) {
   groups <- analysis$groups
   digits <- return_digits(analysis$period)
@@ -843,7 +846,7 @@ seasonality_table <- function(analysis) {
 #' @return A DT datatable.
 #' @export
 #' @examplesIf nzchar(Sys.getenv("COINMARKETCAP_APIKEY"))
-#' listings_table(get_listings()$data)
+#' listings_table(listings = get_listings()$data)
 listings_table <- function(listings) {
   names(listings) <- gsub("USD_|percent_", "", names(listings))
   listings <- data.frame(listings, check.names = FALSE)

@@ -18,6 +18,6 @@ The quantiles, in standard deviations.
 Quantile of the Student-t distribution scaled to a variance of 1
 }
 \examples{
-golemcrypto:::t_quantile(c(0.025, 0.975), nu = 4)
+golemcrypto:::t_quantile(p = c(0.025, 0.975), nu = 4)
 }
 \keyword{internal}

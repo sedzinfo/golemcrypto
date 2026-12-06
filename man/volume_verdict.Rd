@@ -18,6 +18,6 @@ days.}
 How rare a volume is, in words
 }
 \examples{
-golemcrypto:::volume_verdict(c(10, 100, 1000, 5000))
+golemcrypto:::volume_verdict(one_in_days = c(10, 100, 1000, 5000))
 }
 \keyword{internal}

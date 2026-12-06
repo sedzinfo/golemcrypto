@@ -151,38 +151,43 @@ The data, calculations and charts of the app are also available as functions, fo
 library(golemcrypto)
 
 # one coin since 2020: candlestick chart and monthly returns
-btc <- get_history("Bitcoin (BTC)", as.Date("2020-01-01"))
-plot_timeseries(btc)
-plot_timeseries(btc, averages = c(20, 100))   # other moving averages
-plot_timeseries(btc, bollinger = TRUE, show_rsi = TRUE)   # with the Bollinger bands and the RSI
-plot_returns_calendar(monthly_returns(btc), "Bitcoin (BTC)", mode = "dark")
+btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2020-01-01"))
+plot_timeseries(history = btc)
+plot_timeseries(history = btc, averages = c(20, 100))   # other moving averages
+plot_timeseries(history = btc, bollinger = TRUE,
+                show_rsi = TRUE)   # with the Bollinger bands and the RSI
+plot_returns_calendar(calendar = monthly_returns(history = btc), label = "Bitcoin (BTC)",
+                      mode = "dark")
 
 # is the recent volatility normal? (needs more than a year of history)
-analysis <- volatility_analysis(get_history("Bitcoin (BTC)", as.Date("2013-04-29")))
-volatility_text(analysis)
+btc_all <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
+analysis <- volatility_analysis(history = btc_all)
+volatility_text(analysis = analysis)
 analysis$forecast$days   # the 95% range of the next 7 closes
-plot_volatility(analysis)
+plot_volatility(analysis = analysis)
 
 # how far below its all-time high, against its earlier falls
-falls <- drawdown_analysis(get_history("Bitcoin (BTC)", as.Date("2013-04-29")))
-drawdown_text(falls)
+falls <- drawdown_analysis(history = btc_all)
+drawdown_text(analysis = falls)
 falls$episodes   # the falls of 20% or more, the deepest first
-plot_drawdowns(falls)
+plot_drawdowns(analysis = falls)
 
 # several coins over the last year, starting at 100
-history <- get_history(c("Bitcoin (BTC)", "Ethereum (ETH)", "Solana (SOL)"))
-plot_compare(normalize_prices(history))
+history <- get_history(labels = c("Bitcoin (BTC)", "Ethereum (ETH)", "Solana (SOL)"))
+plot_compare(prices = normalize_prices(history = history))
 
 # the same, relative to Bitcoin: above 100, better than Bitcoin
-plot_compare(relative_prices(normalize_prices(history), "Bitcoin (BTC)"), base = "Bitcoin (BTC)")
+plot_compare(prices = relative_prices(prices = normalize_prices(history = history),
+                                      base = "Bitcoin (BTC)"),
+             base = "Bitcoin (BTC)")
 
 # calendar effects: the "turn" of the month, the "santa" rally, Sell in May ("half")
-seasonality_text(seasonality_analysis(get_history("Bitcoin (BTC)", as.Date("2013-04-29")), "turn"))
+seasonality_text(analysis = seasonality_analysis(history = btc_all, period = "turn"))
 
 # the top 100 coins, which needs the API key
 listings <- get_listings()$data
-plot_treemap(listings)
-listings_table(listings)
+plot_treemap(listings = listings)
+listings_table(listings = listings)
 ```
 
 Coins are picked by their label, such as `"Bitcoin (BTC)"`, and `get_coins()$name_symbol` lists all of them. Downloads are reused: the price histories and the list of coins are kept on disk between R sessions (see [Data Source](#data-source)), and the listings for 10 minutes.

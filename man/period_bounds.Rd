@@ -20,6 +20,6 @@ Weeks run from Monday to Sunday, as in ISO 8601. Weekdays are
 worked out from the date itself, not from the names of the locale.
 }
 \examples{
-golemcrypto:::period_bounds(as.Date(c("2024-02-14", "2024-12-31")), "week")
+golemcrypto:::period_bounds(date = as.Date(c("2024-02-14", "2024-12-31")), period = "week")
 }
 \keyword{internal}

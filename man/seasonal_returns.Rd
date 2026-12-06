@@ -46,6 +46,6 @@ history <- data.frame(
   timestamp = as.Date("2024-01-01") + 0:120,
   close = 100 * cumprod(c(1, rep(1.002, 120)))
 )
-seasonal_returns(history, "month")
-head(seasonal_returns(history, "day"))
+seasonal_returns(history = history, period = "month")
+head(seasonal_returns(history = history, period = "day"))
 }

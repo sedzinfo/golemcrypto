@@ -19,6 +19,6 @@ fall is shaded red, more strongly the deeper it is, and the current fall,
 which has not got back to its high, is in bold.
 }
 \examples{
-btc <- get_history("Bitcoin (BTC)", as.Date("2013-04-29"))
-drawdown_table(drawdown_analysis(btc))
+btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
+drawdown_table(analysis = drawdown_analysis(history = btc))
 }

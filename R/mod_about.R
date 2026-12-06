@@ -29,7 +29,7 @@ about_text <- function() {
 #' @keywords internal
 #' @examples
 #' \dontrun{
-#' shiny::fluidPage(golemcrypto:::mod_about_ui("about"))
+#' shiny::fluidPage(golemcrypto:::mod_about_ui(id = "about"))
 #' }
 mod_about_ui <- function(id) {
   ns <- NS(id)
@@ -57,7 +57,7 @@ mod_about_ui <- function(id) {
 #' \dontrun{
 #' # inside app_server():
 #' function(input, output, session) {
-#'   mod_about_server("about", reactive(input$dark_mode))
+#'   mod_about_server(id = "about", dark_mode = reactive(input$dark_mode))
 #' }
 #' }
 mod_about_server <- function(id, dark_mode) {

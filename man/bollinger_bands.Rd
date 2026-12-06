@@ -27,5 +27,5 @@ The standard deviation is that of the closes in the window, divided by
 \code{days} and not \code{days - 1}, as Bollinger defined it.
 }
 \examples{
-bollinger_bands(c(10, 11, 12, 11, 10, 12, 14), days = 3)
+bollinger_bands(close = c(10, 11, 12, 11, 10, 12, 14), days = 3)
 }

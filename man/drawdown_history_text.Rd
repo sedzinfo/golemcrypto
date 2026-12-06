@@ -16,7 +16,7 @@ A list with a \code{headline} and \code{points}.
 The falls of the history in words
 }
 \examples{
-btc <- get_history("Bitcoin (BTC)", as.Date("2013-04-29"))
-golemcrypto:::drawdown_history_text(drawdown_analysis(btc))
+btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
+golemcrypto:::drawdown_history_text(analysis = drawdown_analysis(history = btc))
 }
 \keyword{internal}

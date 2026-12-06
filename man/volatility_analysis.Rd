@@ -99,12 +99,13 @@ over the last year. The value at risk and expected shortfall of the last
 year's daily returns are given without the model too.
 }
 \examples{
-btc <- get_history("Bitcoin (BTC)", as.Date("2013-04-29"))
-analysis <- volatility_analysis(btc)
+btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
+analysis <- volatility_analysis(history = btc)
 analysis$month$level
 analysis$recent$days
 analysis$forecast$days
-volatility_text(analysis)
+volatility_text(analysis = analysis)
 # the volatility of the last week, and the move of the last day
-volatility_text(volatility_analysis(btc, month_days = 7, recent_days = 1))$month$headline
+week <- volatility_analysis(history = btc, month_days = 7, recent_days = 1)
+volatility_text(analysis = week)$month$headline
 }

@@ -18,6 +18,6 @@ Sentences built from the numbers of \code{\link[=volatility_analysis]{volatility
 for the Volatility tab.
 }
 \examples{
-btc <- get_history("Bitcoin (BTC)", as.Date("2013-04-29"))
-volatility_text(volatility_analysis(btc))
+btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
+volatility_text(analysis = volatility_analysis(history = btc))
 }

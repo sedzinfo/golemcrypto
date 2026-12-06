@@ -11,7 +11,7 @@
 #' @return CSS `rgba()` colors, one per `strength`.
 #' @keywords internal
 #' @examples
-#' golemcrypto:::change_color(c(0, 0.5, 1), gain = TRUE)
+#' golemcrypto:::change_color(strength = c(0, 0.5, 1), gain = TRUE)
 change_color <- function(strength, gain) {
   rgb <- if (gain) "25,135,84" else "220,53,69"
   sprintf("rgba(%s,%.3f)", rgb, 0.75 * strength)
@@ -37,7 +37,7 @@ colorscale_change <- list(
 #' @return A CSS color, the body text color of Bootstrap in that mode.
 #' @keywords internal
 #' @examples
-#' golemcrypto:::text_color("dark")
+#' golemcrypto:::text_color(mode = "dark")
 text_color <- function(mode) {
   if (identical(mode, "dark")) "#dee2e6" else "#212529"
 }
@@ -54,7 +54,7 @@ text_color <- function(mode) {
 #' @keywords internal
 #' @examples
 #' p <- plotly::plot_ly(x = 1:3, y = c(2, 1, 3), type = "scatter", mode = "lines")
-#' golemcrypto:::plot_theme(p, "dark")
+#' golemcrypto:::plot_theme(p = p, mode = "dark")
 plot_theme <- function(p, mode) {
   grid <- list(gridcolor = if (identical(mode, "dark")) "rgba(255,255,255,0.1)" else "rgba(0,0,0,0.1)")
   # a chart made with subplot() has an axis per panel: yaxis2, yaxis3, ...
@@ -79,7 +79,7 @@ plot_theme <- function(p, mode) {
 #'   used by a plotly `rangeselector`.
 #' @keywords internal
 #' @examples
-#' golemcrypto:::button_colors("dark")
+#' golemcrypto:::button_colors(mode = "dark")
 button_colors <- function(mode) {
   if (identical(mode, "dark")) {
     list(bgcolor = "#343a40", activecolor = "#6c757d")
@@ -98,7 +98,7 @@ button_colors <- function(mode) {
 #' @keywords internal
 #' @examples
 #' history <- data.frame(name_symbol = c("Alpha (A)", "Beta (B)"))
-#' try(golemcrypto:::check_one_coin(history))
+#' try(golemcrypto:::check_one_coin(history = history))
 check_one_coin <- function(history) {
   coins <- unique(history$name_symbol)
   if (length(coins) > 1) {
@@ -118,7 +118,7 @@ check_one_coin <- function(history) {
 #' @return The number of minutes from `time` until now.
 #' @keywords internal
 #' @examples
-#' golemcrypto:::minutes_since(Sys.time() - 90)
+#' golemcrypto:::minutes_since(time = Sys.time() - 90)
 minutes_since <- function(time) {
   as.numeric(difftime(Sys.time(), time, units = "mins"))
 }
@@ -134,8 +134,9 @@ minutes_since <- function(time) {
 #'   followed by `problem`, or `NULL` when there is no `time`.
 #' @keywords internal
 #' @examples
-#' golemcrypto:::updated_text(Sys.time())
-#' golemcrypto:::updated_text(Sys.time(), "The market data cannot be downloaded right now.")
+#' golemcrypto:::updated_text(time = Sys.time())
+#' golemcrypto:::updated_text(time = Sys.time(),
+#'                            problem = "The market data cannot be downloaded right now.")
 updated_text <- function(time, problem = NULL) {
   if (is.null(time)) {
     return(NULL)
@@ -153,7 +154,7 @@ updated_text <- function(time, problem = NULL) {
 #' @return A `bslib::card()`.
 #' @keywords internal
 #' @examples
-#' golemcrypto:::summary_card(list(
+#' golemcrypto:::summary_card(part = list(
 #'   headline = "Last 2 days: +1.0% together, a normal rise",
 #'   points = c("Day by day: 4 Nov +0.4%, 5 Nov +0.6%.", "...")
 #' ))

@@ -20,6 +20,6 @@ effect its two groups, and whether the differences between the groups
 could be chance.
 }
 \examples{
-btc <- get_history("Bitcoin (BTC)", as.Date("2013-04-29"))
-seasonality_text(seasonality_analysis(btc, "day"))
+btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
+seasonality_text(analysis = seasonality_analysis(history = btc, period = "day"))
 }

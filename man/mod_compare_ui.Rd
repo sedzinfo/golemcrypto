@@ -27,9 +27,9 @@ CSV, and a chart of the coins' close prices normalized to 100.
 \dontrun{
 coins <- golemcrypto:::get_coins()
 shiny::fluidPage(golemcrypto:::mod_compare_ui(
-                "compare",
-                 coins,
-                 c("Bitcoin (BTC)", "Ethereum (ETH)")))
+                id = "compare",
+                 coins = coins,
+                 top_coins = c("Bitcoin (BTC)", "Ethereum (ETH)")))
 }
 }
 \keyword{internal}

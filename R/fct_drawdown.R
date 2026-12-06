@@ -22,9 +22,10 @@
 #'   date while the fall goes on) and `ongoing`.
 #' @export
 #' @examples
-#' drawdown_episodes(c(100, 120, 90, 130, 65, 70), as.Date("2026-01-01") + 0:5)
+#' drawdown_episodes(close = c(100, 120, 90, 130, 65, 70), date = as.Date("2026-01-01") + 0:5)
 #' # only the falls of at least 40%
-#' drawdown_episodes(c(100, 120, 90, 130, 65, 70), as.Date("2026-01-01") + 0:5, min_depth = 40)
+#' drawdown_episodes(close = c(100, 120, 90, 130, 65, 70), date = as.Date("2026-01-01") + 0:5,
+#'                   min_depth = 40)
 drawdown_episodes <- function(close, date, min_depth = 0) {
   n <- length(close)
   date <- as.Date(date)
@@ -98,11 +99,11 @@ drawdown_episodes <- function(close, date, min_depth = 0) {
 #'   }
 #' @export
 #' @examples
-#' btc <- get_history("Bitcoin (BTC)", as.Date("2013-04-29"))
-#' analysis <- drawdown_analysis(btc)
+#' btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
+#' analysis <- drawdown_analysis(history = btc)
 #' analysis$now$drawdown_pct
 #' analysis$episodes
-#' drawdown_text(analysis)
+#' drawdown_text(analysis = analysis)
 drawdown_analysis <- function(history, min_depth = 20) {
   check_one_coin(history)
   history <- history[is.finite(history$close) & history$close > 0, ]
@@ -180,8 +181,8 @@ falls_text <- function(count) if (count == 1) "1 fall" else paste(fmt(count, 0),
 #'   `points`, a character vector of sentences.
 #' @export
 #' @examples
-#' btc <- get_history("Bitcoin (BTC)", as.Date("2013-04-29"))
-#' drawdown_text(drawdown_analysis(btc))
+#' btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
+#' drawdown_text(analysis = drawdown_analysis(history = btc))
 drawdown_text <- function(analysis) {
   list(now = drawdown_now_text(analysis), history = drawdown_history_text(analysis))
 }
@@ -193,8 +194,8 @@ drawdown_text <- function(analysis) {
 #' @return A list with a `headline` and `points`.
 #' @keywords internal
 #' @examples
-#' btc <- get_history("Bitcoin (BTC)", as.Date("2013-04-29"))
-#' golemcrypto:::drawdown_now_text(drawdown_analysis(btc))
+#' btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
+#' golemcrypto:::drawdown_now_text(analysis = drawdown_analysis(history = btc))
 drawdown_now_text <- function(analysis) {
   now <- analysis$now
   depth <- analysis$min_depth
@@ -246,8 +247,8 @@ drawdown_now_text <- function(analysis) {
 #' @return A list with a `headline` and `points`.
 #' @keywords internal
 #' @examples
-#' btc <- get_history("Bitcoin (BTC)", as.Date("2013-04-29"))
-#' golemcrypto:::drawdown_history_text(drawdown_analysis(btc))
+#' btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
+#' golemcrypto:::drawdown_history_text(analysis = drawdown_analysis(history = btc))
 drawdown_history_text <- function(analysis) {
   episodes <- analysis$episodes
   depth <- analysis$min_depth
@@ -296,8 +297,8 @@ drawdown_history_text <- function(analysis) {
 #'   `fall_pct`.
 #' @keywords internal
 #' @examples
-#' btc <- get_history("Bitcoin (BTC)", as.Date("2013-04-29"))
-#' head(golemcrypto:::drawdown_csv(drawdown_analysis(btc)))
+#' btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
+#' head(golemcrypto:::drawdown_csv(analysis = drawdown_analysis(history = btc)))
 drawdown_csv <- function(analysis) {
   episodes <- analysis$episodes
   names(episodes)[names(episodes) == "depth_pct"] <- "fall_pct"

@@ -17,7 +17,7 @@ group column named after the period, such as \code{month}.
 The table behind the CSV button of the Seasonality tab.
 }
 \examples{
-btc <- get_history("Bitcoin (BTC)", as.Date("2013-04-29"))
-golemcrypto:::seasonality_csv(seasonality_analysis(btc, "month"))
+btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
+golemcrypto:::seasonality_csv(analysis = seasonality_analysis(history = btc, period = "month"))
 }
 \keyword{internal}

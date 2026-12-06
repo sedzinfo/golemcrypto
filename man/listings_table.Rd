@@ -22,6 +22,6 @@ dark mode.
 }
 \examples{
 \dontshow{if (nzchar(Sys.getenv("COINMARKETCAP_APIKEY"))) withAutoprint(\{ # examplesIf}
-listings_table(get_listings()$data)
+listings_table(listings = get_listings()$data)
 \dontshow{\}) # examplesIf}
 }

@@ -39,6 +39,7 @@ not change from one run to the next.
 }
 \examples{
 garch <- list(mu = 0.05, omega = 0.4, alpha = 0.1, beta = 0.85, nu = 4)
-golemcrypto:::garch_forecast(garch, e_last = -5, variance_last = 6, days = 7, level = 0.95)
+golemcrypto:::garch_forecast(garch = garch, e_last = -5, variance_last = 6, days = 7,
+                             level = 0.95)
 }
 \keyword{internal}

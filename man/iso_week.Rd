@@ -18,6 +18,6 @@ of the year, so the last days of December can be in week 1 and the first
 days of January in week 52 or 53 of the year before.
 }
 \examples{
-golemcrypto:::iso_week(as.Date(c("2021-01-03", "2024-01-01", "2024-12-30")))
+golemcrypto:::iso_week(date = as.Date(c("2021-01-03", "2024-01-01", "2024-12-30")))
 }
 \keyword{internal}

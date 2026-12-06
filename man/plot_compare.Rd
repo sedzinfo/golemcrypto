@@ -24,8 +24,10 @@ One line per coin, with buttons that switch the y axis between
 a linear and a log scale.
 }
 \examples{
-history <- get_history(c("Bitcoin (BTC)", "Ethereum (ETH)", "Solana (SOL)"))
-plot_compare(normalize_prices(history))
+history <- get_history(labels = c("Bitcoin (BTC)", "Ethereum (ETH)", "Solana (SOL)"))
+plot_compare(prices = normalize_prices(history = history))
 # against Bitcoin
-plot_compare(relative_prices(normalize_prices(history), "Bitcoin (BTC)"), base = "Bitcoin (BTC)")
+plot_compare(prices = relative_prices(prices = normalize_prices(history = history),
+                                      base = "Bitcoin (BTC)"),
+             base = "Bitcoin (BTC)")
 }

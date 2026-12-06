@@ -31,10 +31,10 @@ again.
 }
 \examples{
 \dontrun{
-btc <- get_history("Bitcoin (BTC)", as.Date("2020-01-01"))
-plot_timeseries(btc)
+btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2020-01-01"))
+plot_timeseries(history = btc)
 
-history <- get_history(c("Bitcoin (BTC)", "Ethereum (ETH)"))
-plot_compare(normalize_prices(history))
+history <- get_history(labels = c("Bitcoin (BTC)", "Ethereum (ETH)"))
+plot_compare(prices = normalize_prices(history = history))
 }
 }

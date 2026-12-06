@@ -18,6 +18,6 @@ to the 95th and "extreme" above it.
 Volatility level from its percentile
 }
 \examples{
-golemcrypto:::volatility_level(c(40, 70, 90, 99))
+golemcrypto:::volatility_level(percentile = c(40, 70, 90, 99))
 }
 \keyword{internal}

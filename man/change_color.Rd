@@ -21,6 +21,6 @@ dark mode. At most 75\% opaque, so the text on top stays readable in both
 modes.
 }
 \examples{
-golemcrypto:::change_color(c(0, 0.5, 1), gain = TRUE)
+golemcrypto:::change_color(strength = c(0, 0.5, 1), gain = TRUE)
 }
 \keyword{internal}

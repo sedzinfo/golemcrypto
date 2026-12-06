@@ -24,7 +24,7 @@ dark mode of the app.
 \dontrun{
 # inside app_server():
 function(input, output, session) {
-  mod_about_server("about", reactive(input$dark_mode))
+  mod_about_server(id = "about", dark_mode = reactive(input$dark_mode))
 }
 }
 }

@@ -25,5 +25,5 @@ rest, as Wilder smoothed them. Traders read above 70 as overbought, a run
 up that may pause, and below 30 as oversold.
 }
 \examples{
-rsi(c(100, 101, 102, 101, 103, 104, 103, 105), days = 3)
+rsi(close = c(100, 101, 102, 101, 103, 104, 103, 105), days = 3)
 }

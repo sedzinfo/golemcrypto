@@ -10,7 +10,7 @@
 #' @keywords internal
 #' @examples
 #' \dontrun{
-#' shiny::fluidPage(golemcrypto:::mod_top100_ui("top100"))
+#' shiny::fluidPage(golemcrypto:::mod_top100_ui(id = "top100"))
 #' }
 mod_top100_ui <- function(id) {
   ns <- NS(id)
@@ -41,7 +41,7 @@ mod_top100_ui <- function(id) {
 #' \dontrun{
 #' # inside app_server():
 #' function(input, output, session) {
-#'   mod_top100_server("top100", reactive(get_listings()))
+#'   mod_top100_server(id = "top100", listings = reactive(get_listings()))
 #' }
 #' }
 mod_top100_server <- function(id, listings) {

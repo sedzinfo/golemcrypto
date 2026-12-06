@@ -13,7 +13,8 @@
 #' @keywords internal
 #' @examples
 #' \dontrun{
-#' shiny::fluidPage(golemcrypto:::mod_timeseries_ui("timeseries", golemcrypto:::get_coins()))
+#' shiny::fluidPage(golemcrypto:::mod_timeseries_ui(id = "timeseries",
+#'                                                  coins = golemcrypto:::get_coins()))
 #' }
 mod_timeseries_ui <- function(id, coins) {
   ns <- NS(id)
@@ -57,7 +58,8 @@ mod_timeseries_ui <- function(id, coins) {
 #' \dontrun{
 #' # inside app_server():
 #' function(input, output, session) {
-#'   history <- mod_timeseries_server("timeseries", coins, reactive(input$dark_mode))
+#'   history <- mod_timeseries_server(id = "timeseries", coins = coins,
+#'                                    dark_mode = reactive(input$dark_mode))
 #' }
 #' }
 mod_timeseries_server <- function(id, coins, dark_mode) {

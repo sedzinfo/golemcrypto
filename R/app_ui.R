@@ -16,7 +16,8 @@
 #' @examples
 #' \dontrun{
 #' coins <- get_coins()
-#' shiny::shinyApp(ui = app_ui(coins, get_listings()$data$name_symbol), server = app_server(coins))
+#' shiny::shinyApp(ui = app_ui(coins = coins, top_coins = get_listings()$data$name_symbol),
+#'                 server = app_server(coins = coins))
 #' }
 app_ui <- function(coins, top_coins, analytics = FALSE, keep_alive = TRUE) {
   app_name <- "Crypto Time Series Analyzer"

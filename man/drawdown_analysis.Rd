@@ -52,9 +52,9 @@ first, the share of days that closed that far below the high, and the
 days that closed at a new all-time high.
 }
 \examples{
-btc <- get_history("Bitcoin (BTC)", as.Date("2013-04-29"))
-analysis <- drawdown_analysis(btc)
+btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
+analysis <- drawdown_analysis(history = btc)
 analysis$now$drawdown_pct
 analysis$episodes
-drawdown_text(analysis)
+drawdown_text(analysis = analysis)
 }

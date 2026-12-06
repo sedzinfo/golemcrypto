@@ -26,8 +26,9 @@ last close. Hover over the median line for the ranges of a day. It is the
 lower panel of \code{\link[=plot_volatility]{plot_volatility()}}, on its own.
 }
 \examples{
-btc <- get_history("Bitcoin (BTC)", as.Date("2013-04-29"))
-plot_forecast(volatility_analysis(btc))
+btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
+plot_forecast(analysis = volatility_analysis(history = btc))
 # the next 14 days after the last 60 closes
-plot_forecast(volatility_analysis(btc, forecast_days = 14), context_days = 60)
+plot_forecast(analysis = volatility_analysis(history = btc, forecast_days = 14),
+              context_days = 60)
 }

@@ -25,6 +25,6 @@ troughs carry their rank, as in \code{\link[=drawdown_table]{drawdown_table()}};
 for its dates.
 }
 \examples{
-btc <- get_history("Bitcoin (BTC)", as.Date("2013-04-29"))
-plot_drawdowns(drawdown_analysis(btc))
+btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
+plot_drawdowns(analysis = drawdown_analysis(history = btc))
 }

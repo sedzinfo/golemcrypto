@@ -23,6 +23,6 @@ of the changes, so a few outliers do not wash out the rest. Coins without
 }
 \examples{
 \dontshow{if (nzchar(Sys.getenv("COINMARKETCAP_APIKEY"))) withAutoprint(\{ # examplesIf}
-plot_treemap(get_listings()$data)
+plot_treemap(listings = get_listings()$data)
 \dontshow{\}) # examplesIf}
 }

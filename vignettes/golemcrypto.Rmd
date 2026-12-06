@@ -15,8 +15,8 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>", out.width = "100%", fig.w
 # without them the code is shown without its results instead of failing the build.
 online <- tryCatch(
   {
-    btc <- golemcrypto::get_history("Bitcoin (BTC)", as.Date("2013-04-29"))
-    three <- golemcrypto::get_history(c("Bitcoin (BTC)", "Ethereum (ETH)", "Solana (SOL)"))
+    btc <- golemcrypto::get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
+    three <- golemcrypto::get_history(labels = c("Bitcoin (BTC)", "Ethereum (ETH)", "Solana (SOL)"))
     !is.null(btc) && !is.null(three) && length(unique(three$name_symbol)) == 3
   },
   error = function(e) FALSE
@@ -58,7 +58,7 @@ grep("^Ethereum", coins$name_symbol, value = TRUE)
 `get_history()` downloads the daily prices of one or more coins from a start date on, a year ago by default. CoinMarketCap's data starts on 29 April 2013:
 
 ```{r history}
-btc <- get_history("Bitcoin (BTC)", as.Date("2013-04-29"))
+btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
 tail(btc[, c("timestamp", "open", "high", "low", "close", "volume")])
 ```
 
@@ -69,7 +69,7 @@ Each coin's prices are kept on disk between R sessions. Later calls download onl
 `plot_timeseries()` draws the daily open, high, low and close prices of one coin as candles, with a line through the close and its 50- and 200-day moving averages. The smaller charts underneath show the trading volume and the drawdown: how far the price is below its all-time high so far.
 
 ```{r timeseries, fig.height = 9}
-plot_timeseries(btc)
+plot_timeseries(history = btc)
 ```
 
 Zoom with the range buttons (1 year, 6 months, 7 days, ...) or the slider under the chart. The Linear and Log buttons switch the axis of the prices, and a click on a legend entry hides or shows that line.
@@ -79,19 +79,20 @@ The averages and the drawdown are calculated over the history you pass. Pass all
 Choose other moving averages with `averages`, or none with `averages = NULL`. Leave out the drawdown chart with `show_drawdown = FALSE`. A chart of the whole history is large, so this one is not drawn here, to keep the page light:
 
 ```{r timeseries-options, eval = FALSE}
-plot_timeseries(btc, averages = c(20, 100), show_drawdown = FALSE)
+plot_timeseries(history = btc, averages = c(20, 100), show_drawdown = FALSE)
 ```
 
 `bollinger = TRUE` adds the Bollinger bands around the prices: the 20-day average and two standard deviations of the last 20 closes above and below it. `show_rsi = TRUE` adds a panel under the prices with the 14-day relative strength index, from 0 to 100, with dashed lines at 30 and 70:
 
 ```{r timeseries-indicators, eval = FALSE}
-plot_timeseries(btc, bollinger = TRUE, show_rsi = TRUE)
+plot_timeseries(history = btc, bollinger = TRUE, show_rsi = TRUE)
 ```
 
 `bollinger_bands()` and `rsi()` calculate them, for your own charts or tables:
 
 ```{r indicators}
-indicators <- data.frame(date = btc$timestamp, close = btc$close, bollinger_bands(btc$close), rsi = rsi(btc$close))
+indicators <- data.frame(date = btc$timestamp, close = btc$close,
+                         bollinger_bands(close = btc$close), rsi = rsi(close = btc$close))
 tail(indicators, 3)
 ```
 
@@ -100,16 +101,17 @@ tail(indicators, 3)
 To compare several coins, download them together and pass them through `normalize_prices()`. It starts every coin at 100 on the first date on which all of them have data, so 150 means the price rose by half since that date:
 
 ```{r compare, fig.height = 7}
-history <- get_history(c("Bitcoin (BTC)", "Ethereum (ETH)", "Solana (SOL)"))
-prices <- normalize_prices(history)
+history <- get_history(labels = c("Bitcoin (BTC)", "Ethereum (ETH)", "Solana (SOL)"))
+prices <- normalize_prices(history = history)
 tail(prices[, c("name_symbol", "timestamp", "close", "index")])
-plot_compare(prices)
+plot_compare(prices = prices)
 ```
 
 To see how the coins did against one of them, pass the normalized prices to `relative_prices()` with the `name_symbol` of that coin, the base. Each of the other lines is then its ratio to the base, 100 at the start: above 100 the coin did better than the base since then, below it worse, so Ethereum relative to Bitcoin is the ETH/BTC ratio. Tell `plot_compare()` the base, for the title and a dashed line at 100:
 
 ```{r relative, fig.height = 7}
-plot_compare(relative_prices(prices, "Bitcoin (BTC)"), base = "Bitcoin (BTC)")
+plot_compare(prices = relative_prices(prices = prices, base = "Bitcoin (BTC)"),
+             base = "Bitcoin (BTC)")
 ```
 
 ## Monthly returns
@@ -117,9 +119,9 @@ plot_compare(relative_prices(prices, "Bitcoin (BTC)"), base = "Bitcoin (BTC)")
 `monthly_returns()` turns a coin's prices into a matrix of returns in percent, with a row per year and a column per month. `plot_returns_calendar()` draws it as a heatmap, from red for falls to green for rises:
 
 ```{r calendar}
-returns <- monthly_returns(btc)
+returns <- monthly_returns(history = btc)
 tail(returns, 3)
-plot_returns_calendar(returns, "Bitcoin (BTC)")
+plot_returns_calendar(calendar = returns, label = "Bitcoin (BTC)")
 ```
 
 ## Dark mode
@@ -127,7 +129,7 @@ plot_returns_calendar(returns, "Bitcoin (BTC)")
 Every chart function has a `mode` argument. `mode = "dark"` uses light text and grid lines on a transparent background, for a page with a dark background. On this page, which is light, its text would not show, so the code is not run here:
 
 ```{r dark, eval = FALSE}
-plot_timeseries(btc, mode = "dark")
+plot_timeseries(history = btc, mode = "dark")
 ```
 
 ## Save or change a chart
@@ -135,7 +137,7 @@ plot_timeseries(btc, mode = "dark")
 The charts are plotly objects, so the functions of the plotly and htmlwidgets packages work on them. To save a chart as a web page that opens in any browser:
 
 ```{r save, eval = FALSE}
-chart <- plot_compare(prices)
+chart <- plot_compare(prices = prices)
 htmlwidgets::saveWidget(chart, "compare.html")
 ```
 

@@ -88,7 +88,8 @@ use_api_key <- function(api_key = Sys.getenv("COINMARKETCAP_APIKEY")) {
 #' @return A character vector with one label per row of `coins`.
 #' @keywords internal
 #' @examples
-#' golemcrypto:::coin_label(data.frame(name = c("Bitcoin", "Ethereum"), symbol = c("BTC", "ETH")))
+#' golemcrypto:::coin_label(coins = data.frame(name = c("Bitcoin", "Ethereum"),
+#'                                             symbol = c("BTC", "ETH")))
 coin_label <- function(coins) {
   paste0(coins$name, " (", coins$symbol, ")")
 }
@@ -192,7 +193,7 @@ key_info <- function() {
 #'     usage = list(current_month = list(credits_left = 0))
 #'   )
 #' )
-#' golemcrypto:::listings_problem(info)
+#' golemcrypto:::listings_problem(info = info)
 listings_problem <- function(info = key_info()) {
   usage <- info$data$usage
   # 'CoinMarketCap' answers a key over its monthly limit with 1010 and over its daily limit with 1009
@@ -279,7 +280,8 @@ get_listings <- function() {
 #' @examples
 #' \dontrun{
 #' coins <- get_coins()
-#' golemcrypto:::download_history(coins[coins$name_symbol == "Bitcoin (BTC)", ], Sys.Date() - 30)
+#' golemcrypto:::download_history(coin = coins[coins$name_symbol == "Bitcoin (BTC)", ],
+#'                                start_date = Sys.Date() - 30)
 #' }
 download_history <- function(coin, start_date) {
   tryCatch(
@@ -324,7 +326,7 @@ download_history <- function(coin, start_date) {
 #'   name_symbol = "Alpha (A)",
 #'   timestamp = as.Date(c("2024-01-01", "2024-01-02", "2024-01-05"))
 #' )
-#' golemcrypto:::has_gaps(history)
+#' golemcrypto:::has_gaps(history = history)
 has_gaps <- function(history) {
   any(tapply(history$timestamp, history$name_symbol, function(dates) any(diff(dates) > 1)))
 }
@@ -346,8 +348,8 @@ has_gaps <- function(history) {
 #' \dontrun{
 #' coins <- get_coins()
 #' btc <- coins[coins$name_symbol == "Bitcoin (BTC)", ]
-#' history <- golemcrypto:::download_history(btc, Sys.Date() - 30)
-#' golemcrypto:::keep_history("history_1", history, Sys.Date() - 30)
+#' history <- golemcrypto:::download_history(coin = btc, start_date = Sys.Date() - 30)
+#' golemcrypto:::keep_history(key = "history_1", history = history, from = Sys.Date() - 30)
 #' }
 keep_history <- function(key, history, from) {
   if (is.null(history)) {
@@ -379,7 +381,8 @@ keep_history <- function(key, history, from) {
 #' @examples
 #' \dontrun{
 #' coins <- get_coins()
-#' golemcrypto:::coin_history(coins[coins$name_symbol == "Bitcoin (BTC)", ], Sys.Date() - 30)
+#' golemcrypto:::coin_history(coin = coins[coins$name_symbol == "Bitcoin (BTC)", ],
+#'                            start_date = Sys.Date() - 30)
 #' }
 coin_history <- function(coin, start_date) {
   key <- paste0("history_", coin$id)
@@ -423,11 +426,11 @@ coin_history <- function(coin, start_date) {
 #' @export
 #' @examples
 #' \dontrun{
-#' btc <- get_history("Bitcoin (BTC)", as.Date("2020-01-01"))
-#' plot_timeseries(btc)
+#' btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2020-01-01"))
+#' plot_timeseries(history = btc)
 #'
-#' history <- get_history(c("Bitcoin (BTC)", "Ethereum (ETH)"))
-#' plot_compare(normalize_prices(history))
+#' history <- get_history(labels = c("Bitcoin (BTC)", "Ethereum (ETH)"))
+#' plot_compare(prices = normalize_prices(history = history))
 #' }
 get_history <- function(labels, start_date = Sys.Date() - 365, coins = get_coins()) {
   unknown <- setdiff(labels, coins$name_symbol)

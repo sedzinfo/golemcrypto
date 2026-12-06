@@ -9,7 +9,7 @@
 #' @keywords internal
 #' @examples
 #' \dontrun{
-#' shiny::fluidPage(golemcrypto:::mod_treemap_ui("treemap"))
+#' shiny::fluidPage(golemcrypto:::mod_treemap_ui(id = "treemap"))
 #' }
 mod_treemap_ui <- function(id) {
   ns <- NS(id)
@@ -45,7 +45,8 @@ mod_treemap_ui <- function(id) {
 #' \dontrun{
 #' # inside app_server():
 #' function(input, output, session) {
-#'   mod_treemap_server("treemap", reactive(get_listings()), reactive(input$dark_mode))
+#'   mod_treemap_server(id = "treemap", listings = reactive(get_listings()),
+#'                      dark_mode = reactive(input$dark_mode))
 #' }
 #' }
 mod_treemap_server <- function(id, listings, dark_mode) {

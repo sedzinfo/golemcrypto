@@ -18,7 +18,7 @@ heatmap of the monthly returns of the coin selected in the Timeseries tab.
 }
 \examples{
 \dontrun{
-shiny::fluidPage(golemcrypto:::mod_returns_calendar_ui("returns_calendar"))
+shiny::fluidPage(golemcrypto:::mod_returns_calendar_ui(id = "returns_calendar"))
 }
 }
 \keyword{internal}

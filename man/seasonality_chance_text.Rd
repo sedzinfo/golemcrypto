@@ -16,7 +16,8 @@ A list with a \code{headline} and \code{points}.
 Whether the differences could be chance, in words
 }
 \examples{
-btc <- get_history("Bitcoin (BTC)", as.Date("2013-04-29"))
-golemcrypto:::seasonality_chance_text(seasonality_analysis(btc, "month"))
+btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
+analysis <- seasonality_analysis(history = btc, period = "month")
+golemcrypto:::seasonality_chance_text(analysis = analysis)
 }
 \keyword{internal}

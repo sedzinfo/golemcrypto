@@ -25,6 +25,6 @@ info <- list(
     usage = list(current_month = list(credits_left = 0))
   )
 )
-golemcrypto:::listings_problem(info)
+golemcrypto:::listings_problem(info = info)
 }
 \keyword{internal}

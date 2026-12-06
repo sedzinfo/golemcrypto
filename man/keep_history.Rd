@@ -27,8 +27,8 @@ not kept, so the next call downloads it again.
 \dontrun{
 coins <- get_coins()
 btc <- coins[coins$name_symbol == "Bitcoin (BTC)", ]
-history <- golemcrypto:::download_history(btc, Sys.Date() - 30)
-golemcrypto:::keep_history("history_1", history, Sys.Date() - 30)
+history <- golemcrypto:::download_history(coin = btc, start_date = Sys.Date() - 30)
+golemcrypto:::keep_history(key = "history_1", history = history, from = Sys.Date() - 30)
 }
 }
 \keyword{internal}

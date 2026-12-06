@@ -21,7 +21,8 @@ followed by \code{problem}, or \code{NULL} when there is no \code{time}.
 Text with the source and time of the market listings
 }
 \examples{
-golemcrypto:::updated_text(Sys.time())
-golemcrypto:::updated_text(Sys.time(), "The market data cannot be downloaded right now.")
+golemcrypto:::updated_text(time = Sys.time())
+golemcrypto:::updated_text(time = Sys.time(),
+                           problem = "The market data cannot be downloaded right now.")
 }
 \keyword{internal}

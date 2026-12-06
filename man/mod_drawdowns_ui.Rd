@@ -21,7 +21,7 @@ with its earlier falls.
 }
 \examples{
 \dontrun{
-shiny::fluidPage(golemcrypto:::mod_drawdowns_ui("drawdowns"))
+shiny::fluidPage(golemcrypto:::mod_drawdowns_ui(id = "drawdowns"))
 }
 }
 \keyword{internal}

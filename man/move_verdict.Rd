@@ -21,6 +21,6 @@ more than once a year unusual, once in 1 to 10 years rare, and rarer than
 that very rare.
 }
 \examples{
-golemcrypto:::move_verdict(c(12, 400, 5000), up = c(TRUE, FALSE, FALSE))
+golemcrypto:::move_verdict(one_in_days = c(12, 400, 5000), up = c(TRUE, FALSE, FALSE))
 }
 \keyword{internal}

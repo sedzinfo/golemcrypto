@@ -17,7 +17,7 @@ The \code{episodes} of the analysis, with the depth renamed
 The table behind the CSV button of the Drawdowns tab.
 }
 \examples{
-btc <- get_history("Bitcoin (BTC)", as.Date("2013-04-29"))
-head(golemcrypto:::drawdown_csv(drawdown_analysis(btc)))
+btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
+head(golemcrypto:::drawdown_csv(analysis = drawdown_analysis(history = btc)))
 }
 \keyword{internal}

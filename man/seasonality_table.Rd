@@ -20,6 +20,6 @@ green above it, and the share up red below 50\% and green above it, more
 strongly the further they are from the middle.
 }
 \examples{
-btc <- get_history("Bitcoin (BTC)", as.Date("2013-04-29"))
-seasonality_table(seasonality_analysis(btc, "month"))
+btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
+seasonality_table(analysis = seasonality_analysis(history = btc, period = "month"))
 }

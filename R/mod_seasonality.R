@@ -15,7 +15,7 @@
 #' @keywords internal
 #' @examples
 #' \dontrun{
-#' shiny::fluidPage(golemcrypto:::mod_seasonality_ui("seasonality"))
+#' shiny::fluidPage(golemcrypto:::mod_seasonality_ui(id = "seasonality"))
 #' }
 mod_seasonality_ui <- function(id) {
   ns <- NS(id)
@@ -80,8 +80,8 @@ mod_seasonality_ui <- function(id) {
 #' # inside app_server():
 #' function(input, output, session) {
 #'   dark_mode <- reactive(input$dark_mode)
-#'   history <- mod_timeseries_server("timeseries", coins, dark_mode)
-#'   mod_seasonality_server("seasonality", history, dark_mode)
+#'   history <- mod_timeseries_server(id = "timeseries", coins = coins, dark_mode = dark_mode)
+#'   mod_seasonality_server(id = "seasonality", history = history, dark_mode = dark_mode)
 #' }
 #' }
 mod_seasonality_server <- function(id, history, dark_mode) {

@@ -20,6 +20,6 @@ in \code{\link[=garch_fit]{garch_fit()}}: the probability of a value as low as \
 negative, or as high as \code{z} when it is positive.
 }
 \examples{
-golemcrypto:::tail_probability(c(-4, 2), nu = 4)
+golemcrypto:::tail_probability(z = c(-4, 2), nu = 4)
 }
 \keyword{internal}

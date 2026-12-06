@@ -61,7 +61,7 @@ Each download uses one credit of your key. `get_listings()` downloads the listin
 `plot_treemap()` draws a box per coin, sized by its market cap and colored from red to green by its price change over 24 hours:
 
 ```{r treemap}
-plot_treemap(listings$data)
+plot_treemap(listings = listings$data)
 ```
 
 ## Table
@@ -71,7 +71,7 @@ plot_treemap(listings$data)
 <!-- the table is wider than the page: it scrolls sideways instead of running over the side bar -->
 ::: {style="overflow-x: auto;"}
 ```{r table}
-listings_table(listings$data)
+listings_table(listings = listings$data)
 ```
 :::
 

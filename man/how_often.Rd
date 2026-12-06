@@ -17,6 +17,6 @@ every 4 years".
 How often something happens, in words
 }
 \examples{
-golemcrypto:::how_often(c(0, 0.25, 3))
+golemcrypto:::how_often(per_year = c(0, 0.25, 3))
 }
 \keyword{internal}

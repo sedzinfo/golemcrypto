@@ -31,8 +31,8 @@ column per month.
 # inside app_server():
 function(input, output, session) {
   dark_mode <- reactive(input$dark_mode)
-  history <- mod_timeseries_server("timeseries", coins, dark_mode)
-  mod_returns_calendar_server("returns_calendar", history, dark_mode)
+  history <- mod_timeseries_server(id = "timeseries", coins = coins, dark_mode = dark_mode)
+  mod_returns_calendar_server(id = "returns_calendar", history = history, dark_mode = dark_mode)
 }
 }
 }

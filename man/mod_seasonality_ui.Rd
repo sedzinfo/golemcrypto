@@ -24,7 +24,7 @@ say whether the differences could be chance.
 }
 \examples{
 \dontrun{
-shiny::fluidPage(golemcrypto:::mod_seasonality_ui("seasonality"))
+shiny::fluidPage(golemcrypto:::mod_seasonality_ui(id = "seasonality"))
 }
 }
 \keyword{internal}

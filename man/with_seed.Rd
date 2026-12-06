@@ -20,6 +20,6 @@ random state of the R session is put back afterwards, so the code does not
 change the random numbers of the user.
 }
 \examples{
-golemcrypto:::with_seed(1, runif(2))
+golemcrypto:::with_seed(seed = 1, code = runif(2))
 }
 \keyword{internal}
