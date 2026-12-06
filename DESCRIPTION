@@ -18,7 +18,6 @@ Description: A 'shiny' application for exploring cryptocurrency exchange rates.
     GARCH forecast, and its falls from its all-time high.
     Market data is retrieved from 'CoinMarketCap'.
 Imports:
-    shinycssloaders,
     bslib,
     cachem,
     coinmarketcapr,
