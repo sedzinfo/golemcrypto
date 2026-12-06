@@ -41,7 +41,8 @@ which the Returns calendar reuses.
 if (FALSE) { # \dontrun{
 # inside app_server():
 function(input, output, session) {
-  history <- mod_timeseries_server("timeseries", coins, reactive(input$dark_mode))
+  history <- mod_timeseries_server(id = "timeseries", coins = coins,
+                                   dark_mode = reactive(input$dark_mode))
 }
 } # }
 ```

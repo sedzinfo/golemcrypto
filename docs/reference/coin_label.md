@@ -23,6 +23,7 @@ A character vector with one label per row of `coins`.
 ## Examples
 
 ``` r
-golemcrypto:::coin_label(data.frame(name = c("Bitcoin", "Ethereum"), symbol = c("BTC", "ETH")))
+golemcrypto:::coin_label(coins = data.frame(name = c("Bitcoin", "Ethereum"),
+                                            symbol = c("BTC", "ETH")))
 #> [1] "Bitcoin (BTC)"  "Ethereum (ETH)"
 ```

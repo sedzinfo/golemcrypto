@@ -37,7 +37,7 @@ A factor as long as `date`, the days in the effect first.
 
 ``` r
 days <- as.Date("2024-12-25") + 0:10
-data.frame(days, group = golemcrypto:::effect_days(days, "santa"))
+data.frame(days, group = golemcrypto:::effect_days(date = days, period = "santa"))
 #>          days       group
 #> 1  2024-12-25  Other days
 #> 2  2024-12-26  Other days

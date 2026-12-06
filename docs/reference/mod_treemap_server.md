@@ -38,7 +38,8 @@ None. Called for its side effect of registering the module server.
 if (FALSE) { # \dontrun{
 # inside app_server():
 function(input, output, session) {
-  mod_treemap_server("treemap", reactive(get_listings()), reactive(input$dark_mode))
+  mod_treemap_server(id = "treemap", listings = reactive(get_listings()),
+                     dark_mode = reactive(input$dark_mode))
 }
 } # }
 ```

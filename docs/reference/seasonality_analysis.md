@@ -70,8 +70,8 @@ list with:
 ## Examples
 
 ``` r
-btc <- get_history("Bitcoin (BTC)", as.Date("2013-04-29"))
-analysis <- seasonality_analysis(btc, "month")
+btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
+analysis <- seasonality_analysis(history = btc, period = "month")
 analysis$groups
 #>    group returns   mean_pct median_pct   up_pct   best_pct worst_pct
 #> 1    Jan      13 -0.2909088  0.6910592 53.84615  39.835567 -32.08346
@@ -88,7 +88,7 @@ analysis$groups
 #> 12   Dec      13  4.0366002 -3.1921079 38.46154  47.773176 -33.23978
 analysis$p_value
 #> [1] 0.3780552
-seasonality_text(analysis)
+seasonality_text(analysis = analysis)
 #> $groups
 #> $groups$headline
 #> [1] "Best month: November, mean +37.2%; worst: September, −2.5%"

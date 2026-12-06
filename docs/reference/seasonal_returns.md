@@ -56,12 +56,12 @@ history <- data.frame(
   timestamp = as.Date("2024-01-01") + 0:120,
   close = 100 * cumprod(c(1, rep(1.002, 120)))
 )
-seasonal_returns(history, "month")
+seasonal_returns(history = history, period = "month")
 #>        start        end group return_pct
 #> 1 2024-02-01 2024-02-29   Feb   5.965362
 #> 2 2024-03-01 2024-03-31   Mar   6.389647
 #> 3 2024-04-01 2024-04-30   Apr   6.177292
-head(seasonal_returns(history, "day"))
+head(seasonal_returns(history = history, period = "day"))
 #>        start        end     group return_pct
 #> 1 2024-01-02 2024-01-02   Tuesday        0.2
 #> 2 2024-01-03 2024-01-03 Wednesday        0.2

@@ -23,6 +23,6 @@ A `tagList` of Shiny UI elements.
 
 ``` r
 if (FALSE) { # \dontrun{
-shiny::fluidPage(golemcrypto:::mod_treemap_ui("treemap"))
+shiny::fluidPage(golemcrypto:::mod_treemap_ui(id = "treemap"))
 } # }
 ```

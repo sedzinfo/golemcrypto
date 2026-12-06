@@ -41,8 +41,8 @@ if (FALSE) { # \dontrun{
 # inside app_server():
 function(input, output, session) {
   dark_mode <- reactive(input$dark_mode)
-  history <- mod_timeseries_server("timeseries", coins, dark_mode)
-  mod_drawdowns_server("drawdowns", history, dark_mode)
+  history <- mod_timeseries_server(id = "timeseries", coins = coins, dark_mode = dark_mode)
+  mod_drawdowns_server(id = "drawdowns", history = history, dark_mode = dark_mode)
 }
 } # }
 ```

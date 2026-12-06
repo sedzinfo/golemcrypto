@@ -32,6 +32,6 @@ when the coin only rose and 50 when it did not move.
 ## Examples
 
 ``` r
-rsi(c(100, 101, 102, 101, 103, 104, 103, 105), days = 3)
+rsi(close = c(100, 101, 102, 101, 103, 104, 103, 105), days = 3)
 #> [1]       NA       NA       NA 66.66667 83.33333 87.87879 62.36559 79.88506
 ```

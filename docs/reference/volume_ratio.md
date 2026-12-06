@@ -30,6 +30,6 @@ A numeric vector as long as `volume`, `NA` where there is no ratio.
 ## Examples
 
 ``` r
-golemcrypto:::volume_ratio(c(rep(100, 30), 300, 50), days = 30)
+golemcrypto:::volume_ratio(volume = c(rep(100, 30), 300, 50), days = 30)
 #>  [1]  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA 3.0 0.5
 ```

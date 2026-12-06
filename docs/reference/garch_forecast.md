@@ -55,7 +55,8 @@ the middle half, and `median`.
 
 ``` r
 garch <- list(mu = 0.05, omega = 0.4, alpha = 0.1, beta = 0.85, nu = 4)
-golemcrypto:::garch_forecast(garch, e_last = -5, variance_last = 6, days = 7, level = 0.95)
+golemcrypto:::garch_forecast(garch = garch, e_last = -5, variance_last = 6, days = 7,
+                             level = 0.95)
 #>   day    sigma        low    low_50     median  high_50      high
 #> 1   1 2.828427  -5.502890 -1.431394 0.05000000 1.531394  5.602890
 #> 2   2 2.828427  -7.774688 -2.097403 0.08561467 2.272838  7.924958

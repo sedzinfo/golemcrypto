@@ -23,6 +23,6 @@ or `NA`.
 ## Examples
 
 ``` r
-golemcrypto:::volume_verdict(c(10, 100, 1000, 5000))
+golemcrypto:::volume_verdict(one_in_days = c(10, 100, 1000, 5000))
 #> [1] "normal"    "unusual"   "rare"      "very rare"
 ```

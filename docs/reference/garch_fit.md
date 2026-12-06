@@ -30,7 +30,7 @@ variance of the first day, or `NULL` when the fit fails.
 
 ``` r
 set.seed(1)
-golemcrypto:::garch_fit(rnorm(1000, sd = 3))[c("alpha", "beta", "nu")]
+golemcrypto:::garch_fit(r = rnorm(1000, sd = 3))[c("alpha", "beta", "nu")]
 #> $alpha
 #> [1] 3.165167e-05
 #> 

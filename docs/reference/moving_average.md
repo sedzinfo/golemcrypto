@@ -29,6 +29,6 @@ younger than the average.
 ## Examples
 
 ``` r
-moving_average(c(1, 2, 3, 4, 5), days = 3)
+moving_average(close = c(1, 2, 3, 4, 5), days = 3)
 #> [1] NA NA  2  3  4
 ```

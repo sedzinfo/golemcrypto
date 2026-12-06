@@ -28,6 +28,6 @@ A `tagList` of Shiny UI elements.
 
 ``` r
 if (FALSE) { # \dontrun{
-shiny::fluidPage(golemcrypto:::mod_seasonality_ui("seasonality"))
+shiny::fluidPage(golemcrypto:::mod_seasonality_ui(id = "seasonality"))
 } # }
 ```

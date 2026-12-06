@@ -24,6 +24,6 @@ A `tagList` of Shiny UI elements.
 
 ``` r
 if (FALSE) { # \dontrun{
-shiny::fluidPage(golemcrypto:::mod_top100_ui("top100"))
+shiny::fluidPage(golemcrypto:::mod_top100_ui(id = "top100"))
 } # }
 ```

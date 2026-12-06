@@ -26,6 +26,6 @@ holds the value of day t - days.
 ## Examples
 
 ``` r
-golemcrypto:::shift(1:5, 2)
+golemcrypto:::shift(x = 1:5, days = 2)
 #> [1] NA NA  1  2  3
 ```

@@ -22,6 +22,6 @@ A numeric vector as long as `close`, from -100 to 0.
 ## Examples
 
 ``` r
-drawdown(c(100, 120, 90, 130, 65))
+drawdown(close = c(100, 120, 90, 130, 65))
 #> [1]   0   0 -25   0 -50
 ```

@@ -22,6 +22,6 @@ years".
 ## Examples
 
 ``` r
-golemcrypto:::how_often(c(0, 0.25, 3))
+golemcrypto:::how_often(per_year = c(0, 0.25, 3))
 #> [1] "never before in its history" "about once every 4.0 years"  "about 3.0 times a year"     
 ```

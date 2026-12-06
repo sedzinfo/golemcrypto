@@ -23,8 +23,8 @@ column named after the period, such as `month`.
 ## Examples
 
 ``` r
-btc <- get_history("Bitcoin (BTC)", as.Date("2013-04-29"))
-golemcrypto:::seasonality_csv(seasonality_analysis(btc, "month"))
+btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
+golemcrypto:::seasonality_csv(analysis = seasonality_analysis(history = btc, period = "month"))
 #>    month returns   mean_pct median_pct   up_pct   best_pct worst_pct
 #> 1    Jan      13 -0.2909088  0.6910592 53.84615  39.835567 -32.08346
 #> 2    Feb      13  6.8058464 11.4810969 69.23077  43.716856 -33.81771

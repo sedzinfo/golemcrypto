@@ -43,7 +43,7 @@ None. Called for its side effect of registering the module server.
 if (FALSE) { # \dontrun{
 # inside app_server():
 function(input, output, session) {
-  mod_compare_server("compare", coins, reactive(input$dark_mode))
+  mod_compare_server(id = "compare", coins = coins, dark_mode = reactive(input$dark_mode))
 }
 } # }
 ```

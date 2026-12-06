@@ -63,15 +63,15 @@
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">btc</span> <span class="op">&lt;-</span> <span class="fu"><a href="get_history.html">get_history</a></span><span class="op">(</span><span class="st">"Bitcoin (BTC)"</span>, <span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="st">"2013-04-29"</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu">golemcrypto</span><span class="fu">:::</span><span class="fu">drawdown_now_text</span><span class="op">(</span><span class="fu"><a href="drawdown_analysis.html">drawdown_analysis</a></span><span class="op">(</span><span class="va">btc</span><span class="op">)</span><span class="op">)</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">btc</span> <span class="op">&lt;-</span> <span class="fu"><a href="get_history.html">get_history</a></span><span class="op">(</span>labels <span class="op">=</span> <span class="st">"Bitcoin (BTC)"</span>, start_date <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="st">"2013-04-29"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">golemcrypto</span><span class="fu">:::</span><span class="fu">drawdown_now_text</span><span class="op">(</span>analysis <span class="op">=</span> <span class="fu"><a href="drawdown_analysis.html">drawdown_analysis</a></span><span class="op">(</span>history <span class="op">=</span> <span class="va">btc</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $headline</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Now: −63.6% from the all-time high, in its 4th deepest fall"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Now: −65.5% from the all-time high, in its 4th deepest fall"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $points</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "The all-time high: $124,753 on 6 Oct 2025, 424 days ago. The lowest close since: $45,358 on 4 Dec 2026, −63.6%."                                                                                                    </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [2] "Back to the high takes a rise of +175.0% from the last close of $45,358."                                                                                                                                           </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3] "Earlier falls as deep as −63.6% or deeper: 3. They got back to their high 847 to 1,127 days (median 1,080) after the peak, and 469 to 721 days (median 716) after the trough. This fall has lasted 424 days so far."</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "The all-time high: $124,753 on 6 Oct 2025, 425 days ago. The lowest close since: $43,018 on 5 Dec 2026, −65.5%."                                                                                                    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [2] "Back to the high takes a rise of +190.0% from the last close of $43,018."                                                                                                                                           </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3] "Earlier falls as deep as −65.5% or deeper: 3. They got back to their high 847 to 1,127 days (median 1,080) after the peak, and 469 to 721 days (median 716) after the trough. This fall has lasted 425 days so far."</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 </code></pre></div>
     </div>

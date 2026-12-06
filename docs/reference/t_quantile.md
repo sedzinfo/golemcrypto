@@ -25,6 +25,6 @@ The quantiles, in standard deviations.
 ## Examples
 
 ``` r
-golemcrypto:::t_quantile(c(0.025, 0.975), nu = 4)
+golemcrypto:::t_quantile(p = c(0.025, 0.975), nu = 4)
 #> [1] -1.963243  1.963243
 ```

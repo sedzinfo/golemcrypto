@@ -41,12 +41,13 @@ and `ongoing`.
 ## Examples
 
 ``` r
-drawdown_episodes(c(100, 120, 90, 130, 65, 70), as.Date("2026-01-01") + 0:5)
+drawdown_episodes(close = c(100, 120, 90, 130, 65, 70), date = as.Date("2026-01-01") + 0:5)
 #>    peak_date peak_price trough_date trough_price depth_pct days_to_trough recovery_date days_to_recover days_total ongoing
 #> 1 2026-01-04        130  2026-01-05           65       -50              1          <NA>              NA          2    TRUE
 #> 2 2026-01-02        120  2026-01-03           90       -25              1    2026-01-04               1          2   FALSE
 # only the falls of at least 40%
-drawdown_episodes(c(100, 120, 90, 130, 65, 70), as.Date("2026-01-01") + 0:5, min_depth = 40)
+drawdown_episodes(close = c(100, 120, 90, 130, 65, 70), date = as.Date("2026-01-01") + 0:5,
+                  min_depth = 40)
 #>    peak_date peak_price trough_date trough_price depth_pct days_to_trough recovery_date days_to_recover days_total ongoing
 #> 1 2026-01-04        130  2026-01-05           65       -50              1          <NA>              NA          2    TRUE
 ```

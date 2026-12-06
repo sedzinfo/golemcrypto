@@ -30,7 +30,7 @@ history <- data.frame(
   timestamp = as.Date(c("2024-01-31", "2024-02-29", "2024-03-31")),
   close = c(100, 110, 121)
 )
-monthly_returns(history)
+monthly_returns(history = history)
 #>      Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec
 #> 2024  NA  10  10  NA  NA  NA  NA  NA  NA  NA  NA  NA
 ```

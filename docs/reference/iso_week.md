@@ -23,6 +23,6 @@ Integers from 1 to 53.
 ## Examples
 
 ``` r
-golemcrypto:::iso_week(as.Date(c("2021-01-03", "2024-01-01", "2024-12-30")))
+golemcrypto:::iso_week(date = as.Date(c("2021-01-03", "2024-01-01", "2024-12-30")))
 #> [1] 53  1  1
 ```

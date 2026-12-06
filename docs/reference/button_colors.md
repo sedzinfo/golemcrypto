@@ -23,7 +23,7 @@ plotly `rangeselector`.
 ## Examples
 
 ``` r
-golemcrypto:::button_colors("dark")
+golemcrypto:::button_colors(mode = "dark")
 #> $bgcolor
 #> [1] "#343a40"
 #> 

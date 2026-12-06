@@ -31,7 +31,7 @@ history <- data.frame(
   timestamp = rep(as.Date("2024-01-01") + 0:2, 2),
   close = c(10, 11, 12, 200, 180, 220)
 )
-normalize_prices(history)
+normalize_prices(history = history)
 #>   name_symbol  timestamp close index
 #> 1   Alpha (A) 2024-01-01    10   100
 #> 2   Alpha (A) 2024-01-02    11   110

@@ -37,8 +37,8 @@ A `tagList` of Shiny UI elements.
 if (FALSE) { # \dontrun{
 coins <- golemcrypto:::get_coins()
 shiny::fluidPage(golemcrypto:::mod_compare_ui(
-                "compare",
-                 coins,
-                 c("Bitcoin (BTC)", "Ethereum (ETH)")))
+                id = "compare",
+                 coins = coins,
+                 top_coins = c("Bitcoin (BTC)", "Ethereum (ETH)")))
 } # }
 ```

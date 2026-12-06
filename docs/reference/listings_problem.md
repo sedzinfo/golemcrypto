@@ -31,6 +31,6 @@ info <- list(
     usage = list(current_month = list(credits_left = 0))
   )
 )
-golemcrypto:::listings_problem(info)
+golemcrypto:::listings_problem(info = info)
 #> [1] "The app has reached its monthly limit of CoinMarketCap requests, so the market data cannot be downloaded until the limit resets on 1 November 2026 at 00:00 UTC. Please come back then."
 ```

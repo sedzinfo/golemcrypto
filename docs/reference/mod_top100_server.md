@@ -34,7 +34,7 @@ None. Called for its side effect of registering the module server.
 if (FALSE) { # \dontrun{
 # inside app_server():
 function(input, output, session) {
-  mod_top100_server("top100", reactive(get_listings()))
+  mod_top100_server(id = "top100", listings = reactive(get_listings()))
 }
 } # }
 ```

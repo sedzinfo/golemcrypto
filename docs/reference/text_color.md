@@ -21,6 +21,6 @@ A CSS color, the body text color of Bootstrap in that mode.
 ## Examples
 
 ``` r
-golemcrypto:::text_color("dark")
+golemcrypto:::text_color(mode = "dark")
 #> [1] "#dee2e6"
 ```

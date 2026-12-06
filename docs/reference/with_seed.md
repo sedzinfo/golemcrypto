@@ -27,6 +27,6 @@ The value of `code`.
 ## Examples
 
 ``` r
-golemcrypto:::with_seed(1, runif(2))
+golemcrypto:::with_seed(seed = 1, code = runif(2))
 #> [1] 0.2655087 0.3721239
 ```

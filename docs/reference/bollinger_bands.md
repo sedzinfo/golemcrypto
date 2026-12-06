@@ -38,7 +38,7 @@ for the first `days - 1` days.
 ## Examples
 
 ``` r
-bollinger_bands(c(10, 11, 12, 11, 10, 12, 14), days = 3)
+bollinger_bands(close = c(10, 11, 12, 11, 10, 12, 14), days = 3)
 #>     middle    upper     lower
 #> 1       NA       NA        NA
 #> 2       NA       NA        NA

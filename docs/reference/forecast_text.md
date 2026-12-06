@@ -28,7 +28,7 @@ A list with a `headline` and `points`, a character vector of sentences.
 
 ``` r
 if (FALSE) { # \dontrun{
-btc <- get_history("Bitcoin (BTC)", as.Date("2013-04-29"))
-golemcrypto:::forecast_text(volatility_analysis(btc), format)
+btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
+golemcrypto:::forecast_text(analysis = volatility_analysis(history = btc), p_text = format)
 } # }
 ```

@@ -25,6 +25,6 @@ A `div` of Shiny UI elements.
 
 ``` r
 if (FALSE) { # \dontrun{
-shiny::fluidPage(golemcrypto:::mod_about_ui("about"))
+shiny::fluidPage(golemcrypto:::mod_about_ui(id = "about"))
 } # }
 ```

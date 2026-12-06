@@ -29,8 +29,8 @@ A numeric vector as long as `x`.
 ## Examples
 
 ``` r
-golemcrypto:::rolling_sum(1:5, 2)
+golemcrypto:::rolling_sum(x = 1:5, width = 2)
 #> [1] NA  3  5  7  9
-golemcrypto:::rolling_sd(c(1, 3, 2, 5, 4), 3)
+golemcrypto:::rolling_sd(x = c(1, 3, 2, 5, 4), width = 3)
 #> [1]       NA       NA 1.000000 1.527525 1.527525
 ```
