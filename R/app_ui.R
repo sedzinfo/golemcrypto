@@ -1,5 +1,5 @@
 ##########################################################################################
-# 
+#
 ##########################################################################################
 #' @title The application user interface
 #' @description A navbar page with one tab per module, a light/dark mode toggle
@@ -16,8 +16,10 @@
 #' @examples
 #' \dontrun{
 #' coins <- get_coins()
-#' shiny::shinyApp(ui = app_ui(coins = coins, top_coins = get_listings()$data$name_symbol),
-#'                 server = app_server(coins = coins))
+#' shiny::shinyApp(
+#'   ui = app_ui(coins = coins, top_coins = get_listings()$data$name_symbol),
+#'   server = app_server(coins = coins)
+#' )
 #' }
 app_ui <- function(coins, top_coins, analytics = FALSE, keep_alive = TRUE) {
   app_name <- "Crypto Time Series Analyzer"

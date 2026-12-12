@@ -34,7 +34,8 @@ This article shows the price charts. [Volatility, drawdowns and seasonality](ana
 
 ```{r install, eval = FALSE}
 install.packages("golemcrypto",
-  repos = c("https://sedzinfo.r-universe.dev", "https://cloud.r-project.org"))
+  repos = c("https://sedzinfo.r-universe.dev", "https://cloud.r-project.org")
+)
 ```
 
 ```{r library}
@@ -91,8 +92,10 @@ plot_timeseries(history = btc, bollinger = TRUE, show_rsi = TRUE)
 `bollinger_bands()` and `rsi()` calculate them, for your own charts or tables:
 
 ```{r indicators}
-indicators <- data.frame(date = btc$timestamp, close = btc$close,
-                         bollinger_bands(close = btc$close), rsi = rsi(close = btc$close))
+indicators <- data.frame(
+  date = btc$timestamp, close = btc$close,
+  bollinger_bands(close = btc$close), rsi = rsi(close = btc$close)
+)
 tail(indicators, 3)
 ```
 
@@ -110,8 +113,10 @@ plot_compare(prices = prices)
 To see how the coins did against one of them, pass the normalized prices to `relative_prices()` with the `name_symbol` of that coin, the base. Each of the other lines is then its ratio to the base, 100 at the start: above 100 the coin did better than the base since then, below it worse, so Ethereum relative to Bitcoin is the ETH/BTC ratio. Tell `plot_compare()` the base, for the title and a dashed line at 100:
 
 ```{r relative, fig.height = 7}
-plot_compare(prices = relative_prices(prices = prices, base = "Bitcoin (BTC)"),
-             base = "Bitcoin (BTC)")
+plot_compare(
+  prices = relative_prices(prices = prices, base = "Bitcoin (BTC)"),
+  base = "Bitcoin (BTC)"
+)
 ```
 
 ## Monthly returns

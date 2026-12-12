@@ -13,8 +13,10 @@
 #' @keywords internal
 #' @examples
 #' \dontrun{
-#' shiny::fluidPage(golemcrypto:::mod_timeseries_ui(id = "timeseries",
-#'                                                  coins = golemcrypto:::get_coins()))
+#' shiny::fluidPage(golemcrypto:::mod_timeseries_ui(
+#'   id = "timeseries",
+#'   coins = golemcrypto:::get_coins()
+#' ))
 #' }
 mod_timeseries_ui <- function(id, coins) {
   ns <- NS(id)
@@ -27,8 +29,10 @@ mod_timeseries_ui <- function(id, coins) {
         # the page's own colors follow the light/dark mode, the default light button stays white
         options = list(`live-search` = TRUE, style = "border bg-body text-body")
       ),
-      checkboxGroupInput(ns("indicators"), label = "Indicators", inline = TRUE,
-                         choices = c("Bollinger bands" = "bollinger", "RSI" = "rsi")),
+      checkboxGroupInput(ns("indicators"),
+        label = "Indicators", inline = TRUE,
+        choices = c("Bollinger bands" = "bollinger", "RSI" = "rsi")
+      ),
       div(class = "mb-3", downloadButton(ns("csv"), "CSV"))
     ),
     shinycssloaders::withSpinner(
@@ -58,8 +62,10 @@ mod_timeseries_ui <- function(id, coins) {
 #' \dontrun{
 #' # inside app_server():
 #' function(input, output, session) {
-#'   history <- mod_timeseries_server(id = "timeseries", coins = coins,
-#'                                    dark_mode = reactive(input$dark_mode))
+#'   history <- mod_timeseries_server(
+#'     id = "timeseries", coins = coins,
+#'     dark_mode = reactive(input$dark_mode)
+#'   )
 #' }
 #' }
 mod_timeseries_server <- function(id, coins, dark_mode) {

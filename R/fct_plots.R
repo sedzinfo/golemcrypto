@@ -1,5 +1,5 @@
 ##########################################################################################
-# 
+#
 ##########################################################################################
 #' @title Date range buttons of the timeseries chart
 #' @noRd
@@ -13,7 +13,7 @@ range_buttons <- list(
   list(step = "all")
 )
 ##########################################################################################
-# 
+#
 ##########################################################################################
 #' @title Colors of the moving average lines, in the order of the averages
 #' @description Blue and purple first, which stand out from the orange close
@@ -181,8 +181,10 @@ plot_timeseries <- function(history, mode = "light", averages = c(50, 200), show
     # overbought above 70 and oversold below 30; set directly, as layout() drops a list of shapes
     # without names
     chart$x$layout$shapes <- lapply(c(30, 70), function(level) {
-      list(type = "line", xref = "paper", x0 = 0, x1 = 1, yref = "y2", y0 = level, y1 = level,
-           line = list(width = 1, dash = "dash", color = text_color(mode)))
+      list(
+        type = "line", xref = "paper", x0 = 0, x1 = 1, yref = "y2", y0 = level, y1 = level,
+        line = list(width = 1, dash = "dash", color = text_color(mode))
+      )
     })
   }
   chart %>%
@@ -206,7 +208,7 @@ plot_timeseries <- function(history, mode = "light", averages = c(50, 200), show
     htmlwidgets::onRender(paste(readLines(app_sys("js/fit_y_axes.js"), warn = FALSE), collapse = "\n"))
 }
 ##########################################################################################
-# 
+#
 ##########################################################################################
 #' @title Line chart of normalized close prices
 #' @description One line per coin, with buttons that switch the y axis between
@@ -222,15 +224,21 @@ plot_timeseries <- function(history, mode = "light", averages = c(50, 200), show
 #' history <- get_history(labels = c("Bitcoin (BTC)", "Ethereum (ETH)", "Solana (SOL)"))
 #' plot_compare(prices = normalize_prices(history = history))
 #' # against Bitcoin
-#' plot_compare(prices = relative_prices(prices = normalize_prices(history = history),
-#'                                       base = "Bitcoin (BTC)"),
-#'              base = "Bitcoin (BTC)")
+#' plot_compare(
+#'   prices = relative_prices(
+#'     prices = normalize_prices(history = history),
+#'     base = "Bitcoin (BTC)"
+#'   ),
+#'   base = "Bitcoin (BTC)"
+#' )
 plot_compare <- function(prices, mode = "light", base = NULL) {
   title <- if (is.null(base)) {
     paste0("Normalized close (", min(prices$timestamp), " = 100)")
   } else {
-    paste0("Relative to ", base, " (", min(prices$timestamp), " = 100)",
-           "<br><sup>Above 100: better than the base since then</sup>")
+    paste0(
+      "Relative to ", base, " (", min(prices$timestamp), " = 100)",
+      "<br><sup>Above 100: better than the base since then</sup>"
+    )
   }
   chart <- plotly::plot_ly(prices,
     x = ~timestamp,
@@ -366,7 +374,7 @@ plot_treemap <- function(listings, mode = "light") {
     plot_theme(mode)
 }
 ##########################################################################################
-# 
+#
 ##########################################################################################
 #' @title Heatmap of monthly returns by year
 #' @description Months are colored from red to green by their return. The color
@@ -500,8 +508,10 @@ plot_volatility <- function(analysis, mode = "light", days = 90, context_days = 
 #' btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
 #' plot_forecast(analysis = volatility_analysis(history = btc))
 #' # the next 14 days after the last 60 closes
-#' plot_forecast(analysis = volatility_analysis(history = btc, forecast_days = 14),
-#'               context_days = 60)
+#' plot_forecast(
+#'   analysis = volatility_analysis(history = btc, forecast_days = 14),
+#'   context_days = 60
+#' )
 plot_forecast <- function(analysis, mode = "light", context_days = 30) {
   if (is.null(analysis$forecast)) {
     stop("The analysis has no forecast, as the GARCH model could not be fitted: see volatility_analysis().", call. = FALSE)
@@ -833,11 +843,11 @@ seasonality_table <- function(analysis) {
     DT::formatStyle("Up", backgroundColor = shade(groups$up_pct, 50))
 }
 ##########################################################################################
-# 
+#
 ##########################################################################################
 #' @title Table of the market listings
-#' @description A sortable table with 100 rows per page and numbers rounded 
-#' to 2 decimals, showing the price in dollars and the price changes in 
+#' @description A sortable table with 100 rows per page and numbers rounded
+#' to 2 decimals, showing the price in dollars and the price changes in
 #' percent. Losses are shaded red and gains green, more strongly the larger the
 #' change, in steps of 0.1 percentile from the 5th to the 95th. Changes near
 #' zero keep the table's own background, so the table suits the light and the

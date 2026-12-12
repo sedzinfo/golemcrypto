@@ -1,5 +1,5 @@
 ##########################################################################################
-# 
+#
 ##########################################################################################
 #' @title Launch the Crypto Time Series Analyzer
 #' @description Starts an interactive 'shiny' application for exploring

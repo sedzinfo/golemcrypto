@@ -1,5 +1,5 @@
 ##########################################################################################
-# 
+#
 ##########################################################################################
 #' @title The application server logic
 #' @description Wires up the module of each tab. The market listings are
@@ -13,8 +13,10 @@
 #' @examples
 #' \dontrun{
 #' coins <- get_coins()
-#' shiny::shinyApp(ui = app_ui(coins = coins, top_coins = get_listings()$data$name_symbol),
-#'                 server = app_server(coins = coins))
+#' shiny::shinyApp(
+#'   ui = app_ui(coins = coins, top_coins = get_listings()$data$name_symbol),
+#'   server = app_server(coins = coins)
+#' )
 #' }
 app_server <- function(coins) {
   function(input, output, session) {

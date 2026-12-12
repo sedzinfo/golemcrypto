@@ -88,8 +88,10 @@ use_api_key <- function(api_key = Sys.getenv("COINMARKETCAP_APIKEY")) {
 #' @return A character vector with one label per row of `coins`.
 #' @keywords internal
 #' @examples
-#' golemcrypto:::coin_label(coins = data.frame(name = c("Bitcoin", "Ethereum"),
-#'                                             symbol = c("BTC", "ETH")))
+#' golemcrypto:::coin_label(coins = data.frame(
+#'   name = c("Bitcoin", "Ethereum"),
+#'   symbol = c("BTC", "ETH")
+#' ))
 coin_label <- function(coins) {
   paste0(coins$name, " (", coins$symbol, ")")
 }
@@ -280,8 +282,10 @@ get_listings <- function() {
 #' @examples
 #' \dontrun{
 #' coins <- get_coins()
-#' golemcrypto:::download_history(coin = coins[coins$name_symbol == "Bitcoin (BTC)", ],
-#'                                start_date = Sys.Date() - 30)
+#' golemcrypto:::download_history(
+#'   coin = coins[coins$name_symbol == "Bitcoin (BTC)", ],
+#'   start_date = Sys.Date() - 30
+#' )
 #' }
 download_history <- function(coin, start_date) {
   tryCatch(
@@ -381,8 +385,10 @@ keep_history <- function(key, history, from) {
 #' @examples
 #' \dontrun{
 #' coins <- get_coins()
-#' golemcrypto:::coin_history(coin = coins[coins$name_symbol == "Bitcoin (BTC)", ],
-#'                            start_date = Sys.Date() - 30)
+#' golemcrypto:::coin_history(
+#'   coin = coins[coins$name_symbol == "Bitcoin (BTC)", ],
+#'   start_date = Sys.Date() - 30
+#' )
 #' }
 coin_history <- function(coin, start_date) {
   key <- paste0("history_", coin$id)

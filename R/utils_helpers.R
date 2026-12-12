@@ -1,5 +1,5 @@
 ##########################################################################################
-# 
+#
 ##########################################################################################
 #' @title Color of a price change
 #' @description Losses are red and gains green, more opaque the larger the
@@ -42,7 +42,7 @@ text_color <- function(mode) {
   if (identical(mode, "dark")) "#dee2e6" else "#212529"
 }
 ##########################################################################################
-# 
+#
 ##########################################################################################
 #' @title Match a plotly chart to the light or dark mode of the app
 #' @description plotly ignores the Bootstrap theme, so the backgrounds are
@@ -69,7 +69,7 @@ plot_theme <- function(p, mode) {
   ))
 }
 ##########################################################################################
-# 
+#
 ##########################################################################################
 #' @title Background colors of plotly buttons for the light or dark mode
 #' @description plotly buttons default to a light background, which hides the
@@ -88,7 +88,7 @@ button_colors <- function(mode) {
   }
 }
 ##########################################################################################
-# 
+#
 ##########################################################################################
 #' @title Stop when a price history holds more than one coin
 #' @description For the functions that work on one coin at a time, so that a
@@ -111,7 +111,7 @@ check_one_coin <- function(history) {
   invisible(history)
 }
 ##########################################################################################
-# 
+#
 ##########################################################################################
 #' @title Minutes since a time
 #' @param time POSIXct.
@@ -123,7 +123,7 @@ minutes_since <- function(time) {
   as.numeric(difftime(Sys.time(), time, units = "mins"))
 }
 ##########################################################################################
-# 
+#
 ##########################################################################################
 #' @title Text with the source and time of the market listings
 #' @param time POSIXct. When the listings were downloaded, `NULL` when no
@@ -135,8 +135,10 @@ minutes_since <- function(time) {
 #' @keywords internal
 #' @examples
 #' golemcrypto:::updated_text(time = Sys.time())
-#' golemcrypto:::updated_text(time = Sys.time(),
-#'                            problem = "The market data cannot be downloaded right now.")
+#' golemcrypto:::updated_text(
+#'   time = Sys.time(),
+#'   problem = "The market data cannot be downloaded right now."
+#' )
 updated_text <- function(time, problem = NULL) {
   if (is.null(time)) {
     return(NULL)

@@ -1,5 +1,5 @@
 ##########################################################################################
-# 
+#
 ##########################################################################################
 #' @title Path to a file installed with the package
 #' @param ... Character vectors with the subdirectories and file name, as in

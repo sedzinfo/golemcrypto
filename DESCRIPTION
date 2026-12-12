@@ -45,4 +45,4 @@ URL: https://sedzinfo.github.io/golemcrypto/, https://github.com/sedzinfo/golemc
 BugReports: https://github.com/sedzinfo/golemcrypto/issues
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2

@@ -35,6 +35,8 @@ on the first day.
 \examples{
 drawdown_episodes(close = c(100, 120, 90, 130, 65, 70), date = as.Date("2026-01-01") + 0:5)
 # only the falls of at least 40\%
-drawdown_episodes(close = c(100, 120, 90, 130, 65, 70), date = as.Date("2026-01-01") + 0:5,
-                  min_depth = 40)
+drawdown_episodes(
+  close = c(100, 120, 90, 130, 65, 70), date = as.Date("2026-01-01") + 0:5,
+  min_depth = 40
+)
 }

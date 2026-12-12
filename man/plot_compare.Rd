@@ -27,7 +27,11 @@ a linear and a log scale.
 history <- get_history(labels = c("Bitcoin (BTC)", "Ethereum (ETH)", "Solana (SOL)"))
 plot_compare(prices = normalize_prices(history = history))
 # against Bitcoin
-plot_compare(prices = relative_prices(prices = normalize_prices(history = history),
-                                      base = "Bitcoin (BTC)"),
-             base = "Bitcoin (BTC)")
+plot_compare(
+  prices = relative_prices(
+    prices = normalize_prices(history = history),
+    base = "Bitcoin (BTC)"
+  ),
+  base = "Bitcoin (BTC)"
+)
 }

@@ -29,6 +29,8 @@ lower panel of \code{\link[=plot_volatility]{plot_volatility()}}, on its own.
 btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
 plot_forecast(analysis = volatility_analysis(history = btc))
 # the next 14 days after the last 60 closes
-plot_forecast(analysis = volatility_analysis(history = btc, forecast_days = 14),
-              context_days = 60)
+plot_forecast(
+  analysis = volatility_analysis(history = btc, forecast_days = 14),
+  context_days = 60
+)
 }

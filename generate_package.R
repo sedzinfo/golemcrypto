@@ -22,7 +22,7 @@ if ("golemcrypto" %in% rownames(installed.packages())) remove.packages("golemcry
 install()
 library(golemcrypto)
 
-pkgdown::build_site(getwd() ,lazy = TRUE)
+pkgdown::build_site(getwd(), lazy = TRUE)
 system("R CMD Rd2pdf . --force --no-preview --output=golemcrypto.pdf")
 if (.Platform$OS.type == "windows") shell.exec("golemcrypto.pdf") else system("evince golemcrypto.pdf")
 system("R CMD build . --resave-data")
@@ -30,5 +30,3 @@ system("R CMD build . --resave-data")
 readRenviron("~/GitHub/golemcrypto/.Renviron")
 Sys.getenv("COINMARKETCAP_APIKEY")
 golemcrypto::run_app()
-
-

@@ -18,7 +18,9 @@ arguments of \code{\link[=get_history]{get_history()}}, and in the pickers, tabl
 app.
 }
 \examples{
-golemcrypto:::coin_label(coins = data.frame(name = c("Bitcoin", "Ethereum"),
-                                            symbol = c("BTC", "ETH")))
+golemcrypto:::coin_label(coins = data.frame(
+  name = c("Bitcoin", "Ethereum"),
+  symbol = c("BTC", "ETH")
+))
 }
 \keyword{internal}

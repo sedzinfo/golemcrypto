@@ -45,8 +45,10 @@ mod_treemap_ui <- function(id) {
 #' \dontrun{
 #' # inside app_server():
 #' function(input, output, session) {
-#'   mod_treemap_server(id = "treemap", listings = reactive(get_listings()),
-#'                      dark_mode = reactive(input$dark_mode))
+#'   mod_treemap_server(
+#'     id = "treemap", listings = reactive(get_listings()),
+#'     dark_mode = reactive(input$dark_mode)
+#'   )
 #' }
 #' }
 mod_treemap_server <- function(id, listings, dark_mode) {

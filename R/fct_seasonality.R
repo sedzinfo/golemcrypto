@@ -113,7 +113,10 @@ effect_days <- function(date, period = c("turn", "santa")) {
   date <- as.Date(date)
   day <- as.POSIXlt(date)$mday
   month <- as.POSIXlt(date)$mon + 1
-  levels <- switch(period, turn = c("Turn of the month", "Rest of the month"), santa = c("Santa rally", "Other days"))
+  levels <- switch(period,
+    turn = c("Turn of the month", "Rest of the month"),
+    santa = c("Santa rally", "Other days")
+  )
   inside <- switch(period,
     # the last day of a month is the one before the first of the next
     turn = day <= 3 | as.POSIXlt(date + 1)$mday == 1,
@@ -193,7 +196,8 @@ seasonal_returns <- function(history, period = c("day", "week", "month", "year",
     month = factor(month.abb[as.POSIXlt(returns$start)$mon + 1], levels = month.abb),
     year = factor(cycle_names[as.POSIXlt(returns$start)$year %% 4 + 1], levels = cycle_names),
     half = factor(ifelse(as.POSIXlt(returns$start)$mon == 4, "May to October", "November to April"),
-                  levels = c("May to October", "November to April"))
+      levels = c("May to October", "November to April")
+    )
   )
   rownames(returns) <- NULL
   returns[c("start", "end", "group", "return_pct")]
@@ -246,8 +250,10 @@ seasonality_analysis <- function(history, period = c("day", "week", "month", "ye
     return(NULL)
   }
   summarise <- function(x) {
-    list(returns = length(x), mean_pct = mean(x), median_pct = stats::median(x), up_pct = mean(x > 0) * 100,
-         best_pct = max(x), worst_pct = min(x))
+    list(
+      returns = length(x), mean_pct = mean(x), median_pct = stats::median(x), up_pct = mean(x > 0) * 100,
+      best_pct = max(x), worst_pct = min(x)
+    )
   }
   groups <- droplevels(returns$group)
   rows <- lapply(split(returns$return_pct, groups), function(x) as.data.frame(summarise(x)))

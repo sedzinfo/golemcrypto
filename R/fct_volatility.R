@@ -63,8 +63,10 @@ shift <- function(x, days) {
 #' @return A numeric vector of variances, as long as `e`.
 #' @keywords internal
 #' @examples
-#' golemcrypto:::garch_variance(e = c(1, -2, 0.5, 3), omega = 0.1, alpha = 0.1, beta = 0.8,
-#'                              start = 2)
+#' golemcrypto:::garch_variance(
+#'   e = c(1, -2, 0.5, 3), omega = 0.1, alpha = 0.1, beta = 0.8,
+#'   start = 2
+#' )
 garch_variance <- function(e, omega, alpha, beta, start) {
   if (length(e) == 1) {
     return(start)
@@ -224,8 +226,10 @@ with_seed <- function(seed, code) {
 #' @keywords internal
 #' @examples
 #' garch <- list(mu = 0.05, omega = 0.4, alpha = 0.1, beta = 0.85, nu = 4)
-#' golemcrypto:::garch_forecast(garch = garch, e_last = -5, variance_last = 6, days = 7,
-#'                              level = 0.95)
+#' golemcrypto:::garch_forecast(
+#'   garch = garch, e_last = -5, variance_last = 6, days = 7,
+#'   level = 0.95
+#' )
 garch_forecast <- function(garch, e_last, variance_last, days, level, paths = 50000) {
   outer <- (1 - level) / 2
   probs <- c(outer, 0.25, 0.5, 0.75, 1 - outer)

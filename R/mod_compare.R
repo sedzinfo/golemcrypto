@@ -16,9 +16,10 @@
 #' \dontrun{
 #' coins <- golemcrypto:::get_coins()
 #' shiny::fluidPage(golemcrypto:::mod_compare_ui(
-#'                 id = "compare",
-#'                  coins = coins,
-#'                  top_coins = c("Bitcoin (BTC)", "Ethereum (ETH)")))
+#'   id = "compare",
+#'   coins = coins,
+#'   top_coins = c("Bitcoin (BTC)", "Ethereum (ETH)")
+#' ))
 #' }
 mod_compare_ui <- function(id, coins, top_coins) {
   ns <- NS(id)

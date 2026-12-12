@@ -23,8 +23,10 @@ underneath.
 }
 \examples{
 \dontrun{
-shiny::fluidPage(golemcrypto:::mod_timeseries_ui(id = "timeseries",
-                                                 coins = golemcrypto:::get_coins()))
+shiny::fluidPage(golemcrypto:::mod_timeseries_ui(
+  id = "timeseries",
+  coins = golemcrypto:::get_coins()
+))
 }
 }
 \keyword{internal}
