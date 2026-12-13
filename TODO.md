@@ -1,5 +1,11 @@
 # TODO
 
+## App
+
+- **Links in light mode**: they take the theme's orange (`bs_theme(primary = "#F7931A")` in
+  R/app_ui.R:31), which on white has a contrast of 2.3:1; text needs 4.5:1. In dark mode the
+  links are yellow, as in every app (the shared apps.css).
+
 ## Help pages
 
 - **Size of the site**: `docs/` is 94 MB. `reference/plot_timeseries.html` is 18.4 MB, with
