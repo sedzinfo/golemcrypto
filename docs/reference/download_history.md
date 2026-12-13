@@ -33,7 +33,9 @@ or `NULL` when nothing could be downloaded.
 ``` r
 if (FALSE) { # \dontrun{
 coins <- get_coins()
-golemcrypto:::download_history(coin = coins[coins$name_symbol == "Bitcoin (BTC)", ],
-                               start_date = Sys.Date() - 30)
+golemcrypto:::download_history(
+  coin = coins[coins$name_symbol == "Bitcoin (BTC)", ],
+  start_date = Sys.Date() - 30
+)
 } # }
 ```

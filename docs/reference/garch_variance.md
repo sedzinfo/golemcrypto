@@ -31,7 +31,9 @@ A numeric vector of variances, as long as `e`.
 ## Examples
 
 ``` r
-golemcrypto:::garch_variance(e = c(1, -2, 0.5, 3), omega = 0.1, alpha = 0.1, beta = 0.8,
-                             start = 2)
+golemcrypto:::garch_variance(
+  e = c(1, -2, 0.5, 3), omega = 0.1, alpha = 0.1, beta = 0.8,
+  start = 2
+)
 #> [1] 2.000 1.800 1.940 1.677
 ```

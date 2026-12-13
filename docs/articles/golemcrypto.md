@@ -16,7 +16,7 @@ the market treemap and table.
 
 ## Install and load the package
 
-[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"golemcrypto"``,`` `` repos ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"https://sedzinfo.r-universe.dev"``, ``"https://cloud.r-project.org"``)``)`
+[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"golemcrypto"``,`` `` repos ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"https://sedzinfo.r-universe.dev"``, ``"https://cloud.r-project.org"``)`` ``)`
 
 [`library`](https://rdrr.io/r/base/library.html)`(`[`golemcrypto`](https://sedzinfo.github.io/golemcrypto/)`)`
 
@@ -37,7 +37,7 @@ lists all active coins, and its `name_symbol` column holds the labels:
 downloads the daily prices of one or more coins from a start date on, a
 year ago by default. CoinMarketCap’s data starts on 29 April 2013:
 
-`btc`` ``<-`` `[`get_history`](https://sedzinfo.github.io/golemcrypto/reference/get_history.md)`(``labels ``=`` ``"Bitcoin (BTC)"``, start_date ``=`` `[`as.Date`](https://rdrr.io/r/base/as.Date.html)`(``"2013-04-29"``)``)`` `[`tail`](https://rdrr.io/r/utils/head.html)`(``btc``[``, `[`c`](https://rdrr.io/r/base/c.html)`(``"timestamp"``, ``"open"``, ``"high"``, ``"low"``, ``"close"``, ``"volume"``)``]``)`` ``#> timestamp open high low close volume`` ``#> 4964 2026-11-30 59959.48 60558.73 57809.56 59535.66 30088675804`` ``#> 4965 2026-12-01 59535.66 61417.13 59202.95 59621.58 30630103883`` ``#> 4966 2026-12-02 59621.58 60655.29 58739.69 58867.99 23911390138`` ``#> 4967 2026-12-03 58867.99 59564.38 50785.41 52760.89 137902486079`` ``#> 4968 2026-12-04 52760.89 53516.57 41949.04 45358.29 95890660337`` ``#> 4969 2026-12-05 45358.29 45844.73 40863.93 43018.33 84404762936`
+`btc`` ``<-`` `[`get_history`](https://sedzinfo.github.io/golemcrypto/reference/get_history.md)`(``labels ``=`` ``"Bitcoin (BTC)"``, start_date ``=`` `[`as.Date`](https://rdrr.io/r/base/as.Date.html)`(``"2013-04-29"``)``)`` `[`tail`](https://rdrr.io/r/utils/head.html)`(``btc``[``, `[`c`](https://rdrr.io/r/base/c.html)`(``"timestamp"``, ``"open"``, ``"high"``, ``"low"``, ``"close"``, ``"volume"``)``]``)`` ``#> timestamp open high low close volume`` ``#> 4970 2026-12-06 43018.33 47245.13 42900.93 46408.95 40450212875`` ``#> 4971 2026-12-07 46408.95 48720.71 45854.12 47403.43 45959781146`` ``#> 4972 2026-12-08 47403.43 48131.64 46182.97 47297.52 27815064233`` ``#> 4973 2026-12-09 47297.52 51023.45 46805.16 50420.13 38810752320`` ``#> 4974 2026-12-10 50420.13 50432.03 46658.89 46876.63 30962856740`` ``#> 4975 2026-12-11 46876.63 47395.78 45646.02 46930.44 25486876649`
 
 Each coin’s prices are kept on disk between R sessions. Later calls
 download only the days since the last one, so they are fast.
@@ -79,7 +79,7 @@ and 70:
 and [`rsi()`](https://sedzinfo.github.io/golemcrypto/reference/rsi.md)
 calculate them, for your own charts or tables:
 
-`indicators`` ``<-`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(``date ``=`` ``btc``$``timestamp``, close ``=`` ``btc``$``close``,`` `` `[`bollinger_bands`](https://sedzinfo.github.io/golemcrypto/reference/bollinger_bands.md)`(``close ``=`` ``btc``$``close``)``, rsi ``=`` `[`rsi`](https://sedzinfo.github.io/golemcrypto/reference/rsi.md)`(``close ``=`` ``btc``$``close``)``)`` `[`tail`](https://rdrr.io/r/utils/head.html)`(``indicators``, ``3``)`` ``#> date close middle upper lower rsi`` ``#> 4967 2026-12-03 52760.89 60794.60 66305.89 55283.31 18.18291`` ``#> 4968 2026-12-04 45358.29 59856.11 68358.16 51354.07 12.71963`` ``#> 4969 2026-12-05 43018.33 58741.78 69608.32 47875.23 11.53937`
+`indicators`` ``<-`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`` `` date ``=`` ``btc``$``timestamp``, close ``=`` ``btc``$``close``,`` `` `[`bollinger_bands`](https://sedzinfo.github.io/golemcrypto/reference/bollinger_bands.md)`(``close ``=`` ``btc``$``close``)``, rsi ``=`` `[`rsi`](https://sedzinfo.github.io/golemcrypto/reference/rsi.md)`(``close ``=`` ``btc``$``close``)`` ``)`` `[`tail`](https://rdrr.io/r/utils/head.html)`(``indicators``, ``3``)`` ``#> date close middle upper lower rsi`` ``#> 4973 2026-12-09 50420.13 55586.33 67987.21 43185.46 34.68179`` ``#> 4974 2026-12-10 46876.63 54990.22 67853.65 42126.78 30.17364`` ``#> 4975 2026-12-11 46930.44 54332.03 67428.49 41235.58 30.32178`
 
 ## Compare coins
 
@@ -88,7 +88,7 @@ To compare several coins, download them together and pass them through
 It starts every coin at 100 on the first date on which all of them have
 data, so 150 means the price rose by half since that date:
 
-`history`` ``<-`` `[`get_history`](https://sedzinfo.github.io/golemcrypto/reference/get_history.md)`(``labels ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"Bitcoin (BTC)"``, ``"Ethereum (ETH)"``, ``"Solana (SOL)"``)``)`` ``prices`` ``<-`` `[`normalize_prices`](https://sedzinfo.github.io/golemcrypto/reference/normalize_prices.md)`(``history ``=`` ``history``)`` `[`tail`](https://rdrr.io/r/utils/head.html)`(``prices``[``, `[`c`](https://rdrr.io/r/base/c.html)`(``"name_symbol"``, ``"timestamp"``, ``"close"``, ``"index"``)``]``)`` ``#> name_symbol timestamp close index`` ``#> 1090 Solana (SOL) 2026-11-30 72.46938 54.75650`` ``#> 1091 Solana (SOL) 2026-12-01 72.41196 54.71311`` ``#> 1092 Solana (SOL) 2026-12-02 70.44263 53.22513`` ``#> 1093 Solana (SOL) 2026-12-03 68.79464 51.97993`` ``#> 1094 Solana (SOL) 2026-12-04 57.58254 43.50828`` ``#> 1095 Solana (SOL) 2026-12-05 56.54346 42.72318`` `[`plot_compare`](https://sedzinfo.github.io/golemcrypto/reference/plot_compare.md)`(``prices ``=`` ``prices``)`
+`history`` ``<-`` `[`get_history`](https://sedzinfo.github.io/golemcrypto/reference/get_history.md)`(``labels ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"Bitcoin (BTC)"``, ``"Ethereum (ETH)"``, ``"Solana (SOL)"``)``)`` ``prices`` ``<-`` `[`normalize_prices`](https://sedzinfo.github.io/golemcrypto/reference/normalize_prices.md)`(``history ``=`` ``history``)`` `[`tail`](https://rdrr.io/r/utils/head.html)`(``prices``[``, `[`c`](https://rdrr.io/r/base/c.html)`(``"name_symbol"``, ``"timestamp"``, ``"close"``, ``"index"``)``]``)`` ``#> name_symbol timestamp close index`` ``#> 1090 Solana (SOL) 2026-12-06 61.24932 46.28728`` ``#> 1091 Solana (SOL) 2026-12-07 59.24806 44.77489`` ``#> 1092 Solana (SOL) 2026-12-08 59.65034 45.07890`` ``#> 1093 Solana (SOL) 2026-12-09 62.38412 47.14487`` ``#> 1094 Solana (SOL) 2026-12-10 57.87916 43.74039`` ``#> 1095 Solana (SOL) 2026-12-11 57.27343 43.28263`` `[`plot_compare`](https://sedzinfo.github.io/golemcrypto/reference/plot_compare.md)`(``prices ``=`` ``prices``)`
 
 To see how the coins did against one of them, pass the normalized prices
 to
@@ -100,7 +100,7 @@ Bitcoin is the ETH/BTC ratio. Tell
 [`plot_compare()`](https://sedzinfo.github.io/golemcrypto/reference/plot_compare.md)
 the base, for the title and a dashed line at 100:
 
-[`plot_compare`](https://sedzinfo.github.io/golemcrypto/reference/plot_compare.md)`(``prices ``=`` `[`relative_prices`](https://sedzinfo.github.io/golemcrypto/reference/relative_prices.md)`(``prices ``=`` ``prices``, base ``=`` ``"Bitcoin (BTC)"``)``,`` `` base ``=`` ``"Bitcoin (BTC)"``)`
+[`plot_compare`](https://sedzinfo.github.io/golemcrypto/reference/plot_compare.md)`(`` `` prices ``=`` `[`relative_prices`](https://sedzinfo.github.io/golemcrypto/reference/relative_prices.md)`(``prices ``=`` ``prices``, base ``=`` ``"Bitcoin (BTC)"``)``,`` `` base ``=`` ``"Bitcoin (BTC)"`` ``)`
 
 ## Monthly returns
 
@@ -110,7 +110,7 @@ per year and a column per month.
 [`plot_returns_calendar()`](https://sedzinfo.github.io/golemcrypto/reference/plot_returns_calendar.md)
 draws it as a heatmap, from red for falls to green for rises:
 
-`returns`` ``<-`` `[`monthly_returns`](https://sedzinfo.github.io/golemcrypto/reference/monthly_returns.md)`(``history ``=`` ``btc``)`` `[`tail`](https://rdrr.io/r/utils/head.html)`(``returns``, ``3``)`` ``#> Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec`` ``#> 2024 0.75 43.72 16.56 -15.00 11.30 -7.13 3.10 -8.74 7.39 10.87 37.36 -3.13`` ``#> 2025 9.61 -17.61 -2.16 14.12 11.07 2.39 8.05 -6.50 5.38 -3.95 -17.49 -3.19`` ``#> 2026 -10.16 -14.79 1.85 11.83 -3.57 -20.41 7.27 25.05 6.37 -7.32 -23.12 -27.74`` `[`plot_returns_calendar`](https://sedzinfo.github.io/golemcrypto/reference/plot_returns_calendar.md)`(``calendar ``=`` ``returns``, label ``=`` ``"Bitcoin (BTC)"``)`
+`returns`` ``<-`` `[`monthly_returns`](https://sedzinfo.github.io/golemcrypto/reference/monthly_returns.md)`(``history ``=`` ``btc``)`` `[`tail`](https://rdrr.io/r/utils/head.html)`(``returns``, ``3``)`` ``#> Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec`` ``#> 2024 0.75 43.72 16.56 -15.00 11.30 -7.13 3.10 -8.74 7.39 10.87 37.36 -3.13`` ``#> 2025 9.61 -17.61 -2.16 14.12 11.07 2.39 8.05 -6.50 5.38 -3.95 -17.49 -3.19`` ``#> 2026 -10.16 -14.79 1.85 11.83 -3.57 -20.41 7.27 25.05 6.37 -7.32 -23.12 -21.17`` `[`plot_returns_calendar`](https://sedzinfo.github.io/golemcrypto/reference/plot_returns_calendar.md)`(``calendar ``=`` ``returns``, label ``=`` ``"Bitcoin (BTC)"``)`
 
 ## Dark mode
 

@@ -36,7 +36,9 @@ not be downloaded.
 ``` r
 if (FALSE) { # \dontrun{
 coins <- get_coins()
-golemcrypto:::coin_history(coin = coins[coins$name_symbol == "Bitcoin (BTC)", ],
-                           start_date = Sys.Date() - 30)
+golemcrypto:::coin_history(
+  coin = coins[coins$name_symbol == "Bitcoin (BTC)", ],
+  start_date = Sys.Date() - 30
+)
 } # }
 ```

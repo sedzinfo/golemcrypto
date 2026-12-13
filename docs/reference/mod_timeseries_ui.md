@@ -30,7 +30,9 @@ A `tagList` of Shiny UI elements.
 
 ``` r
 if (FALSE) { # \dontrun{
-shiny::fluidPage(golemcrypto:::mod_timeseries_ui(id = "timeseries",
-                                                 coins = golemcrypto:::get_coins()))
+shiny::fluidPage(golemcrypto:::mod_timeseries_ui(
+  id = "timeseries",
+  coins = golemcrypto:::get_coins()
+))
 } # }
 ```
