@@ -25,11 +25,11 @@ A list with a `headline` and `points`.
 btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
 golemcrypto:::drawdown_now_text(analysis = drawdown_analysis(history = btc))
 #> $headline
-#> [1] "Now: −62.4% from the all-time high, in its 4th deepest fall"
+#> [1] "Now: −61.9% from the all-time high, in its 4th deepest fall"
 #> 
 #> $points
-#> [1] "The all-time high: $124,753 on 6 Oct 2025, 431 days ago. The lowest close since: $43,018 on 5 Dec 2026, −65.5%."                                                                                                    
-#> [2] "Back to the high takes a rise of +165.8% from the last close of $46,930."                                                                                                                                           
-#> [3] "Earlier falls as deep as −65.5% or deeper: 3. They got back to their high 847 to 1,127 days (median 1,080) after the peak, and 469 to 721 days (median 716) after the trough. This fall has lasted 431 days so far."
+#> [1] "The all-time high: $124,753 on 6 Oct 2025, 433 days ago. The lowest close since: $43,018 on 5 Dec 2026, −65.5%."                                                                                                    
+#> [2] "Back to the high takes a rise of +162.2% from the last close of $47,586."                                                                                                                                           
+#> [3] "Earlier falls as deep as −65.5% or deeper: 3. They got back to their high 847 to 1,127 days (median 1,080) after the peak, and 469 to 721 days (median 716) after the trough. This fall has lasted 433 days so far."
 #> 
 ```

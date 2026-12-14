@@ -35,7 +35,7 @@ seasonality_text(analysis = seasonality_analysis(history = btc, period = "day"))
 #> 
 #> $groups$points
 #> [1] "Monday: mean +0.55%, median +0.22%, up 382 of 710 times (54%)."           "Thursday: mean −0.06%, median −0.08%, up 347 of 711 times (49%)."        
-#> [3] "All 4,974 days together: mean +0.19%, median +0.10%, up 52% of the time."
+#> [3] "All 4,976 days together: mean +0.19%, median +0.10%, up 52% of the time."
 #> 
 #> 
 #> $chance
@@ -44,7 +44,7 @@ seasonality_text(analysis = seasonality_analysis(history = btc, period = "day"))
 #> 
 #> $chance$points
 #> [1] "A Kruskal-Wallis test asks whether the returns of the days of the week could all come from the same distribution: p = 0.18, so differences as large as these would turn up in about 18% of histories in which they did not matter."
-#> [2] "The returns run from 30 Apr 2013 to 11 Dec 2026: 4,974 days, 710 to 711 per group."                                                                                                                                                
+#> [2] "The returns run from 30 Apr 2013 to 13 Dec 2026: 4,976 days, 710 to 711 per group."                                                                                                                                                
 #> [3] "With 7 days of the week to pick from, the best one looks good partly by luck, and a pattern of the past need not hold: the crypto market has changed a lot since 2013."                                                            
 #> 
 #> 

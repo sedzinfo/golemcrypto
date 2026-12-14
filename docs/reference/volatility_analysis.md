@@ -135,57 +135,57 @@ analysis <- volatility_analysis(history = btc)
 analysis$month$level
 #> [1] "elevated"
 analysis$recent$days
-#>         date return_pct     garch_z one_in_days      volume volume_ratio volume_one_in_days
-#> 1 2026-12-10 -7.0279529 -1.31104066   18.685412 30962856740    0.9342722           2.443235
-#> 2 2026-12-11  0.1148047  0.01315898    2.034265 25486876649    0.7690401           4.863777
+#>         date  return_pct     garch_z one_in_days      volume volume_ratio volume_one_in_days
+#> 1 2026-12-12  1.43109053  0.25263649    2.883988 16254288523    0.4904563           28.92638
+#> 2 2026-12-13 -0.03421607 -0.01382274    2.035537 15309304138    0.4619424           41.72566
 analysis$forecast$days
 #>         date    sigma      low   low_50   median  high_50     high
-#> 1 2026-12-12 5.508010 42440.97 45826.26 46948.73 48098.70 51935.27
-#> 2 2026-12-13 5.510384 40657.47 45247.43 46942.99 48746.45 54164.78
-#> 3 2026-12-14 5.512741 39375.09 44825.68 46963.29 49233.03 55976.72
-#> 4 2026-12-15 5.515080 38339.74 44473.67 47022.60 49685.76 57620.78
-#> 5 2026-12-16 5.517402 37401.22 44196.61 47019.77 50073.29 58962.39
-#> 6 2026-12-17 5.519707 36512.59 43916.29 47031.99 50427.44 60331.67
-#> 7 2026-12-18 5.521994 35821.86 43686.84 47067.20 50698.58 61521.04
+#> 1 2026-12-14 5.004057 43407.43 46555.78 47603.96 48675.74 52206.20
+#> 2 2026-12-15 5.003724 41829.75 46009.60 47621.86 49259.41 54245.13
+#> 3 2026-12-16 5.003394 40590.24 45612.36 47640.24 49745.30 55780.63
+#> 4 2026-12-17 5.003067 39617.73 45304.01 47657.22 50151.87 57313.60
+#> 5 2026-12-18 5.002744 38769.73 44996.06 47677.36 50513.06 58548.49
+#> 6 2026-12-19 5.002424 38077.35 44758.34 47678.49 50814.14 59695.87
+#> 7 2026-12-20 5.002107 37366.91 44560.06 47720.09 51089.92 60793.64
 volatility_text(analysis = analysis)
 #> $month
 #> $month$headline
 #> [1] "Volatility of the last 30 days: elevated"
 #> 
 #> $month$points
-#> [1] "86.7% a year, against 44.2% in the year before and a median of 55.7% for all 30-day periods since 2013: the 83rd percentile."               
+#> [1] "86.3% a year, against 44.5% in the year before and a median of 55.7% for all 30-day periods since 2013: the 83rd percentile."               
 #> [2] "Its variance is 3.8 times that of the year before, significant in both tests: the whole month was rougher."                                 
 #> [3] "The largest day, 4 Dec (−14.03%), was 6.5 standard deviations of the year before: rare, as days that large come about once every 4.2 years."
-#> [4] "The return of the 30 days, −36.6%, is in the 1st percentile of all 30-day periods: one of the most extreme months."                         
+#> [4] "The return of the 30 days, −30.3%, is in the 3rd percentile of all 30-day periods: one of the most extreme months."                         
 #> 
 #> 
 #> $recent
 #> $recent$headline
-#> [1] "Last 2 days: −6.9% together, a normal fall"
+#> [1] "Last 2 days: +1.4% together, a normal rise"
 #> 
 #> $recent$points
-#> [1] "Day by day: 10 Dec −7.03%, 11 Dec +0.11%."                                                                                                                                                                    
-#> [2] "Since 2013, 2-day moves this large came about 22 times a year (the 6th percentile)."                                                                                                                          
-#> [3] "Against the volatility of the year before, the move is −2.0 standard deviations, which came about 9.5 times a year."                                                                                          
-#> [4] "A GARCH model fitted to the 4 years before saw −1.3 and 0.0 standard deviations (−0.9 together), given the volatility it expected: about 1 in 9 days. The days went opposite ways, so they partly cancel out."
-#> [5] "The most extreme single day, 10 Dec (−7.03%), was −1.3 standard deviations: a normal fall, about 1 in 19 days (about 20 times a year)."                                                                       
-#> [6] "Volume: 10 Dec $31.0bn and 11 Dec $25.5bn, 0.9 and 0.8 times the median of the 30 days before; 11 Dec is normal for the coin, as volume that far below its month came about 75 times a year."                 
+#> [1] "Day by day: 12 Dec +1.43%, 13 Dec −0.03%."                                                                                                                                                                    
+#> [2] "Since 2013, 2-day moves this large came about 127 times a year (the 65th percentile)."                                                                                                                        
+#> [3] "Against the volatility of the year before, the move is +0.4 standard deviations, which came about 107 times a year."                                                                                          
+#> [4] "A GARCH model fitted to the 4 years before saw +0.3 and 0.0 standard deviations (+0.2 together), given the volatility it expected: about 1 in 3 days. The days went opposite ways, so they partly cancel out."
+#> [5] "The most extreme single day, 12 Dec (+1.43%), was +0.3 standard deviations: a normal rise, about 1 in 3 days (about 127 times a year)."                                                                       
+#> [6] "Volume: 12 Dec $16.3bn and 13 Dec $15.3bn, 0.5 and 0.5 times the median of the 30 days before; 13 Dec is unusual for the coin, as volume that far below its month came about 8.7 times a year."               
 #> 
 #> 
 #> $forecast
 #> $forecast$headline
-#> [1] "Expected move on 12 Dec (95% range): −9.6% to +10.7%"
+#> [1] "Expected move on 14 Dec (95% range): −8.8% to +9.7%"
 #> 
 #> $forecast$points
-#> [1] "Over the next 7 days, to 18 Dec (95% range): −23.7% to +31.1%, a close between $35,822 and $61,521."                                              
-#> [2] "The model expects the volatility on 12 Dec to be 6% below its long-run level of the last 4 years: it should rise towards it, half-way in 98 days."
-#> [3] "Value at risk: on 1 day in 20, the loss on 12 Dec would exceed 7.2%, and average 11.3% on those days (the 95% VaR and expected shortfall)."       
-#> [4] "In the last year, the worst 5% of days lost at least 3.8%, and 6.3% on average."                                                                  
-#> [5] "Check: losses beyond the model's daily VaR came on 19 of the last 365 days (5.2%), in line with the 5% expected (Kupiec test p = 0.86)."          
+#> [1] "Over the next 7 days, to 20 Dec (95% range): −21.5% to +27.8%, a close between $37,367 and $60,794."                                       
+#> [2] "The model expects the volatility on 14 Dec to be close to its long-run level of the last 4 years."                                         
+#> [3] "Value at risk: on 1 day in 20, the loss on 14 Dec would exceed 6.6%, and average 10.4% on those days (the 95% VaR and expected shortfall)."
+#> [4] "In the last year, the worst 5% of days lost at least 3.8%, and 6.3% on average."                                                           
+#> [5] "Check: losses beyond the model's daily VaR came on 20 of the last 365 days (5.5%), in line with the 5% expected (Kupiec test p = 0.68)."   
 #> 
 #> 
 # the volatility of the last week, and the move of the last day
 week <- volatility_analysis(history = btc, month_days = 7, recent_days = 1)
 volatility_text(analysis = week)$month$headline
-#> [1] "Volatility of the last 7 days: high"
+#> [1] "Volatility of the last 7 days: elevated"
 ```

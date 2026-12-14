@@ -78,7 +78,13 @@ installs the packages golemcrypto needs.
 
 #### From R-universe (recommended)
 
-[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(`` `` ``"golemcrypto"``,`` `` repos ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"https://sedzinfo.r-universe.dev"``, ``"https://cloud.r-project.org"``)`` ``)`
+``` r
+
+install.packages(
+  "golemcrypto",
+  repos = c("https://sedzinfo.r-universe.dev", "https://cloud.r-project.org")
+)
+```
 
 [R-universe](https://sedzinfo.r-universe.dev/golemcrypto) builds
 golemcrypto from this repository after every change, ready to install on
@@ -86,7 +92,11 @@ Windows, macOS and Linux, and CRAN provides the packages it needs.
 
 #### From GitHub
 
-[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"pak"``)`` ``# once`` ``pak``::`[`pak`](https://pak.r-lib.org/reference/pak.html)`(``"sedzinfo/golemcrypto"``)`
+``` r
+
+install.packages("pak")   # once
+pak::pak("sedzinfo/golemcrypto")
+```
 
 #### From the release tarball
 
@@ -95,7 +105,11 @@ release](https://github.com/sedzinfo/golemcrypto/releases/tag/latest)
 has the source tarball and the PDF manual, rebuilt from `main` on every
 change:
 
-[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"pak"``)`` ``# once`` ``pak``::`[`pak`](https://pak.r-lib.org/reference/pak.html)`(``"url::https://github.com/sedzinfo/golemcrypto/releases/download/latest/golemcrypto_0.1.0.tar.gz"``)`
+``` r
+
+install.packages("pak")   # once
+pak::pak("url::https://github.com/sedzinfo/golemcrypto/releases/download/latest/golemcrypto_0.1.0.tar.gz")
+```
 
 #### From a clone of the repository
 
@@ -106,7 +120,11 @@ plain clone with [Git](https://git-scm.com/downloads) has everything:
 git clone https://github.com/sedzinfo/golemcrypto.git
 ```
 
-[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"pak"``)`` ``# once`` ``pak``::`[`local_install`](https://pak.r-lib.org/reference/local_install.html)`(``"path/to/golemcrypto"``)`
+``` r
+
+install.packages("pak")   # once
+pak::local_install("path/to/golemcrypto")
+```
 
 ## CoinMarketCap API key
 
@@ -118,7 +136,10 @@ key.
 
 2.  Open your `.Renviron` file:
 
-    `usethis``::`[`edit_r_environ`](https://usethis.r-lib.org/reference/edit.html)`(``)`
+    ``` r
+
+    usethis::edit_r_environ()
+    ```
 
 3.  Add this line with your own key, save the file and restart R:
 
@@ -138,7 +159,11 @@ tabs work as usual.
 
 Launch the Shiny app with just two lines of code:
 
-[`library`](https://rdrr.io/r/base/library.html)`(`[`golemcrypto`](https://sedzinfo.github.io/golemcrypto/)`)`` `[`run_app`](https://sedzinfo.github.io/golemcrypto/reference/run_app.md)`(``)`
+``` r
+
+library(golemcrypto)
+run_app()
+```
 
 The application will open in your default web browser. Any
 [`shiny::shinyApp()`](https://shiny.posit.co/r/reference/shiny/latest/shinyapp.html)
@@ -228,7 +253,49 @@ from the high
 The data, calculations and charts of the app are also available as
 functions, for scripts and R Markdown reports:
 
-[`library`](https://rdrr.io/r/base/library.html)`(`[`golemcrypto`](https://sedzinfo.github.io/golemcrypto/)`)`` `` ``# one coin since 2020: candlestick chart and monthly returns`` ``btc`` ``<-`` `[`get_history`](https://sedzinfo.github.io/golemcrypto/reference/get_history.md)`(``labels ``=`` ``"Bitcoin (BTC)"``, start_date ``=`` `[`as.Date`](https://rdrr.io/r/base/as.Date.html)`(``"2020-01-01"``)``)`` `[`plot_timeseries`](https://sedzinfo.github.io/golemcrypto/reference/plot_timeseries.md)`(``history ``=`` ``btc``)`` `[`plot_timeseries`](https://sedzinfo.github.io/golemcrypto/reference/plot_timeseries.md)`(``history ``=`` ``btc``, averages ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``20``, ``100``)``)`` ``# other moving averages`` `[`plot_timeseries`](https://sedzinfo.github.io/golemcrypto/reference/plot_timeseries.md)`(``history ``=`` ``btc``, bollinger ``=`` ``TRUE``,`` `` show_rsi ``=`` ``TRUE``)`` ``# with the Bollinger bands and the RSI`` `[`plot_returns_calendar`](https://sedzinfo.github.io/golemcrypto/reference/plot_returns_calendar.md)`(``calendar ``=`` `[`monthly_returns`](https://sedzinfo.github.io/golemcrypto/reference/monthly_returns.md)`(``history ``=`` ``btc``)``, label ``=`` ``"Bitcoin (BTC)"``,`` `` mode ``=`` ``"dark"``)`` `` ``# is the recent volatility normal? (needs more than a year of history)`` ``btc_all`` ``<-`` `[`get_history`](https://sedzinfo.github.io/golemcrypto/reference/get_history.md)`(``labels ``=`` ``"Bitcoin (BTC)"``, start_date ``=`` `[`as.Date`](https://rdrr.io/r/base/as.Date.html)`(``"2013-04-29"``)``)`` ``analysis`` ``<-`` `[`volatility_analysis`](https://sedzinfo.github.io/golemcrypto/reference/volatility_analysis.md)`(``history ``=`` ``btc_all``)`` `[`volatility_text`](https://sedzinfo.github.io/golemcrypto/reference/volatility_text.md)`(``analysis ``=`` ``analysis``)`` ``analysis``$``forecast``$``days`` ``# the 95% range of the next 7 closes`` `[`plot_volatility`](https://sedzinfo.github.io/golemcrypto/reference/plot_volatility.md)`(``analysis ``=`` ``analysis``)`` `` ``# how far below its all-time high, against its earlier falls`` ``falls`` ``<-`` `[`drawdown_analysis`](https://sedzinfo.github.io/golemcrypto/reference/drawdown_analysis.md)`(``history ``=`` ``btc_all``)`` `[`drawdown_text`](https://sedzinfo.github.io/golemcrypto/reference/drawdown_text.md)`(``analysis ``=`` ``falls``)`` ``falls``$``episodes`` ``# the falls of 20% or more, the deepest first`` `[`plot_drawdowns`](https://sedzinfo.github.io/golemcrypto/reference/plot_drawdowns.md)`(``analysis ``=`` ``falls``)`` `` ``# several coins over the last year, starting at 100`` ``history`` ``<-`` `[`get_history`](https://sedzinfo.github.io/golemcrypto/reference/get_history.md)`(``labels ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"Bitcoin (BTC)"``, ``"Ethereum (ETH)"``, ``"Solana (SOL)"``)``)`` `[`plot_compare`](https://sedzinfo.github.io/golemcrypto/reference/plot_compare.md)`(``prices ``=`` `[`normalize_prices`](https://sedzinfo.github.io/golemcrypto/reference/normalize_prices.md)`(``history ``=`` ``history``)``)`` `` ``# the same, relative to Bitcoin: above 100, better than Bitcoin`` `[`plot_compare`](https://sedzinfo.github.io/golemcrypto/reference/plot_compare.md)`(``prices ``=`` `[`relative_prices`](https://sedzinfo.github.io/golemcrypto/reference/relative_prices.md)`(``prices ``=`` `[`normalize_prices`](https://sedzinfo.github.io/golemcrypto/reference/normalize_prices.md)`(``history ``=`` ``history``)``,`` `` base ``=`` ``"Bitcoin (BTC)"``)``,`` `` base ``=`` ``"Bitcoin (BTC)"``)`` `` ``# calendar effects: the "turn" of the month, the "santa" rally, Sell in May ("half")`` `[`seasonality_text`](https://sedzinfo.github.io/golemcrypto/reference/seasonality_text.md)`(``analysis ``=`` `[`seasonality_analysis`](https://sedzinfo.github.io/golemcrypto/reference/seasonality_analysis.md)`(``history ``=`` ``btc_all``, period ``=`` ``"turn"``)``)`` `` ``# the top 100 coins, which needs the API key`` ``listings`` ``<-`` `[`get_listings`](https://sedzinfo.github.io/golemcrypto/reference/get_listings.md)`(``)``$``data`` `[`plot_treemap`](https://sedzinfo.github.io/golemcrypto/reference/plot_treemap.md)`(``listings ``=`` ``listings``)`` `[`listings_table`](https://sedzinfo.github.io/golemcrypto/reference/listings_table.md)`(``listings ``=`` ``listings``)`
+``` r
+
+library(golemcrypto)
+
+# one coin since 2020: candlestick chart and monthly returns
+btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2020-01-01"))
+plot_timeseries(history = btc)
+plot_timeseries(history = btc, averages = c(20, 100))   # other moving averages
+plot_timeseries(history = btc, bollinger = TRUE,
+                show_rsi = TRUE)   # with the Bollinger bands and the RSI
+plot_returns_calendar(calendar = monthly_returns(history = btc), label = "Bitcoin (BTC)",
+                      mode = "dark")
+
+# is the recent volatility normal? (needs more than a year of history)
+btc_all <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
+analysis <- volatility_analysis(history = btc_all)
+volatility_text(analysis = analysis)
+analysis$forecast$days   # the 95% range of the next 7 closes
+plot_volatility(analysis = analysis)
+
+# how far below its all-time high, against its earlier falls
+falls <- drawdown_analysis(history = btc_all)
+drawdown_text(analysis = falls)
+falls$episodes   # the falls of 20% or more, the deepest first
+plot_drawdowns(analysis = falls)
+
+# several coins over the last year, starting at 100
+history <- get_history(labels = c("Bitcoin (BTC)", "Ethereum (ETH)", "Solana (SOL)"))
+plot_compare(prices = normalize_prices(history = history))
+
+# the same, relative to Bitcoin: above 100, better than Bitcoin
+plot_compare(prices = relative_prices(prices = normalize_prices(history = history),
+                                      base = "Bitcoin (BTC)"),
+             base = "Bitcoin (BTC)")
+
+# calendar effects: the "turn" of the month, the "santa" rally, Sell in May ("half")
+seasonality_text(analysis = seasonality_analysis(history = btc_all, period = "turn"))
+
+# the top 100 coins, which needs the API key
+listings <- get_listings()$data
+plot_treemap(listings = listings)
+listings_table(listings = listings)
+```
 
 Coins are picked by their label, such as `"Bitcoin (BTC)"`, and
 `get_coins()$name_symbol` lists all of them. Downloads are reused: the
