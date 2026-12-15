@@ -826,7 +826,7 @@ volatility_text <- function(analysis) {
     points <- c(points, if (k <= 3) {
       sprintf(
         "Volume: %s, %s times the median of the %d days before; %s is %s",
-        and_list(paste(short_date(v$date), vapply(v$volume, money_text, character(1)))),
+        and_list(paste(short_date(v$date), money_text(v$volume))),
         and_list(fmt(v$volume_ratio)), analysis$settings$volume_days, short_date(d$date), verdict
       )
     } else {
