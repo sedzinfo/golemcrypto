@@ -3,6 +3,10 @@
 ##########################################################################################
 #' @title Date range buttons of the timeseries chart
 #' @noRd
+#' @examples
+#' \dontrun{
+#' vapply(range_buttons, function(button) button$step, character(1))
+#' }
 range_buttons <- list(
   list(count = 1, label = "1 year", step = "year", stepmode = "backward"),
   list(count = 1, label = "year to date", step = "year", stepmode = "todate"),
@@ -19,6 +23,10 @@ range_buttons <- list(
 #' @description Blue and purple first, which stand out from the orange close
 #' line, the green and red candles and the green volume, in light and dark mode.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' average_colors
+#' }
 average_colors <- c("#3b82f6", "#a855f7", "#14b8a6", "#eab308")
 ##########################################################################################
 #

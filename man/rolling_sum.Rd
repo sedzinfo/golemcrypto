@@ -25,5 +25,6 @@ cumulative sums, so a long history takes no time.
 \examples{
 golemcrypto:::rolling_sum(x = 1:5, width = 2)
 golemcrypto:::rolling_sd(x = c(1, 3, 2, 5, 4), width = 3)
+golemcrypto:::rolling_sd(x = c(2, 4, 3, 8, 5, 6), width = 4)
 }
 \keyword{internal}

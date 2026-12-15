@@ -110,3 +110,8 @@ test_that("drawdown_table() lists the falls and hides the column of the current 
   hidden <- Filter(function(column) isFALSE(column$visible), table$x$options$columnDefs)
   expect_equal(hidden[[1]]$targets, 10)
 })
+
+test_that("days_text() writes each number of days of a vector, 1 as one day", {
+  expect_equal(days_text(days = 1), "1 day")
+  expect_equal(days_text(days = c(1, 1234)), c("1 day", "1,234 days"))
+})

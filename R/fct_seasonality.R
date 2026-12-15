@@ -5,6 +5,11 @@
 #' @description For each period: the name of its groups, in the chart, the
 #' table and the CSV file, and the words of the text.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' seasonality_periods$month$groups
+#' names(seasonality_periods)
+#' }
 seasonality_periods <- list(
   day = list(group = "Day of the week", unit = "day", units = "days", groups = "days of the week", title = "returns by day of the week", digits = 2),
   week = list(group = "Week of the year", unit = "week", units = "weeks", groups = "weeks of the year", title = "returns by week of the year", digits = 1),
@@ -30,10 +35,22 @@ seasonality_periods <- list(
 #' @description Their returns are those of the days, put in two groups by
 #' [effect_days()].
 #' @noRd
+#' @examples
+#' \dontrun{
+#' effect_day_periods
+#' }
 effect_day_periods <- c("turn", "santa")
 #' @noRd
+#' @examples
+#' \dontrun{
+#' weekday_names
+#' }
 weekday_names <- c("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
 #' @noRd
+#' @examples
+#' \dontrun{
+#' cycle_names
+#' }
 cycle_names <- c("Halving year", "Halving + 1", "Halving + 2", "Halving + 3")
 ##########################################################################################
 #
@@ -279,12 +296,27 @@ seasonality_analysis <- function(history, period = c("day", "week", "month", "ye
 ##########################################################################################
 #' @title Number formats of the seasonality text
 #' @noRd
+#' @examples
+#' \dontrun{
+#' p_text(p = 0.0004)
+#' p_text(p = 0.0231)
+#' }
 p_text <- function(p) {
   if (p < 0.001) "p < 0.001" else paste("p =", format(signif(p, 2), scientific = FALSE))
 }
 #' @noRd
+#' @examples
+#' \dontrun{
+#' return_digits(period = "day")
+#' return_digits(period = "month")
+#' }
 return_digits <- function(period) seasonality_periods[[period]]$digits
 #' @noRd
+#' @examples
+#' \dontrun{
+#' group_label(group = "Mar", period = "month")
+#' group_label(group = 12, period = "week")
+#' }
 group_label <- function(group, period) {
   switch(period,
     week = paste("week", group),
@@ -293,6 +325,11 @@ group_label <- function(group, period) {
   )
 }
 #' @noRd
+#' @examples
+#' \dontrun{
+#' row <- data.frame(group = "Mar", mean_pct = 4.25, median_pct = 2.1, up_pct = 62.5, returns = 8)
+#' group_line(row = row, period = "month")
+#' }
 group_line <- function(row, period) {
   digits <- return_digits(period)
   label <- group_label(row$group, period)

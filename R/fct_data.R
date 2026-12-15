@@ -3,18 +3,30 @@
 ##########################################################################################
 #' @title Minutes between downloads of the market listings
 #' @noRd
+#' @examples
+#' \dontrun{
+#' refresh_minutes
+#' }
 refresh_minutes <- 10
 ##########################################################################################
 #
 ##########################################################################################
 #' @title Minutes before a kept price history is brought up to date
 #' @noRd
+#' @examples
+#' \dontrun{
+#' history_minutes
+#' }
 history_minutes <- 60
 ##########################################################################################
 #
 ##########################################################################################
 #' @title Minutes the list of coins is reused
 #' @noRd
+#' @examples
+#' \dontrun{
+#' coins_minutes
+#' }
 coins_minutes <- 24 * 60
 ##########################################################################################
 #
@@ -23,12 +35,20 @@ coins_minutes <- 24 * 60
 #' @description Shared by all sessions and app runs in the same R process, so
 #' the API is called at most once per refresh interval.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' ls(listings_cache)
+#' }
 listings_cache <- new.env(parent = emptyenv())
 ##########################################################################################
 #
 ##########################################################################################
 #' @title Folder and object of the disk cache, see `disk_cache()`
 #' @noRd
+#' @examples
+#' \dontrun{
+#' ls(disk)
+#' }
 disk <- new.env(parent = emptyenv())
 ##########################################################################################
 #

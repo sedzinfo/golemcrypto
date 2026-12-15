@@ -159,10 +159,23 @@ drawdown_analysis <- function(history, min_depth = 20) {
 ##########################################################################################
 #' @title Number and date formats of the drawdown text
 #' @noRd
+#' @examples
+#' \dontrun{
+#' long_date(date = as.Date("2021-11-10"))
+#' }
 long_date <- function(date) paste(short_date(date), format(date, "%Y"))
 #' @noRd
-days_text <- function(days) paste(fmt(days, 0), if (length(days) == 1 && days == 1) "day" else "days")
+#' @examples
+#' \dontrun{
+#' days_text(days = c(1, 1234))
+#' }
+days_text <- function(days) paste(fmt(days, 0), ifelse(!is.na(days) & days == 1, "day", "days"))
 #' @noRd
+#' @examples
+#' \dontrun{
+#' spread_text(days = c(30, 120, 400))
+#' spread_text(days = 45)
+#' }
 spread_text <- function(days) {
   if (length(days) == 1) {
     days_text(days)
@@ -171,6 +184,11 @@ spread_text <- function(days) {
   }
 }
 #' @noRd
+#' @examples
+#' \dontrun{
+#' falls_text(count = 1)
+#' falls_text(count = 12)
+#' }
 falls_text <- function(count) if (count == 1) "1 fall" else paste(fmt(count, 0), "falls")
 ##########################################################################################
 #

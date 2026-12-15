@@ -57,6 +57,11 @@ app_ui <- function(coins, top_coins, analytics = FALSE, keep_alive = TRUE) {
 #' show for a link to the app. `title` is the window title that `app_ui()` gives
 #' the page, and `image` the first screenshot of the README.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' app_meta$title
+#' names(app_meta)
+#' }
 app_meta <- list(
   url = "https://sedzinfo-golemcrypto.share.connect.posit.cloud/",
   title = "Crypto Time Series Analyzer",

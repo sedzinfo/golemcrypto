@@ -240,3 +240,8 @@ test_that("plot_forecast() draws the last closes and the forecast from the last 
 test_that("plot_forecast() says why an analysis without a model has no forecast", {
   expect_error(plot_forecast(volatility_analysis(garch_history(450))), "no forecast")
 })
+
+test_that("money_text() and price_text() write each number of a vector in its own unit", {
+  expect_equal(money_text(x = c(2.5e12, 950, 3.4e9)), c("$2.5tn", "$950", "$3.4bn"))
+  expect_equal(price_text(x = c(64250.4, 12.3, 0.00012341)), c("$64,250", "$12.30", "$0.0001234"))
+})

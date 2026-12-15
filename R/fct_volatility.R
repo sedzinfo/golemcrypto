@@ -5,6 +5,10 @@
 #' @description Crypto trades every day, so a year is 365 days, not the about
 #' 252 trading days of shares.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' year_days
+#' }
 year_days <- 365
 ##########################################################################################
 #
@@ -29,6 +33,8 @@ rolling_sum <- function(x, width) {
 }
 #' @rdname rolling_sum
 #' @keywords internal
+#' @examples
+#' golemcrypto:::rolling_sd(x = c(2, 4, 3, 8, 5, 6), width = 4)
 rolling_sd <- function(x, width) {
   # centered first, so the sums of squares stay small and exact enough
   x <- x - mean(x)
@@ -614,41 +620,80 @@ volatility_csv <- function(analysis) {
 ##########################################################################################
 #' @title Number formats of the volatility text
 #' @noRd
+#' @examples
+#' \dontrun{
+#' fmt(x = 1234.567)
+#' fmt(x = 1234.567, digits = 0)
+#' }
 fmt <- function(x, digits = 1) formatC(x, format = "f", digits = digits, big.mark = ",")
 #' @noRd
+#' @examples
+#' \dontrun{
+#' signed(x = 2.345)
+#' signed(x = -2.345, digits = 2)
+#' }
 signed <- function(x, digits = 1) {
   x <- round(x, digits)
   paste0(ifelse(x > 0, "+", ifelse(x < 0, "\u2212", "")), fmt(abs(x), digits))
 }
 #' @noRd
+#' @examples
+#' \dontrun{
+#' ordinal(x = c(1, 2, 3, 4, 11, 22))
+#' }
 ordinal <- function(x) {
   x <- round(x)
   suffix <- ifelse(x %% 100 %in% 11:13, "th", c("th", "st", "nd", "rd", rep("th", 6))[x %% 10 + 1])
   paste0(x, suffix)
 }
 #' @noRd
+#' @examples
+#' \dontrun{
+#' with_article(x = c("increase", "decrease"))
+#' }
 with_article <- function(x) paste(ifelse(grepl("^[aeiou]", x), "an", "a"), x)
 #' @noRd
+#' @examples
+#' \dontrun{
+#' and_list(x = c("day", "week", "month"))
+#' and_list(x = c("day", "week"))
+#' }
 and_list <- function(x) {
   if (length(x) <= 2) paste(x, collapse = " and ") else paste0(paste(utils::head(x, -1), collapse = ", "), " and ", utils::tail(x, 1))
 }
 #' @noRd
+#' @examples
+#' \dontrun{
+#' short_date(date = as.Date("2021-11-09"))
+#' }
 short_date <- function(date) paste(as.integer(format(date, "%d")), month.abb[as.integer(format(date, "%m"))])
 #' @noRd
+#' @examples
+#' \dontrun{
+#' money_text(x = c(3.4e9, 950))
+#' }
 money_text <- function(x) {
   units <- c(tn = 1e12, bn = 1e9, m = 1e6, k = 1e3)
-  i <- which(x >= units)[1]
-  if (is.na(i)) paste0("$", fmt(x, 0)) else paste0("$", fmt(x / units[i]), names(units)[i])
+  vapply(x, function(value) {
+    i <- which(value >= units)[1]
+    if (is.na(i)) paste0("$", fmt(value, 0)) else paste0("$", fmt(value / units[i]), names(units)[i])
+  }, character(1), USE.NAMES = FALSE)
 }
 #' @noRd
+#' @examples
+#' \dontrun{
+#' price_text(x = c(64250.5, 0.00012345))
+#' }
 price_text <- function(x) {
-  if (x >= 1000) {
-    paste0("$", fmt(x, 0))
-  } else if (x >= 1) {
-    paste0("$", fmt(x, 2))
-  } else {
-    paste0("$", format(signif(x, 4), scientific = FALSE))
-  }
+  vapply(x, function(value) {
+    if (value >= 1000) {
+      paste0("$", fmt(value, 0))
+    } else if (value >= 1) {
+      paste0("$", fmt(value, 2))
+    } else {
+      paste0("$", format(signif(value, 4), scientific = FALSE))
+    }
+  }, character(1), USE.NAMES = FALSE)
 }
 ##########################################################################################
 #

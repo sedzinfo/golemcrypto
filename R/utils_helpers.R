@@ -23,6 +23,10 @@ change_color <- function(strength, gain) {
 #' @description The plotly version of `change_color()`: losses below the
 #' middle, gains above it and no color in the middle.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' colorscale_change
+#' }
 colorscale_change <- list(
   c(0, change_color(1, gain = FALSE)),
   c(0.5, change_color(0, gain = FALSE)),
