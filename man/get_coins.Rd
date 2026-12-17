@@ -11,7 +11,7 @@ get_coins()
 }
 \description{
 Downloads the list of the active coins tracked by 'CoinMarketCap' and keeps it
-on disk for a day (see \code{\link[=disk_cache]{disk_cache()}}).
+on disk for a day (see \code{\link[=get_disk_cache]{get_disk_cache()}}).
 }
 \details{
 When the download fails, the kept list is used. The \code{name_symbol} column of the

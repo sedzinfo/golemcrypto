@@ -7,7 +7,7 @@
 plot_returns_calendar(calendar, label = NULL, mode = "light")
 }
 \arguments{
-\item{calendar}{matrix from \code{\link[=monthly_returns]{monthly_returns()}}}
+\item{calendar}{matrix from \code{\link[=compute_monthly_returns]{compute_monthly_returns()}}}
 
 \item{label}{label of the coin for the title, or \code{NULL} for none}
 
@@ -32,7 +32,7 @@ prices <- data.frame(
   close = 100 * exp(cumsum(rnorm(800, mean = 0.001, sd = 0.02)))
 )
 plot_returns_calendar(
-  calendar = monthly_returns(history = prices),
+  calendar = compute_monthly_returns(history = prices),
   label = "Alpha (A)"
 )
 }

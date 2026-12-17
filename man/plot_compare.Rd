@@ -7,11 +7,11 @@
 plot_compare(prices, mode = "light", base = NULL)
 }
 \arguments{
-\item{prices}{prices from \code{\link[=normalize_prices]{normalize_prices()}}}
+\item{prices}{prices from \code{\link[=compute_normalized_prices]{compute_normalized_prices()}}}
 
 \item{mode}{\code{"light"} (the default) or \code{"dark"}, to suit a light or dark page}
 
-\item{base}{\code{NULL} for the normalized prices, or the \code{name_symbol} of the coin that \code{prices}, from \code{\link[=relative_prices]{relative_prices()}}, are relative to, for the title and a dashed line at 100, where a coin did as well as the base}
+\item{base}{\code{NULL} for the normalized prices, or the \code{name_symbol} of the coin that \code{prices}, from \code{\link[=compute_relative_prices]{compute_relative_prices()}}, are relative to, for the title and a dashed line at 100, where a coin did as well as the base}
 }
 \value{
 plotly object
@@ -26,11 +26,11 @@ history <- data.frame(
   timestamp = rep(as.Date("2024-01-01") + 0:99, 3),
   close = 100 * exp(as.vector(replicate(3, cumsum(rnorm(100, mean = 0.001, sd = 0.02)))))
 )
-plot_compare(prices = normalize_prices(history = history))
+plot_compare(prices = compute_normalized_prices(history = history))
 # against Bitcoin
 plot_compare(
-  prices = relative_prices(
-    prices = normalize_prices(history = history),
+  prices = compute_relative_prices(
+    prices = compute_normalized_prices(history = history),
     base = "Bitcoin (BTC)"
   ),
   base = "Bitcoin (BTC)"

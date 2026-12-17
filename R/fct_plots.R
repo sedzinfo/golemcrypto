@@ -51,10 +51,10 @@ average_colors <- c("#3b82f6", "#a855f7", "#14b8a6", "#eab308")
 #' axis equal distances are equal percentages, which suits the whole history.
 #' @param history price history of one coin from [get_history()]; the averages and the drawdown use the whole history, so pass all of it and zoom with the range buttons
 #' @param mode `"light"` (the default) or `"dark"`, to suit a light or dark page
-#' @param averages days of the moving averages to draw (see [moving_average()]), or `NULL` for none
-#' @param show_drawdown `TRUE` to add the drawdown chart (see [drawdown()])
-#' @param bollinger `TRUE` to add the 20-day Bollinger bands to the prices (see [bollinger_bands()])
-#' @param show_rsi `TRUE` to add a chart of the 14-day relative strength index under the prices (see [rsi()]), with dashed lines at 30 and 70
+#' @param averages days of the moving averages to draw (see [compute_moving_average()]), or `NULL` for none
+#' @param show_drawdown `TRUE` to add the drawdown chart (see [compute_drawdown()])
+#' @param bollinger `TRUE` to add the 20-day Bollinger bands to the prices (see [compute_bollinger_bands()])
+#' @param show_rsi `TRUE` to add a chart of the 14-day relative strength index under the prices (see [compute_rsi()]), with dashed lines at 30 and 70
 #' @return plotly object
 #' @export
 #' @examples
@@ -106,7 +106,7 @@ plot_timeseries <- function(history, mode = "light", averages = c(50, 200), show
   for (i in seq_along(averages)) {
     price <- plotly::add_lines(price,
       x = history$timestamp,
-      y = moving_average(close = history$close, days = averages[i]),
+      y = compute_moving_average(close = history$close, days = averages[i]),
       line = list(width = 1.5, color = average_colors[(i - 1) %% length(average_colors) + 1]),
       inherit = FALSE,
       name = paste0(averages[i], "-day average"),
@@ -114,7 +114,7 @@ plot_timeseries <- function(history, mode = "light", averages = c(50, 200), show
     )
   }
   if (bollinger) {
-    bands <- bollinger_bands(close = history$close)
+    bands <- compute_bollinger_bands(close = history$close)
     band_line <- list(width = 1, color = "#64748b")
     # one legend entry for the three lines, which hide and show together; the lower band fills up
     # to the upper one
@@ -145,7 +145,7 @@ plot_timeseries <- function(history, mode = "light", averages = c(50, 200), show
       xaxis = list(
         title = "Date",
         rangeslider = list(type = "date", visible = TRUE),
-        rangeselector = c(button_colors(mode = mode), list(buttons = range_buttons))
+        rangeselector = c(generate_button_colors(mode = mode), list(buttons = range_buttons))
       )
     )
   volume <- plotly::plot_ly(
@@ -163,12 +163,12 @@ plot_timeseries <- function(history, mode = "light", averages = c(50, 200), show
   if (show_drawdown) {
     from_high <- plotly::plot_ly(
       x = history$timestamp,
-      y = drawdown(close = history$close),
+      y = compute_drawdown(close = history$close),
       type = "scatter",
       mode = "lines",
       fill = "tozeroy",
-      line = list(width = 1, color = change_color(strength = 1, gain = FALSE)),
-      fillcolor = change_color(strength = 0.2, gain = FALSE),
+      line = list(width = 1, color = generate_change_colors(strength = 1, gain = FALSE)),
+      fillcolor = generate_change_colors(strength = 0.2, gain = FALSE),
       name = "From high",
       hovertemplate = "%{x}<br>From high: %{y:.1f}%<extra></extra>"
     ) %>%
@@ -179,7 +179,7 @@ plot_timeseries <- function(history, mode = "light", averages = c(50, 200), show
   if (show_rsi) {
     strength <- plotly::plot_ly(
       x = history$timestamp,
-      y = round(rsi(close = history$close), 1),
+      y = round(compute_rsi(close = history$close), 1),
       type = "scatter",
       mode = "lines",
       line = list(width = 1, color = average_colors[3]),
@@ -199,7 +199,7 @@ plot_timeseries <- function(history, mode = "light", averages = c(50, 200), show
     chart$x$layout$shapes <- lapply(c(30, 70), function(level) {
       list(
         type = "line", xref = "paper", x0 = 0, x1 = 1, yref = "y2", y0 = level, y1 = level,
-        line = list(width = 1, dash = "dash", color = text_color(mode = mode))
+        line = list(width = 1, dash = "dash", color = generate_text_color(mode = mode))
       )
     })
   }
@@ -214,7 +214,7 @@ plot_timeseries <- function(history, mode = "light", averages = c(50, 200), show
       yanchor = "bottom",
       # the colors of the range buttons; the text takes the mode's from plot_theme(). plotly
       # paints the active button its own light color, which styles.css darkens in dark mode
-      bgcolor = button_colors(mode = mode)$bgcolor,
+      bgcolor = generate_button_colors(mode = mode)$bgcolor,
       buttons = list(
         list(label = "Linear", method = "relayout", args = list("yaxis.type", "linear")),
         list(label = "Log", method = "relayout", args = list("yaxis.type", "log"))
@@ -229,8 +229,8 @@ plot_timeseries <- function(history, mode = "light", averages = c(50, 200), show
 ##########################################################################################
 #' @title Plot normalized close prices
 #' @description Plots one line per coin, with buttons that switch the y axis between a linear and a log scale.
-#' @param prices prices from [normalize_prices()]
-#' @param base `NULL` for the normalized prices, or the `name_symbol` of the coin that `prices`, from [relative_prices()], are relative to, for the title and a dashed line at 100, where a coin did as well as the base
+#' @param prices prices from [compute_normalized_prices()]
+#' @param base `NULL` for the normalized prices, or the `name_symbol` of the coin that `prices`, from [compute_relative_prices()], are relative to, for the title and a dashed line at 100, where a coin did as well as the base
 #' @inheritParams plot_timeseries
 #' @return plotly object
 #' @export
@@ -241,11 +241,11 @@ plot_timeseries <- function(history, mode = "light", averages = c(50, 200), show
 #'   timestamp = rep(as.Date("2024-01-01") + 0:99, 3),
 #'   close = 100 * exp(as.vector(replicate(3, cumsum(rnorm(100, mean = 0.001, sd = 0.02)))))
 #' )
-#' plot_compare(prices = normalize_prices(history = history))
+#' plot_compare(prices = compute_normalized_prices(history = history))
 #' # against Bitcoin
 #' plot_compare(
-#'   prices = relative_prices(
-#'     prices = normalize_prices(history = history),
+#'   prices = compute_relative_prices(
+#'     prices = compute_normalized_prices(history = history),
 #'     base = "Bitcoin (BTC)"
 #'   ),
 #'   base = "Bitcoin (BTC)"
@@ -280,7 +280,7 @@ plot_compare <- function(prices, mode = "light", base = NULL) {
         # the colors of the range buttons of Timeseries; the text takes the mode's from
         # plot_theme(). plotly paints the active button its own light color, which styles.css
         # darkens in dark mode
-        bgcolor = button_colors(mode = mode)$bgcolor,
+        bgcolor = generate_button_colors(mode = mode)$bgcolor,
         buttons = list(
           list(label = "Linear", method = "relayout", args = list("yaxis.type", "linear")),
           list(label = "Log", method = "relayout", args = list("yaxis.type", "log"))
@@ -291,7 +291,7 @@ plot_compare <- function(prices, mode = "light", base = NULL) {
     # set directly: layout() merges with modifyList(), which drops a list of shapes without names
     chart$x$layout$shapes <- list(list(
       type = "line", xref = "paper", x0 = 0, x1 = 1, y0 = 100, y1 = 100,
-      line = list(width = 1, dash = "dash", color = text_color(mode = mode))
+      line = list(width = 1, dash = "dash", color = generate_text_color(mode = mode))
     ))
   }
   result <- plot_theme(p = chart, mode = mode)
@@ -399,7 +399,7 @@ plot_treemap <- function(listings, mode = "light") {
     text = c("", change_text),
     texttemplate = "%{label}<br>%{text}",
     # plotly picks label colors as if the page were white, which hides them in dark mode
-    textfont = list(color = text_color(mode = mode)),
+    textfont = list(color = generate_text_color(mode = mode)),
     hovertemplate = "%{label}<br>Market cap: $%{value:,.0f}<br>24h: %{text}<extra></extra>"
   ) %>%
     plotly::layout(title = "Top 100 by market cap, colored by 24h change") %>%
@@ -413,7 +413,7 @@ plot_treemap <- function(listings, mode = "light") {
 #' @description Plots the months of each year, colored from red to green by their return.
 #' @details The color limit is the 95th percentile of the absolute returns, so a few extreme
 #' months do not wash out the rest.
-#' @param calendar matrix from [monthly_returns()]
+#' @param calendar matrix from [compute_monthly_returns()]
 #' @param label label of the coin for the title, or `NULL` for none
 #' @inheritParams plot_timeseries
 #' @return plotly object
@@ -427,7 +427,7 @@ plot_treemap <- function(listings, mode = "light") {
 #'   close = 100 * exp(cumsum(rnorm(800, mean = 0.001, sd = 0.02)))
 #' )
 #' plot_returns_calendar(
-#'   calendar = monthly_returns(history = prices),
+#'   calendar = compute_monthly_returns(history = prices),
 #'   label = "Alpha (A)"
 #' )
 plot_returns_calendar <- function(calendar, label = NULL, mode = "light") {
@@ -467,9 +467,9 @@ plot_returns_calendar <- function(calendar, label = NULL, mode = "light") {
 #' model's standard deviation of the day, red for falls and green for rises, with lines at 2 and 4 standard
 #' deviations. The lower panel shows the last `context_days` closes and the
 #' forecast of the next days: the median close, and the ranges of the middle
-#' half and of probability `level` (see [volatility_analysis()]). Without a
+#' half and of probability `level` (see [compute_volatility_analysis()]). Without a
 #' GARCH model only the upper panel is drawn.
-#' @param analysis the result of [volatility_analysis()]
+#' @param analysis the result of [compute_volatility_analysis()]
 #' @param days days of the middle panel
 #' @param context_days closes before the forecast in the lower panel
 #' @inheritParams plot_timeseries
@@ -483,7 +483,7 @@ plot_returns_calendar <- function(calendar, label = NULL, mode = "light") {
 #'   timestamp = as.Date("2024-01-01") + 0:999,
 #'   close = 100 * exp(cumsum(rnorm(1000, mean = 0.001, sd = 0.02)))
 #' )
-#' plot_volatility(analysis = volatility_analysis(history = prices))
+#' plot_volatility(analysis = compute_volatility_analysis(history = prices))
 plot_volatility <- function(analysis, mode = "light", days = 90, context_days = 30) {
   series <- analysis$series
   month <- analysis$settings$month_days
@@ -520,7 +520,7 @@ plot_volatility <- function(analysis, mode = "light", days = 90, context_days = 
     x = recent$date,
     y = recent$garch_z,
     type = "bar",
-    marker = list(color = ifelse(recent$garch_z < 0, change_color(strength = 1, gain = FALSE), change_color(strength = 1, gain = TRUE))),
+    marker = list(color = ifelse(recent$garch_z < 0, generate_change_colors(strength = 1, gain = FALSE), generate_change_colors(strength = 1, gain = TRUE))),
     customdata = recent$return_pct,
     name = "Daily move in GARCH standard deviations",
     hovertemplate = "%{x}<br>%{customdata:+.2f}%, %{y:+.1f} standard deviations<extra></extra>"
@@ -528,7 +528,7 @@ plot_volatility <- function(analysis, mode = "light", days = 90, context_days = 
   for (z in c(-4, -2, 2, 4)) {
     lower <- plotly::add_lines(lower,
       x = range(recent$date), y = c(z, z), inherit = FALSE, showlegend = FALSE, hoverinfo = "skip",
-      line = list(width = 1, dash = if (abs(z) == 2) "dash" else "dot", color = text_color(mode = mode))
+      line = list(width = 1, dash = if (abs(z) == 2) "dash" else "dot", color = generate_text_color(mode = mode))
     )
   }
   lower <- plotly::layout(lower, yaxis = list(title = paste("Last", days, "days, sd")), xaxis = list(title = ""))
@@ -548,12 +548,12 @@ plot_volatility <- function(analysis, mode = "light", days = 90, context_days = 
 # FORECAST CHART
 ##########################################################################################
 #' @title Plot the forecast of a coin
-#' @description Plots the last closes of a coin and the forecast of its next days from the GARCH model of [volatility_analysis()].
+#' @description Plots the last closes of a coin and the forecast of its next days from the GARCH model of [compute_volatility_analysis()].
 #' @details The forecast is the median close, and the
 #' ranges of the middle half and of probability `level`, which start from the
 #' last close. Hover over the median line for the ranges of a day. It is the
 #' lower panel of [plot_volatility()], on its own.
-#' @param analysis the result of [volatility_analysis()], with a forecast: there is none when the GARCH model could not be fitted
+#' @param analysis the result of [compute_volatility_analysis()], with a forecast: there is none when the GARCH model could not be fitted
 #' @param context_days closes before the forecast
 #' @inheritParams plot_timeseries
 #' @return plotly object
@@ -566,16 +566,16 @@ plot_volatility <- function(analysis, mode = "light", days = 90, context_days = 
 #'   timestamp = as.Date("2024-01-01") + 0:999,
 #'   close = 100 * exp(cumsum(rnorm(1000, mean = 0.001, sd = 0.02)))
 #' )
-#' analysis <- volatility_analysis(history = prices)
+#' analysis <- compute_volatility_analysis(history = prices)
 #' plot_forecast(analysis = analysis)
 #' # the next 14 days after the last 60 closes
 #' plot_forecast(
-#'   analysis = volatility_analysis(history = prices, forecast_days = 14),
+#'   analysis = compute_volatility_analysis(history = prices, forecast_days = 14),
 #'   context_days = 60
 #' )
 plot_forecast <- function(analysis, mode = "light", context_days = 30) {
   if (is.null(analysis$forecast)) {
-    stop("The analysis has no forecast, as the GARCH model could not be fitted: see volatility_analysis().", call. = FALSE)
+    stop("The analysis has no forecast, as the GARCH model could not be fitted: see compute_volatility_analysis().", call. = FALSE)
   }
   level <- round(100 * analysis$settings$level)
   closes <- utils::tail(analysis$series, context_days)
@@ -622,12 +622,12 @@ plot_forecast <- function(analysis, mode = "light", context_days = 30) {
 #' @title Plot the falls of a coin from its high
 #' @description Plots the close on a log scale with the all-time high so far, and under it the drawdown over the whole history.
 #' @details The lower panel is the
-#' drawdown, how far each close is below that high (see [drawdown()]), with
+#' drawdown, how far each close is below that high (see [compute_drawdown()]), with
 #' a dashed line at `min_depth` percent. The falls of the analysis are shaded
 #' from their peak to their recovery, the current one in amber, and their
 #' troughs carry their rank, as in [drawdown_table()]; hover over a trough
 #' for its dates.
-#' @param analysis the result of [drawdown_analysis()]
+#' @param analysis the result of [compute_drawdown_analysis()]
 #' @inheritParams plot_timeseries
 #' @return plotly object
 #' @export
@@ -639,7 +639,7 @@ plot_forecast <- function(analysis, mode = "light", context_days = 30) {
 #'   timestamp = as.Date("2024-01-01") + 0:999,
 #'   close = 100 * exp(cumsum(rnorm(1000, mean = 0.001, sd = 0.02)))
 #' )
-#' plot_drawdowns(analysis = drawdown_analysis(history = prices))
+#' plot_drawdowns(analysis = compute_drawdown_analysis(history = prices))
 plot_drawdowns <- function(analysis, mode = "light") {
   series <- analysis$series
   episodes <- analysis$episodes
@@ -657,7 +657,7 @@ plot_drawdowns <- function(analysis, mode = "light") {
       x = series$date,
       y = series$high,
       inherit = FALSE,
-      line = list(width = 1, dash = "dot", color = text_color(mode = mode)),
+      line = list(width = 1, dash = "dot", color = generate_text_color(mode = mode)),
       name = "All-time high so far",
       hovertemplate = "%{x}<br>All-time high so far: $%{y:,.6~g}<extra></extra>"
     ) %>%
@@ -668,22 +668,22 @@ plot_drawdowns <- function(analysis, mode = "light") {
     type = "scatter",
     mode = "lines",
     fill = "tozeroy",
-    line = list(width = 1, color = change_color(strength = 1, gain = FALSE)),
-    fillcolor = change_color(strength = 0.2, gain = FALSE),
+    line = list(width = 1, color = generate_change_colors(strength = 1, gain = FALSE)),
+    fillcolor = generate_change_colors(strength = 0.2, gain = FALSE),
     name = "From high",
     hovertemplate = "%{x}<br>From high: %{y:.1f}%<extra></extra>"
   ) %>%
     plotly::add_lines(
       x = range(series$date), y = rep(-analysis$min_depth, 2), inherit = FALSE, showlegend = FALSE, hoverinfo = "skip",
-      line = list(width = 1, dash = "dash", color = text_color(mode = mode))
+      line = list(width = 1, dash = "dash", color = generate_text_color(mode = mode))
     )
   shapes <- list()
   if (nrow(episodes) > 0) {
     end <- ifelse(episodes$ongoing, as.character(analysis$last_date), as.character(episodes$recovery_date))
     back <- ifelse(
       episodes$ongoing,
-      paste0("not back at the high yet, ", fmt(x = episodes$days_total, digits = 0), " days so far"),
-      paste0("back at the high ", episodes$recovery_date, ", ", fmt(x = episodes$days_total, digits = 0), " days after the peak")
+      paste0("not back at the high yet, ", format_number(x = episodes$days_total, digits = 0), " days so far"),
+      paste0("back at the high ", episodes$recovery_date, ", ", format_number(x = episodes$days_total, digits = 0), " days after the peak")
     )
     under <- plotly::add_trace(under,
       x = episodes$trough_date,
@@ -693,8 +693,8 @@ plot_drawdowns <- function(analysis, mode = "light") {
       inherit = FALSE,
       text = episodes$rank,
       textposition = "bottom center",
-      textfont = list(color = text_color(mode = mode), size = 11),
-      marker = list(size = 7, color = ifelse(episodes$ongoing, sprintf(current, 1), change_color(strength = 1, gain = FALSE))),
+      textfont = list(color = generate_text_color(mode = mode), size = 11),
+      marker = list(size = 7, color = ifelse(episodes$ongoing, sprintf(current, 1), generate_change_colors(strength = 1, gain = FALSE))),
       name = paste0("Falls of ", analysis$min_depth, "% or more"),
       customdata = paste0(
         "#", episodes$rank, ": ", sprintf("%.1f", episodes$depth_pct), "%<br>",
@@ -705,7 +705,7 @@ plot_drawdowns <- function(analysis, mode = "light") {
     shapes <- lapply(seq_len(nrow(episodes)), function(i) {
       list(
         type = "rect", xref = "x", yref = "paper", x0 = as.character(episodes$peak_date[i]), x1 = end[i], y0 = 0, y1 = 1,
-        fillcolor = if (episodes$ongoing[i]) sprintf(current, 0.15) else change_color(strength = 0.12, gain = FALSE),
+        fillcolor = if (episodes$ongoing[i]) sprintf(current, 0.15) else generate_change_colors(strength = 0.12, gain = FALSE),
         line = list(width = 0), layer = "below"
       )
     })
@@ -728,10 +728,10 @@ plot_drawdowns <- function(analysis, mode = "light") {
 # DRAWDOWNS TABLE
 ##########################################################################################
 #' @title Tabulate the falls of a coin
-#' @description Builds a sortable table of the falls of [drawdown_analysis()], the deepest first, with the numbers of the chart of [plot_drawdowns()].
+#' @description Builds a sortable table of the falls of [compute_drawdown_analysis()], the deepest first, with the numbers of the chart of [plot_drawdowns()].
 #' @details The fall is shaded red, more strongly the deeper it is, and the current fall,
 #' which has not gotten back to its high, is in bold.
-#' @param analysis the result of [drawdown_analysis()]
+#' @param analysis the result of [compute_drawdown_analysis()]
 #' @return DT datatable
 #' @export
 #' @examples
@@ -742,7 +742,7 @@ plot_drawdowns <- function(analysis, mode = "light") {
 #'   timestamp = as.Date("2024-01-01") + 0:999,
 #'   close = 100 * exp(cumsum(rnorm(1000, mean = 0.001, sd = 0.02)))
 #' )
-#' drawdown_table(analysis = drawdown_analysis(history = prices))
+#' drawdown_table(analysis = compute_drawdown_analysis(history = prices))
 drawdown_table <- function(analysis) {
   episodes <- analysis$episodes
   table <- data.frame(
@@ -788,7 +788,7 @@ drawdown_table <- function(analysis) {
   ) %>%
     DT::formatCurrency("Fall", currency = "%", before = FALSE, digits = 1) %>%
     DT::formatStyle("Fall", backgroundColor = DT::styleInterval(
-      seq(-90, -10, by = 10), change_color(strength = seq(1, 0.1, length.out = 10), gain = FALSE)
+      seq(-90, -10, by = 10), generate_change_colors(strength = seq(1, 0.1, length.out = 10), gain = FALSE)
     )) %>%
     DT::formatStyle(names(table), valueColumns = "ongoing", fontWeight = DT::styleEqual(TRUE, "bold"))
   return(result)
@@ -797,12 +797,12 @@ drawdown_table <- function(analysis) {
 # SEASONALITY CHART
 ##########################################################################################
 #' @title Plot the seasonality of a coin
-#' @description Plots two panels with a bar per group of [seasonality_analysis()]: the mean return and the share of returns above 0.
+#' @description Plots two panels with a bar per group of [compute_seasonality_analysis()]: the mean return and the share of returns above 0.
 #' @details The upper panel shows the mean return, green above 0 and red below, with the
 #' median as a diamond; the lower one shows the share of the returns above 0,
 #' with a dashed line at 50%. Hover over a bar for all the numbers of its
 #' group.
-#' @param analysis the result of [seasonality_analysis()]
+#' @param analysis the result of [compute_seasonality_analysis()]
 #' @inheritParams plot_timeseries
 #' @return plotly object
 #' @export
@@ -814,13 +814,13 @@ drawdown_table <- function(analysis) {
 #'   timestamp = as.Date("2024-01-01") + 0:799,
 #'   close = 100 * exp(cumsum(rnorm(800, mean = 0.001, sd = 0.02)))
 #' )
-#' analysis <- seasonality_analysis(history = prices, period = "month")
+#' analysis <- compute_seasonality_analysis(history = prices, period = "month")
 #' plot_seasonality(analysis = analysis)
-#' plot_seasonality(analysis = seasonality_analysis(history = prices, period = "day"), mode = "dark")
+#' plot_seasonality(analysis = compute_seasonality_analysis(history = prices, period = "day"), mode = "dark")
 plot_seasonality <- function(analysis, mode = "light") {
   groups <- analysis$groups
   words <- seasonality_periods[[analysis$period]]
-  digits <- return_digits(period = analysis$period)
+  digits <- compute_return_digits(period = analysis$period)
   # plotly reads week numbers as numbers, so the groups are text on a category axis
   x <- as.character(groups$group)
   number <- function(value) sprintf(paste0("%+.", digits, "f%%"), value)
@@ -835,7 +835,7 @@ plot_seasonality <- function(analysis, mode = "light") {
     x = x,
     y = groups$mean_pct,
     type = "bar",
-    marker = list(color = ifelse(groups$mean_pct >= 0, change_color(strength = 1, gain = TRUE), change_color(strength = 1, gain = FALSE))),
+    marker = list(color = ifelse(groups$mean_pct >= 0, generate_change_colors(strength = 1, gain = TRUE), generate_change_colors(strength = 1, gain = FALSE))),
     name = "Mean",
     customdata = hover,
     hovertemplate = "%{customdata}<extra></extra>"
@@ -846,7 +846,7 @@ plot_seasonality <- function(analysis, mode = "light") {
       type = "scatter",
       mode = "markers",
       inherit = FALSE,
-      marker = list(symbol = "diamond", size = 8, color = text_color(mode = mode)),
+      marker = list(symbol = "diamond", size = 8, color = generate_text_color(mode = mode)),
       name = "Median",
       customdata = hover,
       hovertemplate = "%{customdata}<extra></extra>"
@@ -856,7 +856,7 @@ plot_seasonality <- function(analysis, mode = "light") {
     x = x,
     y = groups$up_pct,
     type = "bar",
-    marker = list(color = ifelse(groups$up_pct >= 50, change_color(strength = 0.5, gain = TRUE), change_color(strength = 0.5, gain = FALSE))),
+    marker = list(color = ifelse(groups$up_pct >= 50, generate_change_colors(strength = 0.5, gain = TRUE), generate_change_colors(strength = 0.5, gain = FALSE))),
     name = "Share up",
     customdata = hover,
     hovertemplate = "%{customdata}<extra></extra>"
@@ -866,7 +866,7 @@ plot_seasonality <- function(analysis, mode = "light") {
   # set directly: layout() merges with modifyList(), which drops a list of shapes without names
   chart$x$layout$shapes <- list(list(
     type = "line", xref = "paper", x0 = 0, x1 = 1, yref = "y2", y0 = 50, y1 = 50,
-    line = list(width = 1, dash = "dash", color = text_color(mode = mode))
+    line = list(width = 1, dash = "dash", color = generate_text_color(mode = mode))
   ))
   result <- chart %>%
     plotly::layout(
@@ -882,11 +882,11 @@ plot_seasonality <- function(analysis, mode = "light") {
 # SEASONALITY TABLE
 ##########################################################################################
 #' @title Tabulate the seasonality of a coin
-#' @description Builds a table with a row per group of [seasonality_analysis()], in their natural order, with the numbers of the chart of [plot_seasonality()].
+#' @description Builds a table with a row per group of [compute_seasonality_analysis()], in their natural order, with the numbers of the chart of [plot_seasonality()].
 #' @details The mean and the median are shaded red below 0 and
 #' green above it, and the share up red below 50% and green above it, more
 #' strongly the further they are from the middle.
-#' @param analysis the result of [seasonality_analysis()]
+#' @param analysis the result of [compute_seasonality_analysis()]
 #' @return DT datatable
 #' @export
 #' @examples
@@ -897,10 +897,10 @@ plot_seasonality <- function(analysis, mode = "light") {
 #'   timestamp = as.Date("2024-01-01") + 0:799,
 #'   close = 100 * exp(cumsum(rnorm(800, mean = 0.001, sd = 0.02)))
 #' )
-#' seasonality_table(analysis = seasonality_analysis(history = prices, period = "month"))
+#' seasonality_table(analysis = compute_seasonality_analysis(history = prices, period = "month"))
 seasonality_table <- function(analysis) {
   groups <- analysis$groups
-  digits <- return_digits(period = analysis$period)
+  digits <- compute_return_digits(period = analysis$period)
   # week numbers sort as numbers when a header is clicked
   group <- if (analysis$period == "week") as.integer(as.character(groups$group)) else as.character(groups$group)
   table <- data.frame(group, groups$returns, groups$mean_pct, groups$median_pct, groups$up_pct, groups$best_pct, groups$worst_pct)
@@ -911,7 +911,7 @@ seasonality_table <- function(analysis) {
     steps <- c(1, 0.8, 0.6, 0.4, 0.2)
     DT::styleInterval(
       middle + limit * seq(-0.9, 0.9, by = 0.2),
-      c(change_color(strength = steps, gain = FALSE), change_color(strength = 0, gain = TRUE), change_color(strength = rev(steps), gain = TRUE))
+      c(generate_change_colors(strength = steps, gain = FALSE), generate_change_colors(strength = 0, gain = TRUE), generate_change_colors(strength = rev(steps), gain = TRUE))
     )
   }
   result <- DT::datatable(table,
@@ -966,8 +966,8 @@ listings_table <- function(listings) {
   change_columns <- c("change_24h", "change_7d", "change_30d", "change_60d", "change_90d")
   breaks <- stats::quantile(unlist(listings[change_columns]), probs = seq(.05, .95, .001), na.rm = TRUE)
   colors <- c(
-    change_color(strength = seq(1, 0, length.out = sum(breaks < 0)), gain = FALSE),
-    change_color(strength = seq(0, 1, length.out = sum(breaks >= 0) + 1), gain = TRUE)
+    generate_change_colors(strength = seq(1, 0, length.out = sum(breaks < 0)), gain = FALSE),
+    generate_change_colors(strength = seq(0, 1, length.out = sum(breaks >= 0) + 1), gain = TRUE)
   )
 
   # volumes and market caps as $1.30T, $31.52B, $718.19M; sorting and search keep the full number

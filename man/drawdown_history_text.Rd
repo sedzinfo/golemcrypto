@@ -7,7 +7,7 @@
 drawdown_history_text(analysis)
 }
 \arguments{
-\item{analysis}{result of \code{\link[=drawdown_analysis]{drawdown_analysis()}}}
+\item{analysis}{result of \code{\link[=compute_drawdown_analysis]{compute_drawdown_analysis()}}}
 }
 \value{
 list with a \code{headline} and \code{points}
@@ -24,6 +24,6 @@ history <- data.frame(
   timestamp = as.Date("2023-01-01") + 0:1095,
   close = 100 * exp(cumsum(stats::rnorm(1096, sd = 0.03)))
 )
-golemcrypto:::drawdown_history_text(analysis = drawdown_analysis(history = history))
+golemcrypto:::drawdown_history_text(analysis = compute_drawdown_analysis(history = history))
 }
 \keyword{internal}

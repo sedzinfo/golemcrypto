@@ -7,7 +7,7 @@
 plot_drawdowns(analysis, mode = "light")
 }
 \arguments{
-\item{analysis}{the result of \code{\link[=drawdown_analysis]{drawdown_analysis()}}}
+\item{analysis}{the result of \code{\link[=compute_drawdown_analysis]{compute_drawdown_analysis()}}}
 
 \item{mode}{\code{"light"} (the default) or \code{"dark"}, to suit a light or dark page}
 }
@@ -19,7 +19,7 @@ Plots the close on a log scale with the all-time high so far, and under it the d
 }
 \details{
 The lower panel is the
-drawdown, how far each close is below that high (see \code{\link[=drawdown]{drawdown()}}), with
+drawdown, how far each close is below that high (see \code{\link[=compute_drawdown]{compute_drawdown()}}), with
 a dashed line at \code{min_depth} percent. The falls of the analysis are shaded
 from their peak to their recovery, the current one in amber, and their
 troughs carry their rank, as in \code{\link[=drawdown_table]{drawdown_table()}}; hover over a trough
@@ -33,5 +33,5 @@ prices <- data.frame(
   timestamp = as.Date("2024-01-01") + 0:999,
   close = 100 * exp(cumsum(rnorm(1000, mean = 0.001, sd = 0.02)))
 )
-plot_drawdowns(analysis = drawdown_analysis(history = prices))
+plot_drawdowns(analysis = compute_drawdown_analysis(history = prices))
 }

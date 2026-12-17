@@ -1,15 +1,15 @@
 ##########################################################################################
 # FILE NAMES
 ##########################################################################################
-#' @title Turn a label into a file name stem
-#' @description Turns a label into lower case, with every run of characters other than letters
-#'   and digits replaced by a hyphen, so that "Bitcoin (BTC)" becomes "bitcoin-btc".
+#' @title Generate a file name stem from a label
+#' @description Generates a file name stem from a label: lower case, with every run of characters other than
+#'   letters and digits replaced by a hyphen, so that "Bitcoin (BTC)" becomes "bitcoin-btc".
 #' @param label character string, such as a coin label
 #' @return character string that can be used in a file name
 #' @keywords internal
 #' @examples
-#' golemcrypto:::file_stem(label = "Bitcoin (BTC)")
-file_stem <- function(label) {
+#' golemcrypto:::generate_file_stem(label = "Bitcoin (BTC)")
+generate_file_stem <- function(label) {
   result <- gsub("^-+|-+$", "", gsub("[^a-z0-9]+", "-", tolower(label)))
   return(result)
 }

@@ -7,7 +7,7 @@
 plot_seasonality(analysis, mode = "light")
 }
 \arguments{
-\item{analysis}{the result of \code{\link[=seasonality_analysis]{seasonality_analysis()}}}
+\item{analysis}{the result of \code{\link[=compute_seasonality_analysis]{compute_seasonality_analysis()}}}
 
 \item{mode}{\code{"light"} (the default) or \code{"dark"}, to suit a light or dark page}
 }
@@ -15,7 +15,7 @@ plot_seasonality(analysis, mode = "light")
 plotly object
 }
 \description{
-Plots two panels with a bar per group of \code{\link[=seasonality_analysis]{seasonality_analysis()}}: the mean return and the share of returns above 0.
+Plots two panels with a bar per group of \code{\link[=compute_seasonality_analysis]{compute_seasonality_analysis()}}: the mean return and the share of returns above 0.
 }
 \details{
 The upper panel shows the mean return, green above 0 and red below, with the
@@ -31,7 +31,7 @@ prices <- data.frame(
   timestamp = as.Date("2024-01-01") + 0:799,
   close = 100 * exp(cumsum(rnorm(800, mean = 0.001, sd = 0.02)))
 )
-analysis <- seasonality_analysis(history = prices, period = "month")
+analysis <- compute_seasonality_analysis(history = prices, period = "month")
 plot_seasonality(analysis = analysis)
-plot_seasonality(analysis = seasonality_analysis(history = prices, period = "day"), mode = "dark")
+plot_seasonality(analysis = compute_seasonality_analysis(history = prices, period = "day"), mode = "dark")
 }

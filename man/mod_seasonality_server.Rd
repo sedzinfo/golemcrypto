@@ -20,12 +20,12 @@ none; called for its side effect of registering the module server
 }
 \description{
 Analyzes the returns of the coin selected in the Timeseries tab with
-\code{\link[=seasonality_analysis]{seasonality_analysis()}}, and shows them in words, as a chart and as a table.
+\code{\link[=compute_seasonality_analysis]{compute_seasonality_analysis()}}, and shows them in words, as a chart and as a table.
 }
 \details{
 The returns are grouped by day of the week, week of the year, month or year of
 the halving cycle, or by a calendar effect. The CSV file, named like
-\verb{bitcoin-btc-seasonality-month-2026-11-07.csv}, holds \code{\link[=seasonality_csv]{seasonality_csv()}}: a row per
+\verb{bitcoin-btc-seasonality-month-2026-11-07.csv}, holds \code{\link[=compute_seasonality_groups]{compute_seasonality_groups()}}: a row per
 group.
 }
 \examples{

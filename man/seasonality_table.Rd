@@ -7,13 +7,13 @@
 seasonality_table(analysis)
 }
 \arguments{
-\item{analysis}{the result of \code{\link[=seasonality_analysis]{seasonality_analysis()}}}
+\item{analysis}{the result of \code{\link[=compute_seasonality_analysis]{compute_seasonality_analysis()}}}
 }
 \value{
 DT datatable
 }
 \description{
-Builds a table with a row per group of \code{\link[=seasonality_analysis]{seasonality_analysis()}}, in their natural order, with the numbers of the chart of \code{\link[=plot_seasonality]{plot_seasonality()}}.
+Builds a table with a row per group of \code{\link[=compute_seasonality_analysis]{compute_seasonality_analysis()}}, in their natural order, with the numbers of the chart of \code{\link[=plot_seasonality]{plot_seasonality()}}.
 }
 \details{
 The mean and the median are shaded red below 0 and
@@ -28,5 +28,5 @@ prices <- data.frame(
   timestamp = as.Date("2024-01-01") + 0:799,
   close = 100 * exp(cumsum(rnorm(800, mean = 0.001, sd = 0.02)))
 )
-seasonality_table(analysis = seasonality_analysis(history = prices, period = "month"))
+seasonality_table(analysis = compute_seasonality_analysis(history = prices, period = "month"))
 }

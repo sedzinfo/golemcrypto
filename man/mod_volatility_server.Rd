@@ -19,12 +19,12 @@ none; called for its side effect of registering the module server
 }
 \description{
 Analyzes the price history of the coin selected in the Timeseries tab with
-\code{\link[=volatility_analysis]{volatility_analysis()}}, and shows it in words and as a chart.
+\code{\link[=compute_volatility_analysis]{compute_volatility_analysis()}}, and shows it in words and as a chart.
 }
 \details{
 The days of the volatility window and of the recent move are chosen above the
 chart. The CSV file, named like \verb{bitcoin-btc-volatility-2026-11-06.csv}, holds
-\code{\link[=volatility_csv]{volatility_csv()}}: a row per day, the days of the forecast included.
+\code{\link[=compute_volatility_daily]{compute_volatility_daily()}}: a row per day, the days of the forecast included.
 }
 \examples{
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}

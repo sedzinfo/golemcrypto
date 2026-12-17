@@ -1,3 +1,21 @@
+# golemcrypto (development version)
+
+## Breaking changes
+
+* Exported functions were renamed to follow the naming rules, and the old names are gone:
+  * `normalize_prices()` -> `compute_normalized_prices()`
+  * `relative_prices()` -> `compute_relative_prices()`
+  * `monthly_returns()` -> `compute_monthly_returns()`
+  * `moving_average()` -> `compute_moving_average()`
+  * `bollinger_bands()` -> `compute_bollinger_bands()`
+  * `rsi()` -> `compute_rsi()`
+  * `drawdown()` -> `compute_drawdown()`
+  * `drawdown_episodes()` -> `compute_drawdown_episodes()`
+  * `drawdown_analysis()` -> `compute_drawdown_analysis()`
+  * `seasonal_returns()` -> `compute_seasonal_returns()`
+  * `seasonality_analysis()` -> `compute_seasonality_analysis()`
+  * `volatility_analysis()` -> `compute_volatility_analysis()`
+
 # golemcrypto 0.1.0
 
 ## Breaking changes

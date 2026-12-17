@@ -7,7 +7,7 @@
 plot_forecast(analysis, mode = "light", context_days = 30)
 }
 \arguments{
-\item{analysis}{the result of \code{\link[=volatility_analysis]{volatility_analysis()}}, with a forecast: there is none when the GARCH model could not be fitted}
+\item{analysis}{the result of \code{\link[=compute_volatility_analysis]{compute_volatility_analysis()}}, with a forecast: there is none when the GARCH model could not be fitted}
 
 \item{mode}{\code{"light"} (the default) or \code{"dark"}, to suit a light or dark page}
 
@@ -17,7 +17,7 @@ plot_forecast(analysis, mode = "light", context_days = 30)
 plotly object
 }
 \description{
-Plots the last closes of a coin and the forecast of its next days from the GARCH model of \code{\link[=volatility_analysis]{volatility_analysis()}}.
+Plots the last closes of a coin and the forecast of its next days from the GARCH model of \code{\link[=compute_volatility_analysis]{compute_volatility_analysis()}}.
 }
 \details{
 The forecast is the median close, and the
@@ -33,11 +33,11 @@ prices <- data.frame(
   timestamp = as.Date("2024-01-01") + 0:999,
   close = 100 * exp(cumsum(rnorm(1000, mean = 0.001, sd = 0.02)))
 )
-analysis <- volatility_analysis(history = prices)
+analysis <- compute_volatility_analysis(history = prices)
 plot_forecast(analysis = analysis)
 # the next 14 days after the last 60 closes
 plot_forecast(
-  analysis = volatility_analysis(history = prices, forecast_days = 14),
+  analysis = compute_volatility_analysis(history = prices, forecast_days = 14),
   context_days = 60
 )
 }

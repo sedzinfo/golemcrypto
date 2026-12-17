@@ -24,7 +24,7 @@ The listings need a 'CoinMarketCap' API key in the \code{COINMARKETCAP_APIKEY} e
 variable, see the README. A failed download, for example when the key has used up its
 credits, is tried again after 10 minutes. Until then the previous listings and their
 time are kept, so the time stays truthful, and \code{problem} tells the visitors of the app
-why, see \code{\link[=listings_problem]{listings_problem()}}.
+why, see \code{\link[=generate_listings_problem]{generate_listings_problem()}}.
 }
 \examples{
 # without a working key the listings stay empty and `problem` says why

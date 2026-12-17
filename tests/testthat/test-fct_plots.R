@@ -2,9 +2,9 @@ test_that("every plot builds in light and dark mode", {
   alpha <- history[history$name_symbol == "Alpha (A)", ]
   for (mode in c("light", "dark")) {
     expect_no_error(plotly::plotly_build(plot_timeseries(alpha, mode)))
-    expect_no_error(plotly::plotly_build(plot_compare(normalize_prices(history), mode)))
+    expect_no_error(plotly::plotly_build(plot_compare(compute_normalized_prices(history), mode)))
     expect_no_error(plotly::plotly_build(plot_treemap(listings, mode)))
-    expect_no_error(plotly::plotly_build(plot_returns_calendar(monthly_returns(alpha), "Alpha (A)", mode)))
+    expect_no_error(plotly::plotly_build(plot_returns_calendar(compute_monthly_returns(alpha), "Alpha (A)", mode)))
     expect_no_error(plotly::plotly_build(plot_scales(mode)))
   }
 })
@@ -20,8 +20,8 @@ test_that("the scales example draws the same coins on a linear and a log axis", 
 
 test_that("the plots default to light mode, and the calendar to a title without a coin", {
   alpha <- history[history$name_symbol == "Alpha (A)", ]
-  compare <- plotly::plotly_build(plot_compare(normalize_prices(history)))$x$layout
-  calendar <- plotly::plotly_build(plot_returns_calendar(monthly_returns(alpha)))$x$layout
+  compare <- plotly::plotly_build(plot_compare(compute_normalized_prices(history)))$x$layout
+  calendar <- plotly::plotly_build(plot_returns_calendar(compute_monthly_returns(alpha)))$x$layout
   expect_equal(compare$font$color, "#212529")
   expect_equal(unname(unlist(calendar$title))[1], "Monthly returns")
 })
@@ -36,7 +36,7 @@ test_that("plot_timeseries() adds the moving averages and the drawdown, unless a
   expect_false(any(grepl("average|From high", plain)))
 })
 
-test_that("dark mode dims the grid of every panel and the legend stays centred", {
+test_that("dark mode dims the grid of every panel and the legend stays centered", {
   alpha <- history[history$name_symbol == "Alpha (A)", ]
   layout <- plotly::plotly_build(plot_timeseries(alpha, "dark"))$x$layout
   for (axis in c("xaxis", "yaxis", "yaxis2", "yaxis3")) {
@@ -47,7 +47,7 @@ test_that("dark mode dims the grid of every panel and the legend stays centred",
 
 test_that("the returns calendar has no grid", {
   alpha <- history[history$name_symbol == "Alpha (A)", ]
-  layout <- plotly::plotly_build(plot_returns_calendar(monthly_returns(alpha), mode = "dark"))$x$layout
+  layout <- plotly::plotly_build(plot_returns_calendar(compute_monthly_returns(alpha), mode = "dark"))$x$layout
   expect_false(layout$xaxis$showgrid)
   expect_false(layout$yaxis$showgrid)
 })
@@ -69,7 +69,7 @@ test_that("the treemap shows n/a for a missing 24h change", {
 })
 
 test_that("price changes are shaded with see-through colors that suit both modes", {
-  expect_equal(change_color(c(0, 1), gain = TRUE), c("rgba(25,135,84,0.000)", "rgba(25,135,84,0.750)"))
+  expect_equal(generate_change_colors(c(0, 1), gain = TRUE), c("rgba(25,135,84,0.000)", "rgba(25,135,84,0.750)"))
   styles <- as.character(listings_table(listings)$x$options$rowCallback)
   expect_match(styles, "rgba(220,53,69,", fixed = TRUE)
   expect_match(styles, "rgba(25,135,84,", fixed = TRUE)
@@ -84,7 +84,7 @@ test_that("listings_table() renames the columns shown in the table", {
 })
 
 test_that("the seasonality chart and table have a bar and a row per group, in their natural order", {
-  analysis <- seasonality_analysis(garch_history(800), "week")
+  analysis <- compute_seasonality_analysis(garch_history(800), "week")
   for (mode in c("light", "dark")) {
     expect_no_error(plotly::plotly_build(plot_seasonality(analysis, mode)))
   }
@@ -130,10 +130,10 @@ test_that("plot_timeseries() adds the Bollinger bands and an RSI panel of a fixe
 })
 
 test_that("plot_compare() shows the coins relative to a base, with a line at 100", {
-  relative <- relative_prices(normalize_prices(history), "Beta (B)")
+  relative <- compute_relative_prices(compute_normalized_prices(history), "Beta (B)")
   built <- plotly::plotly_build(plot_compare(relative, base = "Beta (B)"))$x
   expect_length(built$data, 1)
   expect_match(unname(unlist(built$layout$title))[1], "Relative to Beta (B)", fixed = TRUE)
   expect_equal(built$layout$shapes[[1]]$y0, 100)
-  expect_null(plotly::plotly_build(plot_compare(normalize_prices(history)))$x$layout$shapes)
+  expect_null(plotly::plotly_build(plot_compare(compute_normalized_prices(history)))$x$layout$shapes)
 })

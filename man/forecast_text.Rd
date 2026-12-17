@@ -7,7 +7,7 @@
 forecast_text(analysis, p_text)
 }
 \arguments{
-\item{analysis}{result of \code{\link[=volatility_analysis]{volatility_analysis()}}}
+\item{analysis}{result of \code{\link[=compute_volatility_analysis]{compute_volatility_analysis()}}}
 
 \item{p_text}{function that formats a p-value}
 }
@@ -24,7 +24,7 @@ history <- data.frame(
   timestamp = as.Date("2020-01-01") + 0:1499,
   close = 100 * exp(cumsum(rnorm(1500, sd = 0.03)))
 )
-analysis <- volatility_analysis(history = history)
+analysis <- compute_volatility_analysis(history = history)
 golemcrypto:::forecast_text(analysis = analysis, p_text = format)
 }
 \keyword{internal}

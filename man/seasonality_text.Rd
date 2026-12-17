@@ -7,14 +7,14 @@
 seasonality_text(analysis)
 }
 \arguments{
-\item{analysis}{result of \code{\link[=seasonality_analysis]{seasonality_analysis()}}}
+\item{analysis}{result of \code{\link[=compute_seasonality_analysis]{compute_seasonality_analysis()}}}
 }
 \value{
 list with \code{groups} and \code{chance}, each with a \code{headline} and \code{points}, a character
 vector of sentences
 }
 \description{
-Builds sentences from the numbers of \code{\link[=seasonality_analysis]{seasonality_analysis()}}, for the
+Builds sentences from the numbers of \code{\link[=compute_seasonality_analysis]{compute_seasonality_analysis()}}, for the
 Seasonality tab: the best and the worst group, or for a calendar effect its two groups,
 and whether the differences between the groups could be chance.
 }
@@ -26,5 +26,5 @@ history <- data.frame(
   timestamp = as.Date("2023-01-01") + 0:1095,
   close = 100 * exp(cumsum(stats::rnorm(1096, sd = 0.03)))
 )
-seasonality_text(analysis = seasonality_analysis(history = history, period = "day"))
+seasonality_text(analysis = compute_seasonality_analysis(history = history, period = "day"))
 }

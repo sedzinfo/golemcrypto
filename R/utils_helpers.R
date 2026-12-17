@@ -1,8 +1,8 @@
 ##########################################################################################
 # COLORS OF PRICE CHANGES
 ##########################################################################################
-#' @title Compute the color of a price change
-#' @description Computes the colors of price changes: losses are red and gains green, more
+#' @title Generate the colors of price changes
+#' @description Generates the colors of price changes: losses are red and gains green, more
 #'   opaque the larger the change, so that changes near zero take the color of the page in
 #'   light and dark mode.
 #' @details The colors are at most 75% opaque, so the text on top stays readable in both
@@ -12,8 +12,8 @@
 #' @return CSS `rgba()` colors, one per `strength`
 #' @keywords internal
 #' @examples
-#' golemcrypto:::change_color(strength = c(0, 0.5, 1), gain = TRUE)
-change_color <- function(strength, gain) {
+#' golemcrypto:::generate_change_colors(strength = c(0, 0.5, 1), gain = TRUE)
+generate_change_colors <- function(strength, gain) {
   rgb <- if (gain) "25,135,84" else "220,53,69"
   result <- sprintf("rgba(%s,%.3f)", rgb, 0.75 * strength)
   return(result)
@@ -22,7 +22,7 @@ change_color <- function(strength, gain) {
 # COLOR SCALE OF PRICE CHANGES
 ##########################################################################################
 #' @title Set the color scale for price changes
-#' @description Sets the plotly version of `change_color()`: losses below the middle, gains
+#' @description Sets the plotly version of `generate_change_colors()`: losses below the middle, gains
 #'   above it and no color in the middle.
 #' @noRd
 #' @examples
@@ -30,22 +30,22 @@ change_color <- function(strength, gain) {
 #' colorscale_change
 #' }
 colorscale_change <- list(
-  c(0, change_color(strength = 1, gain = FALSE)),
-  c(0.5, change_color(strength = 0, gain = FALSE)),
-  c(0.5, change_color(strength = 0, gain = TRUE)),
-  c(1, change_color(strength = 1, gain = TRUE))
+  c(0, generate_change_colors(strength = 1, gain = FALSE)),
+  c(0.5, generate_change_colors(strength = 0, gain = FALSE)),
+  c(0.5, generate_change_colors(strength = 0, gain = TRUE)),
+  c(1, generate_change_colors(strength = 1, gain = TRUE))
 )
 ##########################################################################################
 # TEXT COLOR
 ##########################################################################################
-#' @title Get the text color of the light or dark mode
-#' @description Gets the body text color of Bootstrap in the light or dark mode.
+#' @title Generate the text color of the light or dark mode
+#' @description Generates the body text color of Bootstrap in the light or dark mode.
 #' @param mode `"light"` or `"dark"`, the mode of the app
 #' @return CSS color, the body text color of Bootstrap in that mode
 #' @keywords internal
 #' @examples
-#' golemcrypto:::text_color(mode = "dark")
-text_color <- function(mode) {
+#' golemcrypto:::generate_text_color(mode = "dark")
+generate_text_color <- function(mode) {
   result <- if (identical(mode, "dark")) "#dee2e6" else "#212529"
   return(result)
 }
@@ -72,7 +72,7 @@ plot_theme <- function(p, mode) {
     list(p,
       paper_bgcolor = "rgba(0,0,0,0)",
       plot_bgcolor = "rgba(0,0,0,0)",
-      font = list(color = text_color(mode = mode))
+      font = list(color = generate_text_color(mode = mode))
     ),
     stats::setNames(rep(list(grid), length(axes)), axes)
   ))
@@ -81,8 +81,8 @@ plot_theme <- function(p, mode) {
 ##########################################################################################
 # BUTTON COLORS
 ##########################################################################################
-#' @title Get the button colors of the light or dark mode
-#' @description Gets the background colors of plotly buttons for the light or dark mode.
+#' @title Generate the button colors of the light or dark mode
+#' @description Generates the background colors of plotly buttons for the light or dark mode.
 #' @details plotly buttons default to a light background, which hides the light text of the
 #'   dark mode.
 #' @param mode `"light"` or `"dark"`, the mode of the app
@@ -90,8 +90,8 @@ plot_theme <- function(p, mode) {
 #'   `rangeselector`
 #' @keywords internal
 #' @examples
-#' golemcrypto:::button_colors(mode = "dark")
-button_colors <- function(mode) {
+#' golemcrypto:::generate_button_colors(mode = "dark")
+generate_button_colors <- function(mode) {
   if (identical(mode, "dark")) {
     result <- list(bgcolor = "#343a40", activecolor = "#6c757d")
   } else {
@@ -131,8 +131,8 @@ check_one_coin <- function(history) {
 #' @return number of minutes from `time` until now
 #' @keywords internal
 #' @examples
-#' golemcrypto:::minutes_since(time = Sys.time() - 90)
-minutes_since <- function(time) {
+#' golemcrypto:::compute_minutes_since(time = Sys.time() - 90)
+compute_minutes_since <- function(time) {
   result <- as.numeric(difftime(Sys.time(), time, units = "mins"))
   return(result)
 }

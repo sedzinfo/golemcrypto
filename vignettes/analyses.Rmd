@@ -37,7 +37,7 @@ btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
 
 ## Volatility
 
-`volatility_analysis()` asks whether the volatility of the last 30 days, and the move of the last 2 days, are normal for the coin. It compares them with the coin's history and with a GARCH(1,1) model, and forecasts the next 7 days. It needs more than a year of history.
+`compute_volatility_analysis()` asks whether the volatility of the last 30 days, and the move of the last 2 days, are normal for the coin. It compares them with the coin's history and with a GARCH(1,1) model, and forecasts the next 7 days. It needs more than a year of history.
 
 With the close $c_t$ of day $t$, it works on the log returns $r_t = \ln(c_t / c_{t-1})$. The volatility of a period of $m$ days, annualized with 365 days, is
 
@@ -47,10 +47,10 @@ where $s_m$ is the standard deviation of its $m$ daily returns, and it is compar
 
 $$\sigma_t^2 = \omega + \alpha e_{t-1}^2 + \beta \sigma_{t-1}^2$$
 
-where $e_t$ is the return of day $t$ minus its mean, and the model is fitted with Student-t errors. The forecast of the next days, and the value at risk, come from the same variance. The help page of `volatility_analysis()` has the details.
+where $e_t$ is the return of day $t$ minus its mean, and the model is fitted with Student-t errors. The forecast of the next days, and the value at risk, come from the same variance. The help page of `compute_volatility_analysis()` has the details.
 
 ```{r volatility}
-analysis <- volatility_analysis(history = btc)
+analysis <- compute_volatility_analysis(history = btc)
 volatility_text(analysis = analysis)$month
 ```
 
@@ -76,27 +76,27 @@ plot_volatility(analysis = analysis)
 plot_forecast(analysis = analysis)
 ```
 
-The arguments of `volatility_analysis()` change the periods. For example, `month_days = 7` and `recent_days = 1` ask about the last week and the last day:
+The arguments of `compute_volatility_analysis()` change the periods. For example, `month_days = 7` and `recent_days = 1` ask about the last week and the last day:
 
 ```{r volatility-week}
-week <- volatility_analysis(history = btc, month_days = 7, recent_days = 1)
+week <- compute_volatility_analysis(history = btc, month_days = 7, recent_days = 1)
 volatility_text(analysis = week)$month$headline
 volatility_text(analysis = week)$recent$headline
 ```
 
-`plot_volatility()` takes `days` for the days of the middle panel and `context_days` for the closes before the forecast, which `plot_forecast()` takes too. The length and the probability of the forecast are set in `volatility_analysis()`, with `forecast_days` and `level`. For example, the next 14 days with 90% ranges, after the last 60 closes:
+`plot_volatility()` takes `days` for the days of the middle panel and `context_days` for the closes before the forecast, which `plot_forecast()` takes too. The length and the probability of the forecast are set in `compute_volatility_analysis()`, with `forecast_days` and `level`. For example, the next 14 days with 90% ranges, after the last 60 closes:
 
 ```{r forecast-options}
-two_weeks <- volatility_analysis(history = btc, forecast_days = 14, level = 0.9)
+two_weeks <- compute_volatility_analysis(history = btc, forecast_days = 14, level = 0.9)
 plot_forecast(analysis = two_weeks, context_days = 60)
 ```
 
 ## Drawdowns
 
-`drawdown_analysis()` measures how far the coin is below its all-time high, and lists its earlier falls of 20% or more with how long they took to recover:
+`compute_drawdown_analysis()` measures how far the coin is below its all-time high, and lists its earlier falls of 20% or more with how long they took to recover:
 
 ```{r drawdowns}
-falls <- drawdown_analysis(history = btc)
+falls <- compute_drawdown_analysis(history = btc)
 drawdown_text(analysis = falls)$now
 ```
 
@@ -123,11 +123,11 @@ plot_drawdowns(analysis = falls)
 drawdown_table(analysis = falls)
 ```
 
-To list smaller falls as well, lower `min_depth`, for example `drawdown_analysis(history = btc, min_depth = 10)`.
+To list smaller falls as well, lower `min_depth`, for example `compute_drawdown_analysis(history = btc, min_depth = 10)`.
 
 ## Seasonality
 
-`seasonality_analysis()` asks whether some periods bring better returns than others. The period is one of:
+`compute_seasonality_analysis()` asks whether some periods bring better returns than others. The period is one of:
 
 - `"day"`, the days of the week;
 - `"week"`, the weeks of the year;
@@ -147,7 +147,7 @@ $$H = \frac{12}{N (N + 1)} \sum_{g=1}^{k} \frac{R_g^2}{n_g} - 3 (N + 1)$$
 and its p-value comes from a chi-squared distribution with $k - 1$ degrees of freedom.
 
 ```{r seasonality}
-months <- seasonality_analysis(history = btc, period = "month")
+months <- compute_seasonality_analysis(history = btc, period = "month")
 text <- seasonality_text(analysis = months)
 text$groups$headline
 text$chance$headline
@@ -170,13 +170,13 @@ seasonality_table(analysis = months)
 The other periods work the same way, for example the days of the week:
 
 ```{r seasonality-day}
-plot_seasonality(analysis = seasonality_analysis(history = btc, period = "day"))
+plot_seasonality(analysis = compute_seasonality_analysis(history = btc, period = "day"))
 ```
 
 and the calendar effects, for example the turn of the month, whose two groups are the days of the turn and the rest of the month:
 
 ```{r seasonality-turn}
-turn <- seasonality_analysis(history = btc, period = "turn")
+turn <- compute_seasonality_analysis(history = btc, period = "turn")
 seasonality_text(analysis = turn)$groups$headline
 seasonality_text(analysis = turn)$chance$headline
 ```

@@ -53,10 +53,10 @@ mod_volatility_ui <- function(id) {
 ##########################################################################################
 #' @title Run the Volatility tab
 #' @description Analyzes the price history of the coin selected in the Timeseries tab with
-#'   [volatility_analysis()], and shows it in words and as a chart.
+#'   [compute_volatility_analysis()], and shows it in words and as a chart.
 #' @details The days of the volatility window and of the recent move are chosen above the
 #'   chart. The CSV file, named like `bitcoin-btc-volatility-2026-11-06.csv`, holds
-#'   [volatility_csv()]: a row per day, the days of the forecast included.
+#'   [compute_volatility_daily()]: a row per day, the days of the forecast included.
 #' @param id module namespace id, a string, must match the id used in [mod_volatility_ui()]
 #' @param history reactive returning the price history of the selected coin, from
 #'   [mod_timeseries_server()]
@@ -86,7 +86,7 @@ mod_volatility_server <- function(id, history, dark_mode) {
 
     analysis <- reactive({
       validate(need(history(), "Data not available for this coin"))
-      analysis <- volatility_analysis(history = history(), month_days = month_days(), recent_days = recent_days())
+      analysis <- compute_volatility_analysis(history = history(), month_days = month_days(), recent_days = recent_days())
       validate(need(analysis, "Not enough history for the volatility analysis: it needs more than a year of prices that move"))
       analysis
     })
@@ -105,8 +105,8 @@ mod_volatility_server <- function(id, history, dark_mode) {
     output$plot <- plotly::renderPlotly(plot_volatility(analysis = analysis(), mode = dark_mode()))
 
     output$csv <- csv_download(
-      data = reactive(volatility_csv(analysis = analysis())),
-      stem = reactive(paste0(file_stem(label = analysis()$coin), "-volatility"))
+      data = reactive(compute_volatility_daily(analysis = analysis())),
+      stem = reactive(paste0(generate_file_stem(label = analysis()$coin), "-volatility"))
     )
   })
   return(result)

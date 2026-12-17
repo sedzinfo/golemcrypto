@@ -14,18 +14,28 @@
   compares these strings with golemcrypto's (`dev/equivalence.R`), so change them in all three
   packages at once, and in the tests that quote them (test-fct_drawdown.R, test-fct_volatility.R).
   Also "towards" in `inst/app/about.md:230`, which describes the same sentence.
-- **Names that the rules do not fit**, for you to decide (a rename needs your OK, and also changes
-  the tests, `_pkgdown.yml`, the vignettes, the other `R/` files and the copies in golemstockindices
-  and golemmarkets):
-  - no verb first: `normalize_prices()`, `relative_prices()`, `monthly_returns()`,
-    `moving_average()`, `bollinger_bands()`, `rsi()`, `drawdown()`, `drawdown_episodes()`,
-    `drawdown_analysis()`, `seasonal_returns()`, `seasonality_analysis()`, `volatility_analysis()`
-    (`compute_`), `drawdown_table()`, `seasonality_table()`, `listings_table()` (`report_`?),
-    `drawdown_text()`, `seasonality_text()`, `volatility_text()`, `forecast_text()`,
-    `updated_text()` (`generate_`?);
-  - `use_api_key()` sets the key (`set_api_key()`?); `key_info()`, `fetch_listings()` return data
-    from elsewhere (`get_`), but `coin_history()` and `download_history()` would clash with
-    `get_history()`.
+- **Names without a verb, for you to decide**: they were not on the rename sheet of 2026-12-17.
+  A rename also changes the tests, `_pkgdown.yml`, the vignettes and the copies in
+  golemstockindices and golemmarkets.
+  - tables: `drawdown_table()`, `seasonality_table()`, `listings_table()`;
+  - page text: `drawdown_text()`, `seasonality_text()`, `volatility_text()`, `forecast_text()`,
+    `updated_text()` and the smaller helpers (`days_text()`, `money_text()`, `price_text()`,
+    `p_text()`, `how_often()`, `move_verdict()`, `volume_verdict()`, `volatility_level()`,
+    `group_label()`, `group_line()`). AGENTS.md may count them as page pieces named for what
+    they return. `csv_download()` returns a download handler;
+  - `long_date()` and `short_date()`: `format_long_date()` and `format_short_date()` would match
+    `format_number()`.
+  Kept on purpose: `fetch_listings()`, `download_history()`, `has_gaps()` and `keep_history()`
+  start with a verb that says what they do, and `with_seed()` follows the idiom of withr.
+- **Site shows the old names**: `docs/` (pkgdown) still has the old function names until its next
+  build, and the build leaves the old reference pages behind. Delete them or not, your call:
+  `docs/reference/<old>.html` for bollinger_bands, button_colors, change_color, coin_history,
+  coin_label, disk_cache, drawdown, drawdown_analysis, drawdown_csv, drawdown_episodes,
+  effect_days, file_stem, garch_fit, garch_forecast, garch_risk, garch_variance, iso_week,
+  key_info, kupiec_test, listings_problem, minutes_since, monthly_returns, moving_average,
+  normalize_prices, period_bounds, relative_prices, rolling_sum, rsi, seasonal_returns,
+  seasonality_analysis, seasonality_csv, shift, t_quantile, tail_probability, text_color,
+  use_api_key, volatility_analysis, volatility_csv, volume_ratio.
 - **Examples that use the API**: the example of `get_listings()` runs without `try()` and uses one
   credit when `COINMARKETCAP_APIKEY` is set (R CMD check does not see the key). Wrap it in
   `if (interactive())` if you do not want that.

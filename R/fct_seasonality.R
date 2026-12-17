@@ -33,7 +33,7 @@ seasonality_periods <- list(
 )
 #' @title List the periods that compare days of a calendar effect with the rest
 #' @description Lists the periods of the seasonality analysis whose returns are those of the
-#'   days, put in two groups by [effect_days()].
+#'   days, put in two groups by [compute_effect_days()].
 #' @noRd
 #' @examples
 #' \dontrun{
@@ -61,8 +61,8 @@ cycle_names <- c("Halving year", "Halving + 1", "Halving + 2", "Halving + 3")
 ##########################################################################################
 # PERIOD BOUNDS
 ##########################################################################################
-#' @title Find the first and last day of periods
-#' @description Finds the first and the last day of the period of each date.
+#' @title Compute the first and last day of periods
+#' @description Computes the first and the last day of the period of each date.
 #' @details Weeks run from Monday to Sunday, as in ISO 8601. Weekdays are worked out from the
 #'   date itself, not from the names of the locale.
 #' @param date dates
@@ -71,8 +71,8 @@ cycle_names <- c("Halving year", "Halving + 1", "Halving + 2", "Halving + 3")
 #' @return list with the `start` and the `end` of the period of each date
 #' @keywords internal
 #' @examples
-#' golemcrypto:::period_bounds(date = as.Date(c("2024-02-14", "2024-12-31")), period = "week")
-period_bounds <- function(date, period) {
+#' golemcrypto:::compute_period_bounds(date = as.Date(c("2024-02-14", "2024-12-31")), period = "week")
+compute_period_bounds <- function(date, period) {
   date <- as.Date(date)
   year <- as.POSIXlt(date)$year + 1900
   month <- as.POSIXlt(date)$mon + 1
@@ -109,8 +109,8 @@ period_bounds <- function(date, period) {
 #' @return integer vector from 1 to 53
 #' @keywords internal
 #' @examples
-#' golemcrypto:::iso_week(date = as.Date(c("2021-01-03", "2024-01-01", "2024-12-30")))
-iso_week <- function(date) {
+#' golemcrypto:::compute_iso_week(date = as.Date(c("2021-01-03", "2024-01-01", "2024-12-30")))
+compute_iso_week <- function(date) {
   date <- as.Date(date)
   thursday <- date - (as.POSIXlt(date)$wday + 6) %% 7 + 3
   result <- as.integer(as.POSIXlt(thursday)$yday %/% 7 + 1)
@@ -119,8 +119,8 @@ iso_week <- function(date) {
 ##########################################################################################
 # CALENDAR EFFECT DAYS
 ##########################################################################################
-#' @title Group the days of a calendar effect
-#' @description Puts each day in or out of a calendar effect.
+#' @title Compute the days of a calendar effect
+#' @description Computes whether each day is in or out of a calendar effect.
 #' @details Coins trade every day, so the days are those of the calendar:
 #'   \describe{
 #'     \item{turn}{The turn of the month: the last day of a month and the
@@ -134,8 +134,8 @@ iso_week <- function(date) {
 #' @keywords internal
 #' @examples
 #' days <- as.Date("2024-12-25") + 0:10
-#' data.frame(days, group = golemcrypto:::effect_days(date = days, period = "santa"))
-effect_days <- function(date, period = c("turn", "santa")) {
+#' data.frame(days, group = golemcrypto:::compute_effect_days(date = days, period = "santa"))
+compute_effect_days <- function(date, period = c("turn", "santa")) {
   period <- match.arg(period)
   date <- as.Date(date)
   day <- as.POSIXlt(date)$mday
@@ -157,7 +157,7 @@ effect_days <- function(date, period = c("turn", "santa")) {
 ##########################################################################################
 #' @title Compute the returns of the periods of a coin
 #' @description Computes the return of each complete period of a coin, in percent, as in
-#'   [monthly_returns()].
+#'   [compute_monthly_returns()].
 #' @details With \eqn{C_k} the last close of period \eqn{k}, the return of the period is
 #'   \deqn{r_k = \left(\frac{C_k}{C_{k-1}} - 1\right) \times 100}
 #'   Only complete periods count: the period and the one before must both have a close on
@@ -169,10 +169,10 @@ effect_days <- function(date, period = c("turn", "santa")) {
 #'   of Bitcoin's halvings for years. The halvings came in 2012, 2016, 2020 and 2024, so a
 #'   year divisible by 4 is a halving year and 2025 is "Halving + 1".
 #'
-#'   The calendar effects put the returns in two groups: `"turn"` and `"santa"` the returns
-#'   of the days, in or out of the turn of the month or the Santa rally (see
-#'   [effect_days()]), and `"half"` the returns of the halves of the year, May to October and
-#'   November to April, of "Sell in May and go away".
+#'   The calendar effects put the returns in two groups: `"turn"` and `"santa"` split the
+#'   returns of the days into those in and out of the turn of the month or the Santa rally
+#'   (see [compute_effect_days()]), and `"half"` splits them into the halves of the year, May
+#'   to October and November to April, of "Sell in May and go away".
 #' @param history price history of one coin from [get_history()], with `timestamp` and
 #'   `close` columns
 #' @param period `"day"`, `"week"`, `"month"` or `"year"`, or a calendar effect: `"turn"`,
@@ -186,20 +186,20 @@ effect_days <- function(date, period = c("turn", "santa")) {
 #'   timestamp = as.Date("2024-01-01") + 0:120,
 #'   close = 100 * cumprod(c(1, rep(1.002, 120)))
 #' )
-#' seasonal_returns(history = history, period = "month")
-#' head(seasonal_returns(history = history, period = "day"))
-seasonal_returns <- function(history, period = c("day", "week", "month", "year", "turn", "santa", "half")) {
+#' compute_seasonal_returns(history = history, period = "month")
+#' head(compute_seasonal_returns(history = history, period = "day"))
+compute_seasonal_returns <- function(history, period = c("day", "week", "month", "year", "turn", "santa", "half")) {
   period <- match.arg(period)
   check_one_coin(history = history)
   history <- history[is.finite(history$close) & history$close > 0, ]
   history <- history[order(history$timestamp), ]
   if (period %in% effect_day_periods) {
-    returns <- seasonal_returns(history = history, period = "day")
-    returns$group <- effect_days(date = returns$start, period = period)
+    returns <- compute_seasonal_returns(history = history, period = "day")
+    returns$group <- compute_effect_days(date = returns$start, period = period)
     return(returns)
   }
   date <- as.Date(history$timestamp)
-  bounds <- period_bounds(date = date, period = period)
+  bounds <- compute_period_bounds(date = date, period = period)
   # the last close of each period
   last <- !duplicated(bounds$start, fromLast = TRUE)
   start <- bounds$start[last]
@@ -219,7 +219,7 @@ seasonal_returns <- function(history, period = c("day", "week", "month", "year",
   )[complete, ]
   returns$group <- switch(period,
     day = factor(weekday_names[(as.POSIXlt(returns$start)$wday + 6) %% 7 + 1], levels = weekday_names),
-    week = factor(iso_week(date = returns$start), levels = 1:53),
+    week = factor(compute_iso_week(date = returns$start), levels = 1:53),
     month = factor(month.abb[as.POSIXlt(returns$start)$mon + 1], levels = month.abb),
     year = factor(cycle_names[as.POSIXlt(returns$start)$year %% 4 + 1], levels = cycle_names),
     half = factor(ifelse(as.POSIXlt(returns$start)$mon == 4, "May to October", "November to April"),
@@ -235,7 +235,7 @@ seasonal_returns <- function(history, period = c("day", "week", "month", "year",
 #' @title Analyze the seasonality of a coin
 #' @description Asks whether some days of the week, weeks of the year, months or years of the
 #'   halving cycle bring better returns than others.
-#' @details The returns of the complete periods (see [seasonal_returns()]) are summed up by
+#' @details The returns of the complete periods (see [compute_seasonal_returns()]) are summed up by
 #'   group, and a Kruskal-Wallis test asks whether the differences between the groups are
 #'   larger than chance would give. The test compares the ranks of the returns, so a few
 #'   extreme months do not decide it, but it takes the returns as independent, which crypto
@@ -253,7 +253,7 @@ seasonal_returns <- function(history, period = c("day", "week", "month", "year",
 #'   is the chance that a chi-squared variable with \eqn{k - 1} degrees of freedom is at least
 #'   \eqn{H}.
 #'
-#'   The calendar effects (`"turn"`, `"santa"` and `"half"`, see [seasonal_returns()]) have
+#'   The calendar effects (`"turn"`, `"santa"` and `"half"`, see [compute_seasonal_returns()]) have
 #'   two groups, the returns in the effect and the rest, for which the test is the same as a
 #'   Wilcoxon rank-sum test.
 #' @param history price history of one coin from [get_history()], with all of it
@@ -263,7 +263,7 @@ seasonal_returns <- function(history, period = c("day", "week", "month", "year",
 #'   it, or a list with:
 #'   \describe{
 #'     \item{coin, period}{What was analyzed.}
-#'     \item{returns}{The returns of [seasonal_returns()].}
+#'     \item{returns}{The returns of [compute_seasonal_returns()].}
 #'     \item{groups}{A row per group that has returns, in their natural
 #'       order: `group`, `returns` (how many), `mean_pct`, `median_pct`,
 #'       `up_pct` (the share of the returns above 0), `best_pct` and
@@ -281,13 +281,13 @@ seasonal_returns <- function(history, period = c("day", "week", "month", "year",
 #'   timestamp = as.Date("2023-01-01") + 0:1095,
 #'   close = 100 * exp(cumsum(stats::rnorm(1096, sd = 0.03)))
 #' )
-#' analysis <- seasonality_analysis(history = history, period = "month")
+#' analysis <- compute_seasonality_analysis(history = history, period = "month")
 #' analysis$groups
 #' analysis$p_value
 #' seasonality_text(analysis = analysis)
-seasonality_analysis <- function(history, period = c("day", "week", "month", "year", "turn", "santa", "half")) {
+compute_seasonality_analysis <- function(history, period = c("day", "week", "month", "year", "turn", "santa", "half")) {
   period <- match.arg(period)
-  returns <- seasonal_returns(history = history, period = period)
+  returns <- compute_seasonal_returns(history = history, period = period)
   if (nrow(returns) == 0) {
     return(NULL)
   }
@@ -335,17 +335,17 @@ p_text <- function(p) {
   result <- if (p < 0.001) "p < 0.001" else paste("p =", format(signif(p, 2), scientific = FALSE))
   return(result)
 }
-#' @title Get the digits of the returns of a period
-#' @description Gives the number of decimals with which the returns of a period are written.
+#' @title Compute the digits of the returns of a period
+#' @description Computes the number of decimals with which the returns of a period are written.
 #' @param period period of the seasonality analysis, a name of `seasonality_periods`
 #' @return number of decimals
 #' @noRd
 #' @examples
 #' \dontrun{
-#' return_digits(period = "day")
-#' return_digits(period = "month")
+#' compute_return_digits(period = "day")
+#' compute_return_digits(period = "month")
 #' }
-return_digits <- function(period) {
+compute_return_digits <- function(period) {
   result <- seasonality_periods[[period]]$digits
   return(result)
 }
@@ -372,7 +372,7 @@ group_label <- function(group, period) {
 #' @title Write the line of a group
 #' @description Writes a sentence with the mean and the median return of a group and how many
 #'   times it was up.
-#' @param row one row of the `groups` of [seasonality_analysis()]
+#' @param row one row of the `groups` of [compute_seasonality_analysis()]
 #' @param period period of the seasonality analysis
 #' @return character string
 #' @noRd
@@ -382,12 +382,12 @@ group_label <- function(group, period) {
 #' group_line(row = row, period = "month")
 #' }
 group_line <- function(row, period) {
-  digits <- return_digits(period = period)
+  digits <- compute_return_digits(period = period)
   label <- group_label(group = row$group, period = period)
   result <- sprintf(
     "%s: mean %s%%, median %s%%, up %s of %s times (%s%%).",
-    paste0(toupper(substr(label, 1, 1)), substring(label, 2)), signed(x = row$mean_pct, digits = digits), signed(x = row$median_pct, digits = digits),
-    fmt(x = round(row$up_pct * row$returns / 100), digits = 0), fmt(x = row$returns, digits = 0), fmt(x = row$up_pct, digits = 0)
+    paste0(toupper(substr(label, 1, 1)), substring(label, 2)), format_signed(x = row$mean_pct, digits = digits), format_signed(x = row$median_pct, digits = digits),
+    format_number(x = round(row$up_pct * row$returns / 100), digits = 0), format_number(x = row$returns, digits = 0), format_number(x = row$up_pct, digits = 0)
   )
   return(result)
 }
@@ -395,10 +395,10 @@ group_line <- function(row, period) {
 # SEASONALITY TEXT
 ##########################################################################################
 #' @title Write the seasonality analysis in words
-#' @description Builds sentences from the numbers of [seasonality_analysis()], for the
+#' @description Builds sentences from the numbers of [compute_seasonality_analysis()], for the
 #'   Seasonality tab: the best and the worst group, or for a calendar effect its two groups,
 #'   and whether the differences between the groups could be chance.
-#' @param analysis result of [seasonality_analysis()]
+#' @param analysis result of [compute_seasonality_analysis()]
 #' @return list with `groups` and `chance`, each with a `headline` and `points`, a character
 #'   vector of sentences
 #' @export
@@ -410,7 +410,7 @@ group_line <- function(row, period) {
 #'   timestamp = as.Date("2023-01-01") + 0:1095,
 #'   close = 100 * exp(cumsum(stats::rnorm(1096, sd = 0.03)))
 #' )
-#' seasonality_text(analysis = seasonality_analysis(history = history, period = "day"))
+#' seasonality_text(analysis = compute_seasonality_analysis(history = history, period = "day"))
 seasonality_text <- function(analysis) {
   result <- list(groups = seasonality_groups_text(analysis = analysis), chance = seasonality_chance_text(analysis = analysis))
   return(result)
@@ -424,7 +424,7 @@ seasonality_text <- function(analysis) {
 #'   week 53, which only some years have, would otherwise often come first or last by luck. A
 #'   calendar effect gives both of its groups, however few the returns of the effect, and how
 #'   the effect is defined.
-#' @param analysis result of [seasonality_analysis()]
+#' @param analysis result of [compute_seasonality_analysis()]
 #' @return list with a `headline` and `points`
 #' @keywords internal
 #' @examples
@@ -435,17 +435,17 @@ seasonality_text <- function(analysis) {
 #'   timestamp = as.Date("2023-01-01") + 0:1095,
 #'   close = 100 * exp(cumsum(stats::rnorm(1096, sd = 0.03)))
 #' )
-#' analysis <- seasonality_analysis(history = history, period = "month")
+#' analysis <- compute_seasonality_analysis(history = history, period = "month")
 #' golemcrypto:::seasonality_groups_text(analysis = analysis)
 seasonality_groups_text <- function(analysis) {
   words <- seasonality_periods[[analysis$period]]
-  digits <- return_digits(period = analysis$period)
+  digits <- compute_return_digits(period = analysis$period)
   groups <- analysis$groups
   label <- function(group) group_label(group = group, period = analysis$period)
   all <- analysis$all
   together <- sprintf(
     "All %s %s together: mean %s%%, median %s%%, up %s%% of the time.",
-    fmt(x = all$returns, digits = 0), words$units, signed(x = all$mean_pct, digits = digits), signed(x = all$median_pct, digits = digits), fmt(x = all$up_pct, digits = 0)
+    format_number(x = all$returns, digits = 0), words$units, format_signed(x = all$mean_pct, digits = digits), format_signed(x = all$median_pct, digits = digits), format_number(x = all$up_pct, digits = 0)
   )
   if (isTRUE(words$effect)) {
     # "rest of the month" in the middle of a sentence, but "November to April"
@@ -455,11 +455,11 @@ seasonality_groups_text <- function(analysis) {
     headline <- if (nrow(groups) == 2) {
       sprintf(
         "%s: mean %s%% %s; %s: %s%%",
-        label(groups$group[1]), signed(x = groups$mean_pct[1], digits = digits), words$per,
-        lower(label(groups$group[2])), signed(x = groups$mean_pct[2], digits = digits)
+        label(groups$group[1]), format_signed(x = groups$mean_pct[1], digits = digits), words$per,
+        lower(label(groups$group[2])), format_signed(x = groups$mean_pct[2], digits = digits)
       )
     } else {
-      sprintf("Only %s so far: mean %s%% %s", lower(label(groups$group[1])), signed(x = groups$mean_pct[1], digits = digits), words$per)
+      sprintf("Only %s so far: mean %s%% %s", lower(label(groups$group[1])), format_signed(x = groups$mean_pct[1], digits = digits), words$per)
     }
     return(list(headline = headline, points = points))
   }
@@ -486,10 +486,10 @@ seasonality_groups_text <- function(analysis) {
     sprintf(
       "Best %s: %s, mean %s%%; worst: %s, %s%%",
       if (analysis$period == "year") "year of the cycle" else words$unit,
-      label(best$group), signed(x = best$mean_pct, digits = digits), label(worst$group), signed(x = worst$mean_pct, digits = digits)
+      label(best$group), format_signed(x = best$mean_pct, digits = digits), label(worst$group), format_signed(x = worst$mean_pct, digits = digits)
     )
   } else {
-    sprintf("Only %s so far: mean %s%%", label(best$group), signed(x = best$mean_pct, digits = digits))
+    sprintf("Only %s so far: mean %s%%", label(best$group), format_signed(x = best$mean_pct, digits = digits))
   }
   result <- list(headline = headline, points = points)
   return(result)
@@ -500,7 +500,7 @@ seasonality_groups_text <- function(analysis) {
 #' @title Write whether the differences could be chance
 #' @description Builds the sentences about the Kruskal-Wallis test of the differences between
 #'   the groups.
-#' @param analysis result of [seasonality_analysis()]
+#' @param analysis result of [compute_seasonality_analysis()]
 #' @return list with a `headline` and `points`
 #' @keywords internal
 #' @examples
@@ -511,7 +511,7 @@ seasonality_groups_text <- function(analysis) {
 #'   timestamp = as.Date("2023-01-01") + 0:1095,
 #'   close = 100 * exp(cumsum(stats::rnorm(1096, sd = 0.03)))
 #' )
-#' analysis <- seasonality_analysis(history = history, period = "month")
+#' analysis <- compute_seasonality_analysis(history = history, period = "month")
 #' golemcrypto:::seasonality_chance_text(analysis = analysis)
 seasonality_chance_text <- function(analysis) {
   words <- seasonality_periods[[analysis$period]]
@@ -520,8 +520,8 @@ seasonality_chance_text <- function(analysis) {
   p <- analysis$p_value
   span <- sprintf(
     "The returns run from %s to %s: %s %s, %s per group.",
-    long_date(date = min(returns$start)), long_date(date = max(returns$end)), fmt(x = nrow(returns), digits = 0), words$units,
-    if (min(groups$returns) == max(groups$returns)) fmt(x = min(groups$returns), digits = 0) else paste(fmt(x = min(groups$returns), digits = 0), "to", fmt(x = max(groups$returns), digits = 0))
+    long_date(date = min(returns$start)), long_date(date = max(returns$end)), format_number(x = nrow(returns), digits = 0), words$units,
+    if (min(groups$returns) == max(groups$returns)) format_number(x = min(groups$returns), digits = 0) else paste(format_number(x = min(groups$returns), digits = 0), "to", format_number(x = max(groups$returns), digits = 0))
   )
   if (is.na(p)) {
     return(list(
@@ -540,7 +540,7 @@ seasonality_chance_text <- function(analysis) {
   test <- sprintf(
     "A Kruskal-Wallis test asks whether the returns of the %s could all come from the same distribution: %s, so differences as large as these would turn up %s.",
     words$groups, p_text(p = p),
-    if (p < 0.001) "less than once in 1,000 histories in which they did not matter" else sprintf("in about %s%% of histories in which they did not matter", fmt(x = p * 100, digits = if (p < 0.01) 1 else 0))
+    if (p < 0.001) "less than once in 1,000 histories in which they did not matter" else sprintf("in about %s%% of histories in which they did not matter", format_number(x = p * 100, digits = if (p < 0.01) 1 else 0))
   )
   result <- list(
     headline = if (p < 0.05) {
@@ -555,9 +555,9 @@ seasonality_chance_text <- function(analysis) {
 ##########################################################################################
 # SEASONALITY TABLE
 ##########################################################################################
-#' @title Tabulate the groups of a seasonality analysis
-#' @description Builds the table behind the CSV button of the Seasonality tab.
-#' @param analysis result of [seasonality_analysis()]
+#' @title Compute the groups of a seasonality analysis as a table
+#' @description Computes the table behind the CSV button of the Seasonality tab.
+#' @param analysis result of [compute_seasonality_analysis()]
 #' @return the `groups` of the analysis, with the period in front and the group column named
 #'   after the period, such as `month`
 #' @keywords internal
@@ -569,8 +569,8 @@ seasonality_chance_text <- function(analysis) {
 #'   timestamp = as.Date("2023-01-01") + 0:1095,
 #'   close = 100 * exp(cumsum(stats::rnorm(1096, sd = 0.03)))
 #' )
-#' #' golemcrypto:::seasonality_csv(analysis = seasonality_analysis(history = history, period = "month"))
-seasonality_csv <- function(analysis) {
+#' #' golemcrypto:::compute_seasonality_groups(analysis = compute_seasonality_analysis(history = history, period = "month"))
+compute_seasonality_groups <- function(analysis) {
   groups <- analysis$groups
   names(groups)[1] <- gsub(" ", "_", tolower(seasonality_periods[[analysis$period]]$group))
   return(groups)

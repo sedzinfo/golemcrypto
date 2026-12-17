@@ -7,14 +7,14 @@
 volatility_text(analysis)
 }
 \arguments{
-\item{analysis}{result of \code{\link[=volatility_analysis]{volatility_analysis()}}}
+\item{analysis}{result of \code{\link[=compute_volatility_analysis]{compute_volatility_analysis()}}}
 }
 \value{
 list with \code{month}, \code{recent} and \code{forecast}, each with a \code{headline} and \code{points},
 a character vector of sentences
 }
 \description{
-Builds sentences from the numbers of \code{\link[=volatility_analysis]{volatility_analysis()}}, for the
+Builds sentences from the numbers of \code{\link[=compute_volatility_analysis]{compute_volatility_analysis()}}, for the
 Volatility tab.
 }
 \examples{
@@ -24,6 +24,6 @@ history <- data.frame(
   timestamp = as.Date("2020-01-01") + 0:1499,
   close = 100 * exp(cumsum(rnorm(1500, sd = 0.03)))
 )
-analysis <- volatility_analysis(history = history)
+analysis <- compute_volatility_analysis(history = history)
 volatility_text(analysis = analysis)
 }

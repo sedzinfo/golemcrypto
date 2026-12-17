@@ -7,7 +7,7 @@
 plot_volatility(analysis, mode = "light", days = 90, context_days = 30)
 }
 \arguments{
-\item{analysis}{the result of \code{\link[=volatility_analysis]{volatility_analysis()}}}
+\item{analysis}{the result of \code{\link[=compute_volatility_analysis]{compute_volatility_analysis()}}}
 
 \item{mode}{\code{"light"} (the default) or \code{"dark"}, to suit a light or dark page}
 
@@ -33,7 +33,7 @@ of its move in the standard deviations the GARCH model expected for it,
 model's standard deviation of the day, red for falls and green for rises, with lines at 2 and 4 standard
 deviations. The lower panel shows the last \code{context_days} closes and the
 forecast of the next days: the median close, and the ranges of the middle
-half and of probability \code{level} (see \code{\link[=volatility_analysis]{volatility_analysis()}}). Without a
+half and of probability \code{level} (see \code{\link[=compute_volatility_analysis]{compute_volatility_analysis()}}). Without a
 GARCH model only the upper panel is drawn.
 }
 \examples{
@@ -44,5 +44,5 @@ prices <- data.frame(
   timestamp = as.Date("2024-01-01") + 0:999,
   close = 100 * exp(cumsum(rnorm(1000, mean = 0.001, sd = 0.02)))
 )
-plot_volatility(analysis = volatility_analysis(history = prices))
+plot_volatility(analysis = compute_volatility_analysis(history = prices))
 }

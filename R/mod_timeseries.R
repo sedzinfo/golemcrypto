@@ -98,7 +98,7 @@ mod_timeseries_server <- function(id, coins, dark_mode) {
       }),
       stem = reactive({
         req(history())
-        paste0(file_stem(label = unique(history()$name_symbol)), "-history")
+        paste0(generate_file_stem(label = unique(history()$name_symbol)), "-history")
       })
     )
 

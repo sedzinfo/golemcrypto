@@ -38,5 +38,5 @@ history <- try(get_history(
   labels = c("Bitcoin (BTC)", "Ethereum (ETH)"),
   start_date = Sys.Date() - 30
 ))
-if (is.data.frame(history)) plot_compare(prices = normalize_prices(history = history))
+if (is.data.frame(history)) plot_compare(prices = compute_normalized_prices(history = history))
 }

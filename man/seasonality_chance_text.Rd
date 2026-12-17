@@ -7,7 +7,7 @@
 seasonality_chance_text(analysis)
 }
 \arguments{
-\item{analysis}{result of \code{\link[=seasonality_analysis]{seasonality_analysis()}}}
+\item{analysis}{result of \code{\link[=compute_seasonality_analysis]{compute_seasonality_analysis()}}}
 }
 \value{
 list with a \code{headline} and \code{points}
@@ -24,7 +24,7 @@ history <- data.frame(
   timestamp = as.Date("2023-01-01") + 0:1095,
   close = 100 * exp(cumsum(stats::rnorm(1096, sd = 0.03)))
 )
-analysis <- seasonality_analysis(history = history, period = "month")
+analysis <- compute_seasonality_analysis(history = history, period = "month")
 golemcrypto:::seasonality_chance_text(analysis = analysis)
 }
 \keyword{internal}

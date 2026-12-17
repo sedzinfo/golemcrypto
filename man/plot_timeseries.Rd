@@ -18,13 +18,13 @@ plot_timeseries(
 
 \item{mode}{\code{"light"} (the default) or \code{"dark"}, to suit a light or dark page}
 
-\item{averages}{days of the moving averages to draw (see \code{\link[=moving_average]{moving_average()}}), or \code{NULL} for none}
+\item{averages}{days of the moving averages to draw (see \code{\link[=compute_moving_average]{compute_moving_average()}}), or \code{NULL} for none}
 
-\item{show_drawdown}{\code{TRUE} to add the drawdown chart (see \code{\link[=drawdown]{drawdown()}})}
+\item{show_drawdown}{\code{TRUE} to add the drawdown chart (see \code{\link[=compute_drawdown]{compute_drawdown()}})}
 
-\item{bollinger}{\code{TRUE} to add the 20-day Bollinger bands to the prices (see \code{\link[=bollinger_bands]{bollinger_bands()}})}
+\item{bollinger}{\code{TRUE} to add the 20-day Bollinger bands to the prices (see \code{\link[=compute_bollinger_bands]{compute_bollinger_bands()}})}
 
-\item{show_rsi}{\code{TRUE} to add a chart of the 14-day relative strength index under the prices (see \code{\link[=rsi]{rsi()}}), with dashed lines at 30 and 70}
+\item{show_rsi}{\code{TRUE} to add a chart of the 14-day relative strength index under the prices (see \code{\link[=compute_rsi]{compute_rsi()}}), with dashed lines at 30 and 70}
 }
 \value{
 plotly object

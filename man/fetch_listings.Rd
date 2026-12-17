@@ -12,7 +12,7 @@ and the USD price, volume, price change, market cap and dominance columns shown 
 app
 }
 \description{
-Calls the 'CoinMarketCap' API with the key from \code{\link[=use_api_key]{use_api_key()}}.
+Calls the 'CoinMarketCap' API with the key from \code{\link[=set_api_key]{set_api_key()}}.
 }
 \examples{
 # needs an API key and an internet connection

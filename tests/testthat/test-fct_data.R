@@ -5,13 +5,13 @@ daily <- data.frame(
 )
 
 make_stale <- function(key, minutes) {
-  kept <- disk_cache()$get(key)
+  kept <- get_disk_cache()$get(key)
   kept$time <- kept$time - minutes * 60
-  disk_cache()$set(key, kept)
+  get_disk_cache()$set(key, kept)
 }
 
-test_that("use_api_key() asks for a key when there is none", {
-  expect_error(use_api_key(""), "API key is needed")
+test_that("set_api_key() asks for a key when there is none", {
+  expect_error(set_api_key(""), "API key is needed")
 })
 
 # get_listings() would reuse the listings of an earlier test for 10 minutes
@@ -26,21 +26,21 @@ used_up <- list(
   )
 )
 
-test_that("listings_problem() says when used-up credits reset", {
-  expect_match(listings_problem(used_up), "monthly limit .* resets on 1 November 2026 at 00:00 UTC")
+test_that("generate_listings_problem() says when used-up credits reset", {
+  expect_match(generate_listings_problem(used_up), "monthly limit .* resets on 1 November 2026 at 00:00 UTC")
   # when key/info is refused as well, there is no date
-  expect_match(listings_problem(list(status = list(error_code = 1010L))), "monthly limit .* resets next month")
-  expect_match(listings_problem(list(status = list(error_code = "1009"))), "daily limit .* resets at 00:00 UTC")
+  expect_match(generate_listings_problem(list(status = list(error_code = 1010L))), "monthly limit .* resets next month")
+  expect_match(generate_listings_problem(list(status = list(error_code = "1009"))), "daily limit .* resets at 00:00 UTC")
 })
 
-test_that("listings_problem() says the app tries again for any other failure", {
+test_that("generate_listings_problem() says the app tries again for any other failure", {
   credits_left <- used_up
   credits_left$data$usage$current_day$credits_left <- 100
   credits_left$data$usage$current_month$credits_left <- 4000
-  expect_match(listings_problem(credits_left), "right now. The app tries again every 10 minutes")
+  expect_match(generate_listings_problem(credits_left), "right now. The app tries again every 10 minutes")
   # an invalid key, and no answer at all
-  expect_match(listings_problem(list(status = list(error_code = 1001L))), "right now")
-  expect_match(listings_problem(NULL), "right now")
+  expect_match(generate_listings_problem(list(status = list(error_code = 1001L))), "right now")
+  expect_match(generate_listings_problem(NULL), "right now")
 })
 
 test_that("get_listings() says why the listings are missing and tries again after 10 minutes", {
@@ -53,7 +53,7 @@ test_that("get_listings() says why the listings are missing and tries again afte
       if (!available) stop("over the limit")
       listings
     },
-    key_info = function() used_up
+    get_key_info = function() used_up
   )
   expect_message(result <- get_listings(), "get_crypto_listings failed: over the limit")
   expect_null(result$data)
@@ -79,7 +79,7 @@ test_that("get_listings() says why the listings are missing and tries again afte
 })
 
 test_that("get_coins() keeps the list of coins on disk for a day", {
-  disk_cache()$reset()
+  get_disk_cache()$reset()
   downloads <- 0
   local_mocked_bindings(
     crypto_list = function(...) {
@@ -98,11 +98,11 @@ test_that("get_coins() keeps the list of coins on disk for a day", {
 })
 
 test_that("get_coins() uses the kept list when the download fails", {
-  disk_cache()$reset()
+  get_disk_cache()$reset()
   local_mocked_bindings(crypto_list = function(...) stop("offline"), .package = "crypto2")
   expect_error(get_coins(), "offline")
 
-  disk_cache()$set("coins", list(coins = coins, time = Sys.time() - 2 * coins_minutes * 60))
+  get_disk_cache()$set("coins", list(coins = coins, time = Sys.time() - 2 * coins_minutes * 60))
   expect_message(kept <- get_coins(), "using the list of coins kept")
   expect_equal(kept, coins)
 })
@@ -119,7 +119,7 @@ test_that("has_gaps() finds a missing day in any coin", {
 })
 
 test_that("get_history() keeps a history on disk and later downloads only the new days", {
-  disk_cache()$reset()
+  get_disk_cache()$reset()
   available <- daily
   starts <- character()
   local_mocked_bindings(download_history = function(coin, start_date) {
@@ -144,7 +144,7 @@ test_that("get_history() keeps a history on disk and later downloads only the ne
 })
 
 test_that("get_history() downloads the whole history again for an earlier start date", {
-  disk_cache()$reset()
+  get_disk_cache()$reset()
   starts <- character()
   local_mocked_bindings(download_history = function(coin, start_date) {
     starts <<- c(starts, format(start_date))
@@ -156,7 +156,7 @@ test_that("get_history() downloads the whole history again for an earlier start 
 })
 
 test_that("get_history() uses the kept history when bringing it up to date fails", {
-  disk_cache()$reset()
+  get_disk_cache()$reset()
   offline <- FALSE
   local_mocked_bindings(download_history = function(coin, start_date) {
     if (offline) NULL else daily[daily$timestamp >= start_date, ]
@@ -168,7 +168,7 @@ test_that("get_history() uses the kept history when bringing it up to date fails
 })
 
 test_that("get_history() does not keep a download with missing days", {
-  disk_cache()$reset()
+  get_disk_cache()$reset()
   downloads <- 0
   local_mocked_bindings(download_history = function(coin, start_date) {
     downloads <<- downloads + 1
@@ -177,7 +177,7 @@ test_that("get_history() does not keep a download with missing days", {
   expect_message(get_history("Alpha (A)", as.Date("2024-01-01"), coins), "not kept")
   expect_message(get_history("Alpha (A)", as.Date("2024-01-01"), coins), "not kept")
   expect_equal(downloads, 2)
-  expect_false(disk_cache()$exists("history_1"))
+  expect_false(get_disk_cache()$exists("history_1"))
 })
 
 test_that("download_history() drops the days that crypto2 sends twice", {
@@ -189,13 +189,13 @@ test_that("download_history() drops the days that crypto2 sends twice", {
 })
 
 test_that("get_history() drops repeated days from a history kept by an earlier version", {
-  disk_cache()$reset()
-  disk_cache()$set("history_1", list(history = rbind(daily, daily[9:10, ]), from = as.Date("2024-01-01"), time = Sys.time()))
+  get_disk_cache()$reset()
+  get_disk_cache()$set("history_1", list(history = rbind(daily, daily[9:10, ]), from = as.Date("2024-01-01"), time = Sys.time()))
   expect_equal(get_history("Alpha (A)", as.Date("2024-01-01"), coins)$timestamp, daily$timestamp)
 })
 
 test_that("get_history() combines several coins and leaves out the ones that fail", {
-  disk_cache()$reset()
+  get_disk_cache()$reset()
   local_mocked_bindings(download_history = function(coin, start_date) {
     if (coin$name_symbol == "Beta (B)") NULL else daily
   })

@@ -7,13 +7,13 @@
 drawdown_table(analysis)
 }
 \arguments{
-\item{analysis}{the result of \code{\link[=drawdown_analysis]{drawdown_analysis()}}}
+\item{analysis}{the result of \code{\link[=compute_drawdown_analysis]{compute_drawdown_analysis()}}}
 }
 \value{
 DT datatable
 }
 \description{
-Builds a sortable table of the falls of \code{\link[=drawdown_analysis]{drawdown_analysis()}}, the deepest first, with the numbers of the chart of \code{\link[=plot_drawdowns]{plot_drawdowns()}}.
+Builds a sortable table of the falls of \code{\link[=compute_drawdown_analysis]{compute_drawdown_analysis()}}, the deepest first, with the numbers of the chart of \code{\link[=plot_drawdowns]{plot_drawdowns()}}.
 }
 \details{
 The fall is shaded red, more strongly the deeper it is, and the current fall,
@@ -27,5 +27,5 @@ prices <- data.frame(
   timestamp = as.Date("2024-01-01") + 0:999,
   close = 100 * exp(cumsum(rnorm(1000, mean = 0.001, sd = 0.02)))
 )
-drawdown_table(analysis = drawdown_analysis(history = prices))
+drawdown_table(analysis = compute_drawdown_analysis(history = prices))
 }

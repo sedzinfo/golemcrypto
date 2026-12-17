@@ -47,7 +47,7 @@ listings_cache <- new.env(parent = emptyenv())
 # CACHE FOLDER
 ##########################################################################################
 #' @title Hold the folder and object of the disk cache
-#' @description Holds the folder and the cache object that `disk_cache()` creates.
+#' @description Holds the folder and the cache object that `get_disk_cache()` creates.
 #' @noRd
 #' @examples
 #' \dontrun{
@@ -66,9 +66,9 @@ disk <- new.env(parent = emptyenv())
 #' @keywords internal
 #' @examples
 #' old <- options(crypto.cache_dir = tempfile("crypto-cache-"))
-#' golemcrypto:::disk_cache()$keys()
+#' golemcrypto:::get_disk_cache()$keys()
 #' options(old)
-disk_cache <- function() {
+get_disk_cache <- function() {
   dir <- getOption("crypto.cache_dir", tools::R_user_dir("crypto", which = "cache"))
   if (!identical(disk$dir, dir)) {
     disk$cache <- cachem::cache_disk(dir, max_size = 200 * 1024^2)
@@ -89,8 +89,8 @@ disk_cache <- function() {
 #' @keywords internal
 #' @examples
 #' # stops with a message when there is no key
-#' try(golemcrypto:::use_api_key())
-use_api_key <- function(api_key = Sys.getenv("COINMARKETCAP_APIKEY")) {
+#' try(golemcrypto:::set_api_key())
+set_api_key <- function(api_key = Sys.getenv("COINMARKETCAP_APIKEY")) {
   if (!nzchar(api_key)) {
     stop(
       "A CoinMarketCap API key is needed. Set COINMARKETCAP_APIKEY in your ",
@@ -104,8 +104,8 @@ use_api_key <- function(api_key = Sys.getenv("COINMARKETCAP_APIKEY")) {
 ##########################################################################################
 # COIN LABELS
 ##########################################################################################
-#' @title Label coins as "Name (SYMBOL)"
-#' @description Labels coins with their name and symbol, as they are identified throughout the
+#' @title Generate labels of coins as "Name (SYMBOL)"
+#' @description Generates labels of coins with their name and symbol, as they are identified throughout the
 #'   package.
 #' @details The label is used in the arguments of [get_history()], and in the pickers, tables
 #'   and plots of the app.
@@ -113,11 +113,11 @@ use_api_key <- function(api_key = Sys.getenv("COINMARKETCAP_APIKEY")) {
 #' @return character vector with one label per row of `coins`
 #' @keywords internal
 #' @examples
-#' golemcrypto:::coin_label(coins = data.frame(
+#' golemcrypto:::generate_coin_labels(coins = data.frame(
 #'   name = c("Bitcoin", "Ethereum"),
 #'   symbol = c("BTC", "ETH")
 #' ))
-coin_label <- function(coins) {
+generate_coin_labels <- function(coins) {
   result <- paste0(coins$name, " (", coins$symbol, ")")
   return(result)
 }
@@ -126,7 +126,7 @@ coin_label <- function(coins) {
 ##########################################################################################
 #' @title List the active coins
 #' @description Downloads the list of the active coins tracked by 'CoinMarketCap' and keeps it
-#'   on disk for a day (see [disk_cache()]).
+#'   on disk for a day (see [get_disk_cache()]).
 #' @details When the download fails, the kept list is used. The `name_symbol` column of the
 #'   result holds the labels, such as "Bitcoin (BTC)", that pick coins in [get_history()].
 #' @return [crypto2::crypto_list()] data frame, with a `name_symbol` column
@@ -136,8 +136,8 @@ coin_label <- function(coins) {
 #' coins <- try(get_coins())
 #' if (!inherits(coins, "try-error")) head(coins$name_symbol)
 get_coins <- function() {
-  kept <- disk_cache()$get("coins")
-  if (!cachem::is.key_missing(kept) && minutes_since(time = kept$time) < coins_minutes) {
+  kept <- get_disk_cache()$get("coins")
+  if (!cachem::is.key_missing(kept) && compute_minutes_since(time = kept$time) < coins_minutes) {
     return(kept$coins)
   }
   coins <- tryCatch(crypto2::crypto_list(only_active = TRUE, add_untracked = FALSE), error = function(e) {
@@ -150,15 +150,15 @@ get_coins <- function() {
   if (is.null(coins)) {
     return(kept$coins)
   }
-  coins$name_symbol <- coin_label(coins = coins)
-  disk_cache()$set("coins", list(coins = coins, time = Sys.time()))
+  coins$name_symbol <- generate_coin_labels(coins = coins)
+  get_disk_cache()$set("coins", list(coins = coins, time = Sys.time()))
   return(coins)
 }
 ##########################################################################################
 # FETCH LISTINGS
 ##########################################################################################
 #' @title Download the latest market listings
-#' @description Calls the 'CoinMarketCap' API with the key from [use_api_key()].
+#' @description Calls the 'CoinMarketCap' API with the key from [set_api_key()].
 #' @return data frame with one row per coin, sorted by market cap, with a `name_symbol` label
 #'   and the USD price, volume, price change, market cap and dominance columns shown in the
 #'   app
@@ -168,10 +168,10 @@ get_coins <- function() {
 #' listings <- try(golemcrypto:::fetch_listings())
 #' if (!inherits(listings, "try-error")) head(listings)
 fetch_listings <- function() {
-  use_api_key()
+  set_api_key()
   listings <- coinmarketcapr::get_crypto_listings(currency = "USD", latest = TRUE)
   listings <- listings[order(-listings$USD_market_cap), ]
-  listings$name_symbol <- coin_label(coins = listings)
+  listings$name_symbol <- generate_coin_labels(coins = listings)
   result <- listings[, c(
     "name_symbol", "USD_price", "USD_volume_24h", "USD_volume_change_24h",
     "USD_percent_change_24h", "USD_percent_change_7d", "USD_percent_change_30d",
@@ -183,16 +183,16 @@ fetch_listings <- function() {
 ##########################################################################################
 # KEY INFORMATION
 ##########################################################################################
-#' @title Ask 'CoinMarketCap' about the API key
-#' @description Calls the key/info endpoint, which uses no credits, for the plan of the key
-#'   from [use_api_key()] and the credits it has used and has left.
+#' @title Get the information of the API key from 'CoinMarketCap'
+#' @description Gets from the key/info endpoint, which uses no credits, the plan of the key
+#'   from [set_api_key()] and the credits it has used and has left.
 #' @return answer as a list with `status` and, for a valid key, `data`, or `NULL` when
 #'   'CoinMarketCap' cannot be reached
 #' @keywords internal
 #' @examples
 #' # needs an internet connection; without a valid key the answer has no data
-#' try(golemcrypto:::key_info()$data$usage$current_month)
-key_info <- function() {
+#' try(golemcrypto:::get_key_info()$data$usage$current_month)
+get_key_info <- function() {
   handle <- curl::new_handle(timeout = 10)
   curl::handle_setheaders(handle, "X-CMC_PRO_API_KEY" = Sys.getenv("COINMARKETCAP_APIKEY"))
   result <- tryCatch(
@@ -204,11 +204,11 @@ key_info <- function() {
 ##########################################################################################
 # LISTINGS PROBLEM
 ##########################################################################################
-#' @title Explain why the market listings cannot be downloaded
-#' @description Tells the visitors of the app when the API key has used up its credits for the
+#' @title Generate the reason why the market listings cannot be downloaded
+#' @description Generates the text that tells the visitors of the app when the API key has used up its credits for the
 #'   month or the day, and when the limit resets.
 #' @details For any other failure, it says that the download is tried again in 10 minutes.
-#' @param info answer of [key_info()]
+#' @param info answer of [get_key_info()]
 #' @return character string for the visitors of the app
 #' @keywords internal
 #' @examples
@@ -219,8 +219,8 @@ key_info <- function() {
 #'     usage = list(current_month = list(credits_left = 0))
 #'   )
 #' )
-#' golemcrypto:::listings_problem(info = info)
-listings_problem <- function(info = key_info()) {
+#' golemcrypto:::generate_listings_problem(info = info)
+generate_listings_problem <- function(info = get_key_info()) {
   usage <- info$data$usage
   # 'CoinMarketCap' answers a key over its monthly limit with 1010 and over its daily limit with 1009
   code <- as.character(info$status$error_code)
@@ -263,7 +263,7 @@ listings_problem <- function(info = key_info()) {
 #'   variable, see the README. A failed download, for example when the key has used up its
 #'   credits, is tried again after 10 minutes. Until then the previous listings and their
 #'   time are kept, so the time stays truthful, and `problem` tells the visitors of the app
-#'   why, see [listings_problem()].
+#'   why, see [generate_listings_problem()].
 #' @return list with `data`, a data frame with one row per coin sorted by market cap, and
 #'   `time`, when it was downloaded (both `NULL` until a download works), and `problem`,
 #'   `NULL` when the last download worked and otherwise a sentence on why it failed
@@ -274,14 +274,14 @@ listings_problem <- function(info = key_info()) {
 #' listings$time
 #' head(listings$data)
 get_listings <- function() {
-  if (is.null(listings_cache$tried) || minutes_since(time = listings_cache$tried) >= refresh_minutes) {
+  if (is.null(listings_cache$tried) || compute_minutes_since(time = listings_cache$tried) >= refresh_minutes) {
     listings_cache$tried <- Sys.time()
     listings <- tryCatch(fetch_listings(), error = function(e) {
       message("get_crypto_listings failed: ", conditionMessage(e))
       NULL
     })
     if (is.null(listings)) {
-      listings_cache$problem <- listings_problem()
+      listings_cache$problem <- generate_listings_problem()
     } else {
       listings_cache$data <- listings
       listings_cache$time <- Sys.time()
@@ -326,7 +326,7 @@ download_history <- function(coin, start_date) {
       }
       history <- as.data.frame(history)
       history$timestamp <- as.Date(as.character(history$timestamp))
-      history$name_symbol <- coin_label(coins = history)
+      history$name_symbol <- generate_coin_labels(coins = history)
       # 'CoinMarketCap' sends up to 400 days ending at the end of each request,
       # so the last request of crypto2 repeats days of the one before
       history <- history[!duplicated(history$timestamp), ]
@@ -367,7 +367,7 @@ has_gaps <- function(history) {
 #' @description Keeps a downloaded price history in the disk cache.
 #' @details A history with missing days (see [has_gaps()]) is returned but not kept, so the
 #'   next call downloads it again.
-#' @param key key of the coin in [disk_cache()]
+#' @param key key of the coin in [get_disk_cache()]
 #' @param history price history of the coin, or `NULL` when the download failed
 #' @param from date of the first day asked for, which can be earlier than the first day of the
 #'   coin
@@ -392,7 +392,7 @@ keep_history <- function(key, history, from) {
   if (has_gaps(history = history)) {
     message("crypto_history left days out, the download is not kept")
   } else {
-    disk_cache()$set(key, kept)
+    get_disk_cache()$set(key, kept)
   }
   return(kept)
 }
@@ -403,7 +403,7 @@ keep_history <- function(key, history, from) {
 #' @description Gets the price history of one coin from the disk cache and brings it up to
 #'   date.
 #' @details The first call downloads the history from `start_date` and keeps it on disk (see
-#'   [disk_cache()]). Later calls use the kept history, and once it is more than an hour old
+#'   [get_disk_cache()]). Later calls use the kept history, and once it is more than an hour old
 #'   download only the days since its last day, because past days do not change: one request
 #'   instead of one per 400 days. A history kept from a later day than `start_date` is
 #'   downloaded again in full, and when bringing it up to date fails, the kept history is used.
@@ -416,17 +416,17 @@ keep_history <- function(key, history, from) {
 #' # the download needs an internet connection
 #' coins <- try(get_coins())
 #' if (!inherits(coins, "try-error")) {
-#'   golemcrypto:::coin_history(
+#'   golemcrypto:::get_coin_history(
 #'     coin = coins[coins$name_symbol == "Bitcoin (BTC)", ],
 #'     start_date = Sys.Date() - 30
 #'   )
 #' }
-coin_history <- function(coin, start_date) {
+get_coin_history <- function(coin, start_date) {
   key <- paste0("history_", coin$id)
-  kept <- disk_cache()$get(key)
+  kept <- get_disk_cache()$get(key)
   if (cachem::is.key_missing(kept) || kept$from > start_date) {
     kept <- keep_history(key = key, history = download_history(coin = coin, start_date = start_date), from = start_date)
-  } else if (minutes_since(time = kept$time) >= history_minutes) {
+  } else if (compute_minutes_since(time = kept$time) >= history_minutes) {
     # the last kept day is downloaded again, as it may have been incomplete
     recent <- download_history(coin = coin, start_date = max(kept$history$timestamp) - 1)
     if (!is.null(recent)) {
@@ -469,14 +469,14 @@ coin_history <- function(coin, start_date) {
 #'   labels = c("Bitcoin (BTC)", "Ethereum (ETH)"),
 #'   start_date = Sys.Date() - 30
 #' ))
-#' if (is.data.frame(history)) plot_compare(prices = normalize_prices(history = history))
+#' if (is.data.frame(history)) plot_compare(prices = compute_normalized_prices(history = history))
 get_history <- function(labels, start_date = Sys.Date() - 365, coins = get_coins()) {
   unknown <- setdiff(labels, coins$name_symbol)
   if (length(unknown) > 0) {
     message("No coin is labeled ", paste0("\"", unknown, "\"", collapse = ", "), ", see get_coins()$name_symbol")
   }
   matched <- coins[match(unique(labels), coins$name_symbol, nomatch = 0), ]
-  history <- do.call(rbind, lapply(seq_len(nrow(matched)), function(i) coin_history(coin = matched[i, ], start_date = start_date)))
+  history <- do.call(rbind, lapply(seq_len(nrow(matched)), function(i) get_coin_history(coin = matched[i, ], start_date = start_date)))
   if (is.null(history) || nrow(history) == 0) {
     return(NULL)
   }

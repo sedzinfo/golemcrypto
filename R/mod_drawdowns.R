@@ -44,10 +44,10 @@ mod_drawdowns_ui <- function(id) {
 ##########################################################################################
 #' @title Run the Drawdowns tab
 #' @description Analyzes the falls of the coin selected in the Timeseries tab from its
-#'   all-time high with [drawdown_analysis()], and shows them in words, as a chart and as a
+#'   all-time high with [compute_drawdown_analysis()], and shows them in words, as a chart and as a
 #'   table.
 #' @details The CSV file, named like `bitcoin-btc-drawdowns-2026-11-06.csv`, holds
-#'   [drawdown_csv()]: a row per fall of the chosen size.
+#'   [compute_drawdown_falls()]: a row per fall of the chosen size.
 #' @param id module namespace id, a string, must match the id used in [mod_drawdowns_ui()]
 #' @param history reactive returning the price history of the selected coin, from
 #'   [mod_timeseries_server()]
@@ -76,7 +76,7 @@ mod_drawdowns_server <- function(id, history, dark_mode) {
 
     analysis <- reactive({
       validate(need(history(), "Data not available for this coin"))
-      analysis <- drawdown_analysis(history = history(), min_depth = min_depth())
+      analysis <- compute_drawdown_analysis(history = history(), min_depth = min_depth())
       validate(need(analysis, "Not enough history: the falls need at least two days of prices"))
       analysis
     })
@@ -96,8 +96,8 @@ mod_drawdowns_server <- function(id, history, dark_mode) {
     output$table <- DT::renderDT(drawdown_table(analysis = analysis()))
 
     output$csv <- csv_download(
-      data = reactive(drawdown_csv(analysis = analysis())),
-      stem = reactive(paste0(file_stem(label = analysis()$coin), "-drawdowns"))
+      data = reactive(compute_drawdown_falls(analysis = analysis())),
+      stem = reactive(paste0(generate_file_stem(label = analysis()$coin), "-drawdowns"))
     )
   })
   return(result)

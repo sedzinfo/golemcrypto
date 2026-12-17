@@ -41,7 +41,7 @@ test_that("the stylesheet shared by the apps is in the page, before the app's ow
 
 test_that("run_app() builds the app, and crypto() is gone", {
   local_mocked_bindings(
-    use_api_key = function(api_key) invisible(api_key),
+    set_api_key = function(api_key) invisible(api_key),
     get_coins = function() coins,
     get_listings = function() list(data = listings)
   )

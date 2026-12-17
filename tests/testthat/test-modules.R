@@ -55,9 +55,9 @@ test_that("the top 100 and treemap modules say why the listings are missing", {
   })
 })
 
-test_that("file_stem() turns a coin label into a file name", {
-  expect_equal(file_stem("Bitcoin (BTC)"), "bitcoin-btc")
-  expect_equal(file_stem("Gram (prev. Toncoin) (GRAM)"), "gram-prev-toncoin-gram")
+test_that("generate_file_stem() turns a coin label into a file name", {
+  expect_equal(generate_file_stem("Bitcoin (BTC)"), "bitcoin-btc")
+  expect_equal(generate_file_stem("Gram (prev. Toncoin) (GRAM)"), "gram-prev-toncoin-gram")
 })
 
 test_that("the timeseries and compare CSV downloads hold the prices", {

@@ -67,7 +67,7 @@
 #' # with the API key passed directly, on a fixed port
 #' if (interactive()) run_app(api_key = "your-api-key", options = list(port = 8080))
 run_app <- function(api_key = Sys.getenv("COINMARKETCAP_APIKEY"), analytics = FALSE, keep_alive = TRUE, ...) {
-  use_api_key(api_key)
+  set_api_key(api_key)
   coins <- get_coins()
   top_coins <- get_listings()$data$name_symbol
   # without the listings, the Compare tab starts with the two largest coins

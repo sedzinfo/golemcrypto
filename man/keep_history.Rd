@@ -7,7 +7,7 @@
 keep_history(key, history, from)
 }
 \arguments{
-\item{key}{key of the coin in \code{\link[=disk_cache]{disk_cache()}}}
+\item{key}{key of the coin in \code{\link[=get_disk_cache]{get_disk_cache()}}}
 
 \item{history}{price history of the coin, or \code{NULL} when the download failed}
 

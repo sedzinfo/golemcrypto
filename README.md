@@ -128,33 +128,33 @@ plot_timeseries(history = btc)
 plot_timeseries(history = btc, averages = c(20, 100))   # other moving averages
 plot_timeseries(history = btc, bollinger = TRUE,
                 show_rsi = TRUE)   # with the Bollinger bands and the RSI
-plot_returns_calendar(calendar = monthly_returns(history = btc), label = "Bitcoin (BTC)",
+plot_returns_calendar(calendar = compute_monthly_returns(history = btc), label = "Bitcoin (BTC)",
                       mode = "dark")
 
 # is the recent volatility normal? (needs more than a year of history)
 btc_all <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
-analysis <- volatility_analysis(history = btc_all)
+analysis <- compute_volatility_analysis(history = btc_all)
 volatility_text(analysis = analysis)
 analysis$forecast$days   # the 95% range of the next 7 closes
 plot_volatility(analysis = analysis)
 
 # how far below its all-time high, against its earlier falls
-falls <- drawdown_analysis(history = btc_all)
+falls <- compute_drawdown_analysis(history = btc_all)
 drawdown_text(analysis = falls)
 falls$episodes   # the falls of 20% or more, the deepest first
 plot_drawdowns(analysis = falls)
 
 # several coins over the last year, starting at 100
 history <- get_history(labels = c("Bitcoin (BTC)", "Ethereum (ETH)", "Solana (SOL)"))
-plot_compare(prices = normalize_prices(history = history))
+plot_compare(prices = compute_normalized_prices(history = history))
 
 # the same, relative to Bitcoin: above 100, better than Bitcoin
-plot_compare(prices = relative_prices(prices = normalize_prices(history = history),
+plot_compare(prices = compute_relative_prices(prices = compute_normalized_prices(history = history),
                                       base = "Bitcoin (BTC)"),
              base = "Bitcoin (BTC)")
 
 # calendar effects: the "turn" of the month, the "santa" rally, Sell in May ("half")
-seasonality_text(analysis = seasonality_analysis(history = btc_all, period = "turn"))
+seasonality_text(analysis = compute_seasonality_analysis(history = btc_all, period = "turn"))
 
 # the top 100 coins, which needs the API key
 listings <- get_listings()$data

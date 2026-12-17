@@ -2,12 +2,14 @@
 # NORMALIZED PRICES
 ##########################################################################################
 #' @title Normalize close prices to 100
-#' @description Normalizes the close prices of coins so that every coin starts at 100 on the
-#'   first date on which all of them have data.
-#' @details The lines can then be compared directly: 150 means the price rose by half since
-#'   that date. With \eqn{P_{c,t}} the close of coin \eqn{c} on day \eqn{t} and \eqn{t_0} the
-#'   first date on which all coins have data, the index is
-#'   \deqn{I_{c,t} = 100 \cdot \frac{P_{c,t}}{P_{c,t_0}}, \quad t \ge t_0}
+#' @description Divides the close of each coin by its first close on or after the date by which all
+#'   of them have started, times 100.
+#' @details Every coin starts at 100 on its first close in that period, so their lines can be
+#'   compared directly: 150 means the price rose by half since then. With \eqn{P_{c,t}} the
+#'   close of coin \eqn{c} on day \eqn{t}, the index is
+#'   \deqn{I_{c,t} = 100 \cdot \frac{P_{c,t}}{P_{c,t_c}}, \quad t \ge t_c = \min \{ t \ge t_0 : P_{c,t} \text{ exists} \}, \quad t_0 = \max_c \min \{ t : P_{c,t} \text{ exists} \}}
+#'   where \eqn{t_0} is the date by which all coins have started, and \eqn{t_c} the first day of
+#'   coin \eqn{c} from then on: later than \eqn{t_0} when coin \eqn{c} has no close on \eqn{t_0}.
 #' @param history price history from [get_history()], with `name_symbol`, `timestamp` and
 #'   `close` columns, sorted by coin and date
 #' @return `history` from the first common date on, with an `index` column
@@ -18,8 +20,8 @@
 #'   timestamp = rep(as.Date("2024-01-01") + 0:2, 2),
 #'   close = c(10, 11, 12, 200, 180, 220)
 #' )
-#' normalize_prices(history = history)
-normalize_prices <- function(history) {
+#' compute_normalized_prices(history = history)
+compute_normalized_prices <- function(history) {
   first_date <- as.Date(
     max(tapply(as.numeric(history$timestamp), history$name_symbol, min)),
     origin = "1970-01-01"
@@ -33,7 +35,7 @@ normalize_prices <- function(history) {
 ##########################################################################################
 #' @title Compute normalized prices relative to one of the coins
 #' @description Computes the relative strength of each coin against a base coin: the ratio of
-#'   their normalized prices, so 100 on the first common date, as in [normalize_prices()].
+#'   their normalized prices, so 100 on the first common date, as in [compute_normalized_prices()].
 #' @details A line that rises did better than the base, one that falls did worse, and 120
 #'   means 20% better since the start: Ethereum against Bitcoin is the ETH/BTC ratio,
 #'   normalized to 100. With \eqn{I_{c,t}} the normalized price of coin \eqn{c} and
@@ -41,7 +43,7 @@ normalize_prices <- function(history) {
 #'   \eqn{t} on which the base has a close, the relative price is
 #'   \deqn{R_{c,t} = 100 \cdot \frac{I_{c,t}}{I_{b,s(t)}}}
 #'   so on a day the base has no close, its last close before stands in.
-#' @param prices prices from [normalize_prices()]
+#' @param prices prices from [compute_normalized_prices()]
 #' @param base the `name_symbol` of the coin to divide by, one of those of `prices`
 #' @return the rows of `prices` of the other coins, with `index` the ratio to the base times
 #'   100, the base's own `index` in `base_index`, and `base`
@@ -52,8 +54,8 @@ normalize_prices <- function(history) {
 #'   timestamp = rep(as.Date("2024-01-01") + 0:2, 2),
 #'   close = c(10, 11, 12, 200, 180, 220)
 #' )
-#' relative_prices(prices = normalize_prices(history = history), base = "Beta (B)")
-relative_prices <- function(prices, base) {
+#' compute_relative_prices(prices = compute_normalized_prices(history = history), base = "Beta (B)")
+compute_relative_prices <- function(prices, base) {
   if (!base %in% prices$name_symbol) stop("base must be one of the coins of prices", call. = FALSE)
   base_prices <- prices[prices$name_symbol == base, ]
   base_prices <- base_prices[order(base_prices$timestamp), ]
@@ -87,8 +89,8 @@ relative_prices <- function(prices, base) {
 #'   timestamp = as.Date(c("2024-01-31", "2024-02-29", "2024-03-31")),
 #'   close = c(100, 110, 121)
 #' )
-#' monthly_returns(history = history)
-monthly_returns <- function(history) {
+#' compute_monthly_returns(history = history)
+compute_monthly_returns <- function(history) {
   check_one_coin(history = history)
   month_close <- tapply(history$close, format(history$timestamp, "%Y-%m"), function(x) x[length(x)])
   month_return <- round((month_close / c(NA, utils::head(month_close, -1)) - 1) * 100, 2)
@@ -116,8 +118,8 @@ monthly_returns <- function(history) {
 #'   `NA` when there are fewer than `days` closes, as for a coin younger than the average
 #' @export
 #' @examples
-#' moving_average(close = c(1, 2, 3, 4, 5), days = 3)
-moving_average <- function(close, days) {
+#' compute_moving_average(close = c(1, 2, 3, 4, 5), days = 3)
+compute_moving_average <- function(close, days) {
   if (days > length(close)) {
     return(rep(NA_real_, length(close)))
   }
@@ -129,7 +131,7 @@ moving_average <- function(close, days) {
 ##########################################################################################
 #' @title Compute Bollinger bands of prices
 #' @description Computes John Bollinger's bands: the moving average of the last `days` closes
-#'   (see [moving_average()]), and `width` standard deviations of those closes above and
+#'   (see [compute_moving_average()]), and `width` standard deviations of those closes above and
 #'   below it.
 #' @details The bands widen when the coin swings and narrow when it is calm; a close outside
 #'   them is far from its recent level. The standard deviation is that of the closes in the
@@ -144,9 +146,9 @@ moving_average <- function(close, days) {
 #'   first `days - 1` days
 #' @export
 #' @examples
-#' bollinger_bands(close = c(10, 11, 12, 11, 10, 12, 14), days = 3)
-bollinger_bands <- function(close, days = 20, width = 2) {
-  middle <- moving_average(close = close, days = days)
+#' compute_bollinger_bands(close = c(10, 11, 12, 11, 10, 12, 14), days = 3)
+compute_bollinger_bands <- function(close, days = 20, width = 2) {
+  middle <- compute_moving_average(close = close, days = days)
   n <- length(close)
   variance <- rep(NA_real_, n)
   if (n >= days) {
@@ -179,8 +181,8 @@ bollinger_bands <- function(close, days = 20, width = 2) {
 #'   coin only rose and 50 when it did not move
 #' @export
 #' @examples
-#' rsi(close = c(100, 101, 102, 101, 103, 104, 103, 105), days = 3)
-rsi <- function(close, days = 14) {
+#' compute_rsi(close = c(100, 101, 102, 101, 103, 104, 103, 105), days = 3)
+compute_rsi <- function(close, days = 14) {
   n <- length(close)
   out <- rep(NA_real_, n)
   if (n <= days) {
@@ -216,8 +218,8 @@ rsi <- function(close, days = 14) {
 #' @return numeric vector as long as `close`, from -100 to 0
 #' @export
 #' @examples
-#' drawdown(close = c(100, 120, 90, 130, 65))
-drawdown <- function(close) {
+#' compute_drawdown(close = c(100, 120, 90, 130, 65))
+compute_drawdown <- function(close) {
   result <- (close / cummax(close) - 1) * 100
   return(result)
 }

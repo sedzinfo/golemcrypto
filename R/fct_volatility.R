@@ -28,9 +28,9 @@ year_days <- 365
 #' @return numeric vector as long as `x`
 #' @keywords internal
 #' @examples
-#' golemcrypto:::rolling_sum(x = 1:5, width = 2)
-#' golemcrypto:::rolling_sd(x = c(1, 3, 2, 5, 4), width = 3)
-rolling_sum <- function(x, width) {
+#' golemcrypto:::compute_rolling_sum(x = 1:5, width = 2)
+#' golemcrypto:::compute_rolling_sd(x = c(1, 3, 2, 5, 4), width = 3)
+compute_rolling_sum <- function(x, width) {
   if (width > length(x)) {
     return(rep(NA_real_, length(x)))
   }
@@ -38,23 +38,23 @@ rolling_sum <- function(x, width) {
   result <- c(rep(NA_real_, width - 1), total[-(1:width)] - utils::head(total, -width))
   return(result)
 }
-#' @rdname rolling_sum
+#' @rdname compute_rolling_sum
 #' @keywords internal
 #' @examples
-#' golemcrypto:::rolling_sd(x = c(2, 4, 3, 8, 5, 6), width = 4)
-rolling_sd <- function(x, width) {
+#' golemcrypto:::compute_rolling_sd(x = c(2, 4, 3, 8, 5, 6), width = 4)
+compute_rolling_sd <- function(x, width) {
   # centered first, so the sums of squares stay small and exact enough
   x <- x - mean(x)
-  mean_x <- rolling_sum(x = x, width = width) / width
-  variance <- (rolling_sum(x = x^2, width = width) - width * mean_x^2) / (width - 1)
+  mean_x <- compute_rolling_sum(x = x, width = width) / width
+  variance <- (compute_rolling_sum(x = x^2, width = width) - width * mean_x^2) / (width - 1)
   result <- sqrt(pmax(variance, 0))
   return(result)
 }
 ##########################################################################################
 # SHIFT
 ##########################################################################################
-#' @title Shift a vector later by some days
-#' @description Shifts a vector later by some days, filling the start with `NA`.
+#' @title Compute a vector shifted later by some days
+#' @description Computes a vector shifted later by some days, filling the start with `NA`.
 #' @details Day \eqn{t} holds the value of day \eqn{t - d}, where \eqn{d} is `days`:
 #' \deqn{y_t = x_{t - d}}
 #' @param x vector
@@ -63,8 +63,8 @@ rolling_sd <- function(x, width) {
 #'   value of day t - days
 #' @keywords internal
 #' @examples
-#' golemcrypto:::shift(x = 1:5, days = 2)
-shift <- function(x, days) {
+#' golemcrypto:::compute_lagged_values(x = 1:5, days = 2)
+compute_lagged_values <- function(x, days) {
   result <- c(rep(NA, days), utils::head(x, -days))
   return(result)
 }
@@ -84,11 +84,11 @@ shift <- function(x, days) {
 #' @return numeric vector of variances, as long as `e`
 #' @keywords internal
 #' @examples
-#' golemcrypto:::garch_variance(
+#' golemcrypto:::compute_garch_variance(
 #'   e = c(1, -2, 0.5, 3), omega = 0.1, alpha = 0.1, beta = 0.8,
 #'   start = 2
 #' )
-garch_variance <- function(e, omega, alpha, beta, start) {
+compute_garch_variance <- function(e, omega, alpha, beta, start) {
   if (length(e) == 1) {
     return(start)
   }
@@ -101,7 +101,7 @@ garch_variance <- function(e, omega, alpha, beta, start) {
 ##########################################################################################
 #' @title Compute the probability of a Student-t move at least this far from 0
 #' @description Computes, for the Student-t distribution scaled to a variance of 1, as in
-#' [garch_fit()], the probability of a value as low as `z` when `z` is negative, or as high
+#' [compute_garch_fit()], the probability of a value as low as `z` when `z` is negative, or as high
 #' as `z` when it is positive.
 #' @details With \eqn{F_\nu} the distribution function of the Student-t distribution with
 #' \eqn{\nu} degrees of freedom, the probability is
@@ -111,8 +111,8 @@ garch_variance <- function(e, omega, alpha, beta, start) {
 #' @return numeric vector of probabilities
 #' @keywords internal
 #' @examples
-#' golemcrypto:::tail_probability(z = c(-4, 2), nu = 4)
-tail_probability <- function(z, nu) {
+#' golemcrypto:::compute_tail_probability(z = c(-4, 2), nu = 4)
+compute_tail_probability <- function(z, nu) {
   result <- stats::pt(-abs(z) * sqrt(nu / (nu - 2)), nu)
   return(result)
 }
@@ -124,7 +124,7 @@ tail_probability <- function(z, nu) {
 #' likelihood with [stats::optim()].
 #' @details A day's return is \eqn{\mu + \sigma_t z_t}, where \eqn{z_t} follows a
 #' Student-t distribution with \eqn{\nu} degrees of freedom, scaled to a variance of 1, and
-#' \eqn{\sigma_t^2} follows [garch_variance()], started at the sample variance of the
+#' \eqn{\sigma_t^2} follows [compute_garch_variance()], started at the sample variance of the
 #' returns. The parameters maximize the log-likelihood
 #' \deqn{\ell = \sum_t \left[ \ln\Gamma\left(\frac{\nu + 1}{2}\right) -
 #' \ln\Gamma\left(\frac{\nu}{2}\right) - \frac{1}{2}\ln\left(\pi (\nu - 2)\right) -
@@ -141,8 +141,8 @@ tail_probability <- function(z, nu) {
 #' @keywords internal
 #' @examples
 #' set.seed(1)
-#' golemcrypto:::garch_fit(r = rnorm(1000, sd = 3))[c("alpha", "beta", "nu")]
-garch_fit <- function(r) {
+#' golemcrypto:::compute_garch_fit(r = rnorm(1000, sd = 3))[c("alpha", "beta", "nu")]
+compute_garch_fit <- function(r) {
   start <- stats::var(r)
   unpack <- function(p) {
     persistence <- 0.999 * stats::plogis(p[3])
@@ -151,7 +151,7 @@ garch_fit <- function(r) {
   }
   minus_log_likelihood <- function(p) {
     m <- unpack(p)
-    variance <- garch_variance(e = r - m$mu, omega = m$omega, alpha = m$alpha, beta = m$beta, start = start)
+    variance <- compute_garch_variance(e = r - m$mu, omega = m$omega, alpha = m$alpha, beta = m$beta, start = start)
     nu <- m$nu
     value <- -sum(
       lgamma((nu + 1) / 2) - lgamma(nu / 2) - 0.5 * log(pi * (nu - 2)) - 0.5 * log(variance) -
@@ -218,8 +218,8 @@ volatility_level <- function(percentile) {
 #' @return the quantiles, in standard deviations
 #' @keywords internal
 #' @examples
-#' golemcrypto:::t_quantile(p = c(0.025, 0.975), nu = 4)
-t_quantile <- function(p, nu) {
+#' golemcrypto:::compute_t_quantile(p = c(0.025, 0.975), nu = 4)
+compute_t_quantile <- function(p, nu) {
   result <- stats::qt(p, nu) * sqrt((nu - 2) / nu)
   return(result)
 }
@@ -262,10 +262,10 @@ with_seed <- function(seed, code) {
 #' \eqn{R_h = \sum_{i=1}^{h} (\mu + e_{T+i})}. The range of the next day is exact, from the
 #' Student-t distribution of the model,
 #' \deqn{R_1 = \mu + \sigma_{T+1} q_p}
-#' with \eqn{q_p} from [t_quantile()]; the ranges of the later days come from `paths`
+#' with \eqn{q_p} from [compute_t_quantile()]; the ranges of the later days come from `paths`
 #' simulated paths of the model, with a fixed seed so that they do not change from one run
 #' to the next.
-#' @param garch model from [garch_fit()]
+#' @param garch model from [compute_garch_fit()]
 #' @param e_last the last day's return minus `mu`, in percent
 #' @param variance_last variance the model expected for the last day
 #' @param days number of days to forecast
@@ -278,11 +278,11 @@ with_seed <- function(seed, code) {
 #' @keywords internal
 #' @examples
 #' garch <- list(mu = 0.05, omega = 0.4, alpha = 0.1, beta = 0.85, nu = 4)
-#' golemcrypto:::garch_forecast(
+#' golemcrypto:::compute_garch_forecast(
 #'   garch = garch, e_last = -5, variance_last = 6, days = 7,
 #'   level = 0.95
 #' )
-garch_forecast <- function(garch, e_last, variance_last, days, level, paths = 50000) {
+compute_garch_forecast <- function(garch, e_last, variance_last, days, level, paths = 50000) {
   outer <- (1 - level) / 2
   probs <- c(outer, 0.25, 0.5, 0.75, 1 - outer)
   scale <- sqrt((garch$nu - 2) / garch$nu)
@@ -301,7 +301,7 @@ garch_forecast <- function(garch, e_last, variance_last, days, level, paths = 50
   })
   q <- matrix(apply(total, 2, stats::quantile, probs = probs, names = FALSE), nrow = days, byrow = TRUE)
   # the first day needs no simulation: its return is mu + sigma * z
-  q[1, ] <- garch$mu + sqrt(variance) * t_quantile(p = probs, nu = garch$nu)
+  q[1, ] <- garch$mu + sqrt(variance) * compute_t_quantile(p = probs, nu = garch$nu)
   colnames(q) <- c("low", "low_50", "median", "high_50", "high")
   long_run <- garch$omega / (1 - garch$alpha - garch$beta)
   expected <- long_run + (garch$alpha + garch$beta)^(seq_len(days) - 1) * (variance - long_run)
@@ -318,7 +318,7 @@ garch_forecast <- function(garch, e_last, variance_last, days, level, paths = 50
 #' @details The loss is the price fall in percent, so it cannot exceed 100:
 #' \deqn{L(z) = 100 \left(1 - e^{(\mu + \sigma z) / 100}\right)}
 #' The value at risk is \eqn{L(q)}, with \eqn{q} the quantile of probability `1 - level`
-#' from [t_quantile()]. The expected shortfall is the average loss beyond it,
+#' from [compute_t_quantile()]. The expected shortfall is the average loss beyond it,
 #' \deqn{\mathrm{ES} = \frac{1}{1 - \ell} \int_{-\infty}^{q} L(z) f(z) \, dz}
 #' where \eqn{\ell} is `level` and \eqn{f} the density of the scaled Student-t
 #' distribution.
@@ -328,11 +328,11 @@ garch_forecast <- function(garch, e_last, variance_last, days, level, paths = 50
 #' @return list with `var` and `es`, in percent
 #' @keywords internal
 #' @examples
-#' golemcrypto:::garch_risk(mu = 0, sigma = 2.5, nu = 4, level = 0.95)
-garch_risk <- function(mu, sigma, nu, level) {
+#' golemcrypto:::compute_garch_risk(mu = 0, sigma = 2.5, nu = 4, level = 0.95)
+compute_garch_risk <- function(mu, sigma, nu, level) {
   tail <- 1 - level
   scale <- sqrt((nu - 2) / nu)
-  q <- t_quantile(p = tail, nu = nu)
+  q <- compute_t_quantile(p = tail, nu = nu)
   loss <- function(z) 100 * (1 - exp((mu + sigma * z) / 100))
   density <- function(z) stats::dt(z / scale, nu) / scale
   es <- stats::integrate(function(z) loss(z) * density(z), -Inf, q)$value / tail
@@ -358,8 +358,8 @@ garch_risk <- function(mu, sigma, nu, level) {
 #' @return p-value of the test
 #' @keywords internal
 #' @examples
-#' golemcrypto:::kupiec_test(exceedances = c(18, 40), days = 365, p = 0.05)
-kupiec_test <- function(exceedances, days, p) {
+#' golemcrypto:::compute_kupiec_test(exceedances = c(18, 40), days = 365, p = 0.05)
+compute_kupiec_test <- function(exceedances, days, p) {
   result <- vapply(exceedances, function(x) {
     rate <- x / days
     log_lik <- function(q) (if (x < days) (days - x) * log(1 - q) else 0) + (if (x > 0) x * log(q) else 0)
@@ -384,8 +384,8 @@ kupiec_test <- function(exceedances, days, p) {
 #' @return numeric vector as long as `volume`, `NA` where there is no ratio
 #' @keywords internal
 #' @examples
-#' golemcrypto:::volume_ratio(volume = c(rep(100, 30), 300, 50), days = 30)
-volume_ratio <- function(volume, days = 30) {
+#' golemcrypto:::compute_volume_ratio(volume = c(rep(100, 30), 300, 50), days = 30)
+compute_volume_ratio <- function(volume, days = 30) {
   volume[!is.finite(volume) | volume <= 0] <- NA
   n <- length(volume)
   if (n <= days) {
@@ -433,29 +433,29 @@ volume_verdict <- function(one_in_days) {
 #' against the year before it and against every past period of the same length; an F test
 #' of whether its variance is larger than that of the year before,
 #' \deqn{F = \frac{s_m^2}{s_{year}^2}}
-#' and the Fligner-Killeen test, which is robust to a few extreme days; its largest daily
-#' move in standard deviations of the year before, \eqn{\max |r_t| / s_{year}}; and its
-#' return against every past period of the same length.
+#' and the Fligner-Killeen test, which is robust to a few extreme days, of whether it
+#' differs; its largest daily move in standard deviations of the year before,
+#' \eqn{\max |r_t| / s_{year}}; and its return against every past period of the same length.
 #'
 #' **The last days** (`recent_days` days): their return against every past period of as
 #' many days; the same, in standard deviations of the year before, for \eqn{k} days
 #' \deqn{z = \frac{\sum_{i=1}^{k} r_{n-k+i}}{s_{year} \sqrt{k}}}
 #' where \eqn{s_{year}} is the standard deviation of the 365 days before the \eqn{k} days;
-#' a GARCH(1,1) model with Student-t errors (see [garch_fit()]), fitted to the
+#' a GARCH(1,1) model with Student-t errors (see [compute_garch_fit()]), fitted to the
 #' `garch_years` years before them, which judges each day against the volatility the model
 #' expected for it given the days before,
 #' \deqn{z_t = \frac{e_t}{\sigma_t}}
 #' with \eqn{e_t} the return of the day in percent minus the mean of the model and
-#' \eqn{\sigma_t} from [garch_variance()], and for the days together
+#' \eqn{\sigma_t} from [compute_garch_variance()], and for the days together
 #' \deqn{z = \frac{\sum_t e_t}{\sqrt{\sum_t \sigma_t^2}}}
-#' where each is turned into how often a move that large comes with [tail_probability()];
-#' and each day's volume against the `volume_days` days before it (see [volume_ratio()]),
+#' where each is turned into how often a move that large comes with [compute_tail_probability()];
+#' and each day's volume against the `volume_days` days before it (see [compute_volume_ratio()]),
 #' judged by how often the coin's volume was as far from usual.
 #'
 #' **The next days** (`forecast_days` days): the same model, with its variance brought up
 #' to the last day, forecasts the volatility and the range of the price (see
-#' [garch_forecast()]), and gives the value at risk and the expected shortfall of the next
-#' day (see [garch_risk()]). A Kupiec test (see [kupiec_test()]) checks how often the
+#' [compute_garch_forecast()]), and gives the value at risk and the expected shortfall of the next
+#' day (see [compute_garch_risk()]). A Kupiec test (see [compute_kupiec_test()]) checks how often the
 #' model's value at risk was exceeded over the last year. The value at risk and expected
 #' shortfall of the last year's daily returns are given without the model too: with
 #' \eqn{R} the percent changes of the last 365 days, \eqn{q} their quantile of probability
@@ -463,7 +463,7 @@ volume_verdict <- function(one_in_days) {
 #' \deqn{\mathrm{VaR} = -q \qquad \mathrm{ES} = -\mathrm{mean}(R \mid R \le q)}
 #' The model's value at risk for each day of the series is
 #' \eqn{100 (1 - e^{(\mu + \sigma_t q_{1-\ell}) / 100})}, with \eqn{q_{1-\ell}} from
-#' [t_quantile()].
+#' [compute_t_quantile()].
 #' @param history price history of one coin from [get_history()], sorted by date; the
 #'   comparisons use the whole history, so pass all of it
 #' @param month_days days of the volatility window, the "month": 30, or for example 7 for
@@ -488,7 +488,7 @@ volume_verdict <- function(one_in_days) {
 #'   * `forecast`: `NULL` without a model, otherwise a list with `days`, a data frame with a
 #'     row per day ahead: its `date`, `sigma` (the daily standard deviation the model
 #'     expects, in percent) and the closes `low`, `low_50`, `median`, `high_50` and `high`
-#'     of the ranges (see [garch_forecast()]); `sigma` and `sigma_long_run`, the daily
+#'     of the ranges (see [compute_garch_forecast()]); `sigma` and `sigma_long_run`, the daily
 #'     standard deviation expected for the next day and in the long run; `half_life`, the
 #'     days for the volatility to get half-way back to the long run; `var` and `es`, the
 #'     value at risk and expected shortfall of the next day; and `backtest`, the `days`,
@@ -496,7 +496,7 @@ volume_verdict <- function(one_in_days) {
 #'   * `history_risk`: `var` and `es` of the daily returns of the last `days` (365) days, in
 #'     percent;
 #'   * `series`: a data frame with a row per day and the columns `date`, `close`, `volume`,
-#'     `return_pct`, `volume_ratio` (see [volume_ratio()]), `volatility_month` (of the
+#'     `return_pct`, `volume_ratio` (see [compute_volume_ratio()]), `volatility_month` (of the
 #'     `month_days` days up to the day, annualized, in percent), `garch_sigma` (the daily
 #'     standard deviation the model expected, in percent), `garch_z` (the day's move in
 #'     those standard deviations) and `garch_var` (the model's value at risk for the day, in
@@ -512,15 +512,15 @@ volume_verdict <- function(one_in_days) {
 #'   timestamp = as.Date("2020-01-01") + 0:1499,
 #'   close = 100 * exp(cumsum(rnorm(1500, sd = 0.03)))
 #' )
-#' analysis <- volatility_analysis(history = history)
+#' analysis <- compute_volatility_analysis(history = history)
 #' analysis$month$level
 #' analysis$recent$days
 #' analysis$forecast$days
 #' volatility_text(analysis = analysis)
 #' # the volatility of the last week, and the move of the last day
-#' week <- volatility_analysis(history = history, month_days = 7, recent_days = 1)
+#' week <- compute_volatility_analysis(history = history, month_days = 7, recent_days = 1)
 #' volatility_text(analysis = week)$month$headline
-volatility_analysis <- function(history, month_days = 30, recent_days = 2, garch_years = 4,
+compute_volatility_analysis <- function(history, month_days = 30, recent_days = 2, garch_years = 4,
                                 forecast_days = 7, level = 0.95, volume_days = 30) {
   check_one_coin(history = history)
   history <- history[is.finite(history$close) & history$close > 0, ]
@@ -537,15 +537,15 @@ volatility_analysis <- function(history, month_days = 30, recent_days = 2, garch
   }
   pct <- function(x) 100 * (exp(x) - 1)
   # the standard deviation of the year that ends the day before each day
-  year_sd <- shift(x = rolling_sd(x = r, width = year_days), days = 1)
+  year_sd <- compute_lagged_values(x = compute_rolling_sd(x = r, width = year_days), days = 1)
 
   # ---- the last month --------------------------------------------------------------
   m <- month_days
   last_month <- utils::tail(r, m)
   year_before <- r[(n - m - year_days + 1):(n - m)]
-  volatility_month <- rolling_sd(x = r, width = m) * sqrt(year_days)
+  volatility_month <- compute_rolling_sd(x = r, width = m) * sqrt(year_days)
   volatility_now <- stats::sd(last_month) * sqrt(year_days)
-  month_return <- rolling_sum(x = r, width = m)
+  month_return <- compute_rolling_sum(x = r, width = m)
   biggest <- which.max(abs(last_month))
   biggest_sigma <- abs(last_month[biggest]) / stats::sd(year_before)
   p_value <- function(test) tryCatch(test()$p.value, error = function(e) NA_real_)
@@ -573,10 +573,10 @@ volatility_analysis <- function(history, month_days = 30, recent_days = 2, garch
   k <- recent_days
   last_days <- utils::tail(r, k)
   move <- sum(last_days)
-  moves <- rolling_sum(x = r, width = k)
+  moves <- compute_rolling_sum(x = r, width = k)
   as_extreme <- function(x, value) if (value < 0) x <= value else x >= value
   z_move <- move / (stats::sd(r[(n - k - year_days + 1):(n - k)]) * sqrt(k))
-  z_moves <- moves / (shift(x = rolling_sd(x = r, width = year_days), days = k) * sqrt(k))
+  z_moves <- moves / (compute_lagged_values(x = compute_rolling_sd(x = r, width = year_days), days = k) * sqrt(k))
   recent <- list(
     from = dates[n - k + 1],
     return_pct = pct(move),
@@ -595,13 +595,13 @@ volatility_analysis <- function(history, month_days = 30, recent_days = 2, garch
   # ---- GARCH, fitted to the years before the last days ------------------------------
   window <- max(1, n - k - garch_years * year_days + 1):n
   train <- 100 * r[utils::head(window, -k)]
-  garch <- if (length(train) >= 500) garch_fit(r = train)
+  garch <- if (length(train) >= 500) compute_garch_fit(r = train)
   series <- data.frame(
     date = history$timestamp,
     close = history$close,
     volume = if (is.null(history$volume)) NA_real_ else history$volume,
     return_pct = c(NA, pct(r)),
-    volume_ratio = if (is.null(history$volume)) NA_real_ else volume_ratio(volume = history$volume, days = volume_days),
+    volume_ratio = if (is.null(history$volume)) NA_real_ else compute_volume_ratio(volume = history$volume, days = volume_days),
     volatility_month = c(NA, 100 * volatility_month),
     garch_sigma = NA_real_,
     garch_z = NA_real_,
@@ -624,24 +624,24 @@ volatility_analysis <- function(history, month_days = 30, recent_days = 2, garch
   forecast <- NULL
   if (!is.null(garch)) {
     e <- 100 * r[window] - garch$mu
-    sigma <- sqrt(garch_variance(e = e, omega = garch$omega, alpha = garch$alpha, beta = garch$beta, start = garch$start))
+    sigma <- sqrt(compute_garch_variance(e = e, omega = garch$omega, alpha = garch$alpha, beta = garch$beta, start = garch$start))
     series$garch_sigma[window + 1] <- sigma
     series$garch_z[window + 1] <- e / sigma
     z <- utils::tail(e / sigma, k)
     recent$days$garch_z <- z
-    recent$days$one_in_days <- 1 / tail_probability(z = z, nu = garch$nu)
+    recent$days$one_in_days <- 1 / compute_tail_probability(z = z, nu = garch$nu)
     recent$garch_z <- sum(utils::tail(e, k)) / sqrt(sum(utils::tail(sigma, k)^2))
-    recent$one_in_days <- 1 / tail_probability(z = recent$garch_z, nu = garch$nu)
+    recent$one_in_days <- 1 / compute_tail_probability(z = recent$garch_z, nu = garch$nu)
 
     # ---- the next days, from the same model brought up to the last day -----------------
-    q <- t_quantile(p = 1 - level, nu = garch$nu)
+    q <- compute_t_quantile(p = 1 - level, nu = garch$nu)
     series$garch_var[window + 1] <- 100 * (1 - exp((garch$mu + sigma * q) / 100))
-    ahead <- garch_forecast(garch = garch, e_last = utils::tail(e, 1), variance_last = utils::tail(sigma, 1)^2, days = forecast_days, level = level)
+    ahead <- compute_garch_forecast(garch = garch, e_last = utils::tail(e, 1), variance_last = utils::tail(sigma, 1)^2, days = forecast_days, level = level)
     last_close <- utils::tail(history$close, 1)
     prices <- c("low", "low_50", "median", "high_50", "high")
     ahead[prices] <- last_close * exp(ahead[prices] / 100)
     ahead <- data.frame(date = utils::tail(history$timestamp, 1) + ahead$day, ahead[c("sigma", prices)])
-    risk <- garch_risk(mu = garch$mu, sigma = ahead$sigma[1], nu = garch$nu, level = level)
+    risk <- compute_garch_risk(mu = garch$mu, sigma = ahead$sigma[1], nu = garch$nu, level = level)
     # the model's value at risk against the last year's days, the last ones included
     tested <- utils::tail(e / sigma, min(year_days, length(sigma)))
     exceedances <- sum(tested < q)
@@ -653,7 +653,7 @@ volatility_analysis <- function(history, month_days = 30, recent_days = 2, garch
       half_life = log(0.5) / log(persistence),
       var = risk$var,
       es = risk$es,
-      backtest = list(days = length(tested), exceedances = exceedances, p_value = kupiec_test(exceedances = exceedances, days = length(tested), p = 1 - level))
+      backtest = list(days = length(tested), exceedances = exceedances, p_value = compute_kupiec_test(exceedances = exceedances, days = length(tested), p = 1 - level))
     )
   }
 
@@ -677,10 +677,10 @@ volatility_analysis <- function(history, month_days = 30, recent_days = 2, garch
 ##########################################################################################
 # VOLATILITY CSV
 ##########################################################################################
-#' @title Combine the daily data of a volatility analysis into one table
-#' @description Combines the `series` of [volatility_analysis()] with the days of its
+#' @title Compute the daily data of a volatility analysis as one table
+#' @description Computes one table from the `series` of [compute_volatility_analysis()] with the days of its
 #' forecast, for the CSV button of the Volatility tab.
-#' @param analysis result of [volatility_analysis()]
+#' @param analysis result of [compute_volatility_analysis()]
 #' @return data frame with a row per day, sorted by date: the columns of `series`, and the
 #'   forecast columns `forecast_sigma`, `forecast_low`, `forecast_low_50`,
 #'   `forecast_median`, `forecast_high_50` and `forecast_high`, which are filled on the days
@@ -693,9 +693,9 @@ volatility_analysis <- function(history, month_days = 30, recent_days = 2, garch
 #'   timestamp = as.Date("2020-01-01") + 0:1499,
 #'   close = 100 * exp(cumsum(rnorm(1500, sd = 0.03)))
 #' )
-#' analysis <- volatility_analysis(history = history)
-#' utils::tail(golemcrypto:::volatility_csv(analysis = analysis), 10)
-volatility_csv <- function(analysis) {
+#' analysis <- compute_volatility_analysis(history = history)
+#' utils::tail(golemcrypto:::compute_volatility_daily(analysis = analysis), 10)
+compute_volatility_daily <- function(analysis) {
   if (is.null(analysis$forecast)) {
     return(analysis$series)
   }
@@ -716,10 +716,10 @@ volatility_csv <- function(analysis) {
 #' @noRd
 #' @examples
 #' \dontrun{
-#' fmt(x = 1234.567)
-#' fmt(x = 1234.567, digits = 0)
+#' format_number(x = 1234.567)
+#' format_number(x = 1234.567, digits = 0)
 #' }
-fmt <- function(x, digits = 1) {
+format_number <- function(x, digits = 1) {
   result <- formatC(x, format = "f", digits = digits, big.mark = ",")
   return(result)
 }
@@ -732,24 +732,24 @@ fmt <- function(x, digits = 1) {
 #' @noRd
 #' @examples
 #' \dontrun{
-#' signed(x = 2.345)
-#' signed(x = -2.345, digits = 2)
+#' format_signed(x = 2.345)
+#' format_signed(x = -2.345, digits = 2)
 #' }
-signed <- function(x, digits = 1) {
+format_signed <- function(x, digits = 1) {
   x <- round(x, digits)
-  result <- paste0(ifelse(x > 0, "+", ifelse(x < 0, "\u2212", "")), fmt(x = abs(x), digits = digits))
+  result <- paste0(ifelse(x > 0, "+", ifelse(x < 0, "\u2212", "")), format_number(x = abs(x), digits = digits))
   return(result)
 }
-#' @title Write a number as an ordinal
-#' @description Writes a number with its ordinal suffix, such as 1st, 2nd or 11th.
+#' @title Format a number as an ordinal
+#' @description Formats a number with its ordinal suffix, such as 1st, 2nd or 11th.
 #' @param x numeric vector
 #' @return character vector
 #' @noRd
 #' @examples
 #' \dontrun{
-#' ordinal(x = c(1, 2, 3, 4, 11, 22))
+#' format_ordinal(x = c(1, 2, 3, 4, 11, 22))
 #' }
-ordinal <- function(x) {
+format_ordinal <- function(x) {
   x <- round(x)
   suffix <- ifelse(x %% 100 %in% 11:13, "th", c("th", "st", "nd", "rd", rep("th", 6))[x %% 10 + 1])
   result <- paste0(x, suffix)
@@ -762,9 +762,9 @@ ordinal <- function(x) {
 #' @noRd
 #' @examples
 #' \dontrun{
-#' with_article(x = c("increase", "decrease"))
+#' str_with_article(x = c("increase", "decrease"))
 #' }
-with_article <- function(x) {
+str_with_article <- function(x) {
   result <- paste(ifelse(grepl("^[aeiou]", x), "an", "a"), x)
   return(result)
 }
@@ -775,10 +775,10 @@ with_article <- function(x) {
 #' @noRd
 #' @examples
 #' \dontrun{
-#' and_list(x = c("day", "week", "month"))
-#' and_list(x = c("day", "week"))
+#' str_and_list(x = c("day", "week", "month"))
+#' str_and_list(x = c("day", "week"))
 #' }
-and_list <- function(x) {
+str_and_list <- function(x) {
   if (length(x) <= 2) {
     result <- paste(x, collapse = " and ")
   } else {
@@ -812,7 +812,7 @@ money_text <- function(x) {
   units <- c(tn = 1e12, bn = 1e9, m = 1e6, k = 1e3)
   result <- vapply(x, function(value) {
     i <- which(value >= units)[1]
-    if (is.na(i)) paste0("$", fmt(x = value, digits = 0)) else paste0("$", fmt(x = value / units[i]), names(units)[i])
+    if (is.na(i)) paste0("$", format_number(x = value, digits = 0)) else paste0("$", format_number(x = value / units[i]), names(units)[i])
   }, character(1), USE.NAMES = FALSE)
   return(result)
 }
@@ -828,9 +828,9 @@ money_text <- function(x) {
 price_text <- function(x) {
   result <- vapply(x, function(value) {
     if (value >= 1000) {
-      paste0("$", fmt(x = value, digits = 0))
+      paste0("$", format_number(x = value, digits = 0))
     } else if (value >= 1) {
-      paste0("$", fmt(x = value, digits = 2))
+      paste0("$", format_number(x = value, digits = 2))
     } else {
       paste0("$", format(signif(value, 4), scientific = FALSE))
     }
@@ -854,11 +854,11 @@ how_often <- function(per_year) {
     } else if (f <= 0) {
       "never before in its history"
     } else if (f >= 1.05) {
-      paste("about", fmt(x = f, digits = if (f >= 10) 0 else 1), "times a year")
+      paste("about", format_number(x = f, digits = if (f >= 10) 0 else 1), "times a year")
     } else if (f >= 0.95) {
       "about once a year"
     } else {
-      paste("about once every", fmt(x = 1 / f), "years")
+      paste("about once every", format_number(x = 1 / f), "years")
     }
   }, character(1))
   return(result)
@@ -867,9 +867,9 @@ how_often <- function(per_year) {
 # VOLATILITY TEXT
 ##########################################################################################
 #' @title Describe a volatility analysis in words
-#' @description Builds sentences from the numbers of [volatility_analysis()], for the
+#' @description Builds sentences from the numbers of [compute_volatility_analysis()], for the
 #' Volatility tab.
-#' @param analysis result of [volatility_analysis()]
+#' @param analysis result of [compute_volatility_analysis()]
 #' @return list with `month`, `recent` and `forecast`, each with a `headline` and `points`,
 #'   a character vector of sentences
 #' @export
@@ -880,7 +880,7 @@ how_often <- function(per_year) {
 #'   timestamp = as.Date("2020-01-01") + 0:1499,
 #'   close = 100 * exp(cumsum(rnorm(1500, sd = 0.03)))
 #' )
-#' analysis <- volatility_analysis(history = history)
+#' analysis <- compute_volatility_analysis(history = history)
 #' volatility_text(analysis = analysis)
 volatility_text <- function(analysis) {
   m <- analysis$month
@@ -891,14 +891,14 @@ volatility_text <- function(analysis) {
   significant <- function(p) isTRUE(p < 0.05)
   p_text <- function(p) if (is.na(p)) "n/a" else format(signif(p, 2), scientific = FALSE)
   comparison <- if (significant(m$p_f) && significant(m$p_fligner)) {
-    sprintf("Its variance is %s times that of the year before, significant in both tests: the whole %s was rougher.", fmt(x = m$variance_ratio), stretch)
+    sprintf("Its variance is %s times that of the year before, significant in both tests: the whole %s was rougher.", format_number(x = m$variance_ratio), stretch)
   } else if (significant(m$p_f)) {
     sprintf(
       "Its variance is %s times that of the year before (F test p = %s), but the robust Fligner test finds no difference (p = %s): a few very large days, not a rougher %s overall.",
-      fmt(x = m$variance_ratio), p_text(m$p_f), p_text(m$p_fligner), stretch
+      format_number(x = m$variance_ratio), p_text(m$p_f), p_text(m$p_fligner), stretch
     )
   } else {
-    sprintf("No significant difference from the year before (variance ratio %s, p = %s and %s).", fmt(x = m$variance_ratio, digits = 2), p_text(m$p_f), p_text(m$p_fligner))
+    sprintf("No significant difference from the year before (variance ratio %s, p = %s and %s).", format_number(x = m$variance_ratio, digits = 2), p_text(m$p_f), p_text(m$p_fligner))
   }
   big_word <- if (m$biggest_per_year < 1) "rare" else if (m$biggest_per_year < 3) "unusual" else "common"
   return_word <- if (m$return_percentile < 5 || m$return_percentile > 95) {
@@ -915,16 +915,16 @@ volatility_text <- function(analysis) {
     points = c(
       sprintf(
         "%s%% a year, against %s%% in the year before and a median of %s%% for all %d-day periods since %s: the %s percentile.",
-        fmt(x = m$volatility), fmt(x = m$volatility_year_before), fmt(x = m$volatility_median), days, since, ordinal(x = m$volatility_percentile)
+        format_number(x = m$volatility), format_number(x = m$volatility_year_before), format_number(x = m$volatility_median), days, since, format_ordinal(x = m$volatility_percentile)
       ),
       comparison,
       sprintf(
         "The largest day, %s (%s%%), was %s standard deviations of the year before: %s, as days that large come %s.",
-        short_date(date = m$biggest_date), signed(x = m$biggest_pct, digits = 2), fmt(x = m$biggest_sigma), big_word, how_often(per_year = m$biggest_per_year)
+        short_date(date = m$biggest_date), format_signed(x = m$biggest_pct, digits = 2), format_number(x = m$biggest_sigma), big_word, how_often(per_year = m$biggest_per_year)
       ),
       sprintf(
         "The return of the %d days, %s%%, is in the %s percentile of all %d-day periods: %s.",
-        days, signed(x = m$return_pct), ordinal(x = m$return_percentile), days, return_word
+        days, format_signed(x = m$return_pct), format_ordinal(x = m$return_percentile), days, return_word
       )
     )
   )
@@ -932,18 +932,18 @@ volatility_text <- function(analysis) {
   r <- analysis$recent
   k <- analysis$settings$recent_days
   up <- r$return_pct > 0
-  day_moves <- paste0(short_date(date = r$days$date), " ", signed(x = r$days$return_pct, digits = 2), "%", collapse = ", ")
+  day_moves <- paste0(short_date(date = r$days$date), " ", format_signed(x = r$days$return_pct, digits = 2), "%", collapse = ", ")
   # without the model, the rarity comes from the moves in standard deviations of their year before
   one_in <- if (is.na(r$one_in_days)) year_days / r$z_per_year else r$one_in_days
   points <- c(
     if (k > 1) sprintf("Day by day: %s.", day_moves),
     sprintf(
       "Since %s, %s moves this large came %s (the %s percentile).",
-      since, if (k == 1) "daily" else paste0(k, "-day"), how_often(per_year = r$per_year), ordinal(x = r$percentile)
+      since, if (k == 1) "daily" else paste0(k, "-day"), how_often(per_year = r$per_year), format_ordinal(x = r$percentile)
     ),
     sprintf(
       "Against the volatility of the year before, the move is %s standard deviations, which came %s.",
-      signed(x = r$z), how_often(per_year = r$z_per_year)
+      format_signed(x = r$z), how_often(per_year = r$z_per_year)
     )
   )
   if (!is.na(r$garch_z)) {
@@ -951,17 +951,17 @@ volatility_text <- function(analysis) {
     opposite <- if (length(z) > 1 && length(unique(sign(z))) > 1) " The days went opposite ways, so they partly cancel out." else ""
     points <- c(points, sprintf(
       "A GARCH model fitted to the %d years before saw %s standard deviations%s, given the volatility it expected: about 1 in %s days.%s",
-      analysis$settings$garch_years, and_list(x = signed(x = z)), if (k > 1) sprintf(" (%s together)", signed(x = r$garch_z)) else "",
-      fmt(x = r$one_in_days, digits = 0), opposite
+      analysis$settings$garch_years, str_and_list(x = format_signed(x = z)), if (k > 1) sprintf(" (%s together)", format_signed(x = r$garch_z)) else "",
+      format_number(x = r$one_in_days, digits = 0), opposite
     ))
     if (length(z) > 1) {
       worst <- which.max(abs(z))
       d <- r$days[worst, ]
       points <- c(points, sprintf(
         "The most extreme single day, %s (%s%%), was %s standard deviations: %s, about 1 in %s days (%s).",
-        short_date(date = d$date), signed(x = d$return_pct, digits = 2), signed(x = d$garch_z),
-        with_article(x = move_verdict(one_in_days = d$one_in_days, up = d$garch_z > 0)),
-        fmt(x = d$one_in_days, digits = 0), how_often(per_year = year_days / d$one_in_days)
+        short_date(date = d$date), format_signed(x = d$return_pct, digits = 2), format_signed(x = d$garch_z),
+        str_with_article(x = move_verdict(one_in_days = d$one_in_days, up = d$garch_z > 0)),
+        format_number(x = d$one_in_days, digits = 0), how_often(per_year = year_days / d$one_in_days)
       ))
     }
   }
@@ -976,22 +976,22 @@ volatility_text <- function(analysis) {
     points <- c(points, if (k <= 3) {
       sprintf(
         "Volume: %s, %s times the median of the %d days before; %s is %s",
-        and_list(x = paste(short_date(date = v$date), money_text(x = v$volume))),
-        and_list(x = fmt(x = v$volume_ratio)), analysis$settings$volume_days, short_date(date = d$date), verdict
+        str_and_list(x = paste(short_date(date = v$date), money_text(x = v$volume))),
+        str_and_list(x = format_number(x = v$volume_ratio)), analysis$settings$volume_days, short_date(date = d$date), verdict
       )
     } else {
       sprintf(
         "Volume: %s to %s times the median of the %d days before each day; the most unusual, %s (%s, %s times), is %s",
-        fmt(x = min(v$volume_ratio)), fmt(x = max(v$volume_ratio)), analysis$settings$volume_days, short_date(date = d$date),
-        money_text(x = d$volume), fmt(x = d$volume_ratio), verdict
+        format_number(x = min(v$volume_ratio)), format_number(x = max(v$volume_ratio)), analysis$settings$volume_days, short_date(date = d$date),
+        money_text(x = d$volume), format_number(x = d$volume_ratio), verdict
       )
     })
   }
   recent <- list(
     headline = if (k == 1) {
-      sprintf("Last day, %s: %s%%, %s", short_date(date = r$days$date), signed(x = r$return_pct), with_article(x = move_verdict(one_in_days = one_in, up = up)))
+      sprintf("Last day, %s: %s%%, %s", short_date(date = r$days$date), format_signed(x = r$return_pct), str_with_article(x = move_verdict(one_in_days = one_in, up = up)))
     } else {
-      sprintf("Last %d days: %s%% together, %s", k, signed(x = r$return_pct), with_article(x = move_verdict(one_in_days = one_in, up = up)))
+      sprintf("Last %d days: %s%% together, %s", k, format_signed(x = r$return_pct), str_with_article(x = move_verdict(one_in_days = one_in, up = up)))
     },
     points = points
   )
@@ -1004,7 +1004,7 @@ volatility_text <- function(analysis) {
 ##########################################################################################
 #' @title Describe the forecast and the value at risk in words
 #' @description Builds the third card of the Volatility tab, see [volatility_text()].
-#' @param analysis result of [volatility_analysis()]
+#' @param analysis result of [compute_volatility_analysis()]
 #' @param p_text function that formats a p-value
 #' @return list with a `headline` and `points`, a character vector of sentences
 #' @keywords internal
@@ -1015,7 +1015,7 @@ volatility_text <- function(analysis) {
 #'   timestamp = as.Date("2020-01-01") + 0:1499,
 #'   close = 100 * exp(cumsum(rnorm(1500, sd = 0.03)))
 #' )
-#' analysis <- volatility_analysis(history = history)
+#' analysis <- compute_volatility_analysis(history = history)
 #' golemcrypto:::forecast_text(analysis = analysis, p_text = format)
 forecast_text <- function(analysis, p_text) {
   level <- round(100 * analysis$settings$level)
@@ -1023,12 +1023,12 @@ forecast_text <- function(analysis, p_text) {
   h <- analysis$history_risk
   last_year <- sprintf(
     "In the last year, the worst %d%% of days lost at least %s%%, and %s%% on average.",
-    worst, fmt(x = h$var), fmt(x = h$es)
+    worst, format_number(x = h$var), format_number(x = h$es)
   )
   f <- analysis$forecast
   if (is.null(f)) {
     return(list(
-      headline = sprintf("Value at risk: the worst %d%% of days lost at least %s%%", worst, fmt(x = h$var)),
+      headline = sprintf("Value at risk: the worst %d%% of days lost at least %s%%", worst, format_number(x = h$var)),
       points = c(last_year, "No forecast: the GARCH model needs 500 days of history before the last days.")
     ))
   }
@@ -1045,8 +1045,8 @@ forecast_text <- function(analysis, p_text) {
   } else {
     sprintf(
       "The model expects the volatility on %s to be %s%% %s %s: it should %s, half-way in %s days.",
-      short_date(date = first$date), fmt(x = 100 * abs(ratio - 1), digits = 0), if (ratio > 1) "above" else "below", long_run,
-      if (ratio > 1) "ease" else "rise towards it", fmt(x = f$half_life, digits = 0)
+      short_date(date = first$date), format_number(x = 100 * abs(ratio - 1), digits = 0), if (ratio > 1) "above" else "below", long_run,
+      if (ratio > 1) "ease" else "rise towards it", format_number(x = f$half_life, digits = 0)
     )
   }
   b <- f$backtest
@@ -1061,23 +1061,23 @@ forecast_text <- function(analysis, p_text) {
   result <- list(
     headline = sprintf(
       "Expected move on %s (%d%% range): %s%% to %s%%",
-      short_date(date = first$date), level, signed(x = change(first$low)), signed(x = change(first$high))
+      short_date(date = first$date), level, format_signed(x = change(first$low)), format_signed(x = change(first$high))
     ),
     points = c(
       sprintf(
         "Over the next %d days, to %s (%d%% range): %s%% to %s%%, a close between %s and %s.",
-        nrow(f$days), short_date(date = last$date), level, signed(x = change(last$low)), signed(x = change(last$high)),
+        nrow(f$days), short_date(date = last$date), level, format_signed(x = change(last$low)), format_signed(x = change(last$high)),
         price_text(x = last$low), price_text(x = last$high)
       ),
       trend,
       sprintf(
         "Value at risk: on 1 day in %d, the loss on %s would exceed %s%%, and average %s%% on those days (the %d%% VaR and expected shortfall).",
-        round(100 / worst), short_date(date = first$date), fmt(x = f$var), fmt(x = f$es), level
+        round(100 / worst), short_date(date = first$date), format_number(x = f$var), format_number(x = f$es), level
       ),
       last_year,
       sprintf(
         "Check: losses beyond the model's daily VaR came on %d of the last %d days (%s%%), %s (Kupiec test p = %s).",
-        b$exceedances, b$days, fmt(x = rate), calibration, p_text(b$p_value)
+        b$exceedances, b$days, format_number(x = rate), calibration, p_text(b$p_value)
       )
     )
   )

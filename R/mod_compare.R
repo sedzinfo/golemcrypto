@@ -58,7 +58,7 @@ mod_compare_ui <- function(id, coins, top_coins) {
 #'   `name_symbol`, `close` and `index`. The download waits until the selection has not
 #'   changed for 1.5 seconds, instead of starting on every click in the picker. With a coin
 #'   picked under "Relative to", the chart shows the others relative to it with
-#'   [relative_prices()], and the CSV file, named like
+#'   [compute_relative_prices()], and the CSV file, named like
 #'   `compare-vs-bitcoin-btc-2026-10-24.csv`, adds `base` and `relative`.
 #' @param id module namespace id, a string, must match the id used in [mod_compare_ui()]
 #' @param coins data frame of coins from [get_coins()]
@@ -92,7 +92,7 @@ mod_compare_server <- function(id, coins, dark_mode) {
     })
     prices <- reactive({
       validate(need(history(), "Data not available for the selected coins"))
-      normalize_prices(history = history())
+      compute_normalized_prices(history = history())
     })
 
     # the base can be any selected coin; it stays picked while it is selected
@@ -108,7 +108,7 @@ mod_compare_server <- function(id, coins, dark_mode) {
       req(base())
       validate(need(base() %in% prices()$name_symbol, paste("No prices of", base(), "to compare with")))
       validate(need(length(unique(prices()$name_symbol)) >= 2, "Select another coin to compare with the base"))
-      relative_prices(prices = prices(), base = base())
+      compute_relative_prices(prices = prices(), base = base())
     })
 
     output$plot <- plotly::renderPlotly({
@@ -134,7 +134,7 @@ mod_compare_server <- function(id, coins, dark_mode) {
         }
         csv
       }),
-      stem = function() paste0("compare", if (!is.null(base())) paste0("-vs-", file_stem(label = base())))
+      stem = function() paste0("compare", if (!is.null(base())) paste0("-vs-", generate_file_stem(label = base())))
     )
   })
   return(result)

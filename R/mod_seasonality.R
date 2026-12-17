@@ -59,10 +59,10 @@ mod_seasonality_ui <- function(id) {
 ##########################################################################################
 #' @title Run the Seasonality tab
 #' @description Analyzes the returns of the coin selected in the Timeseries tab with
-#'   [seasonality_analysis()], and shows them in words, as a chart and as a table.
+#'   [compute_seasonality_analysis()], and shows them in words, as a chart and as a table.
 #' @details The returns are grouped by day of the week, week of the year, month or year of
 #'   the halving cycle, or by a calendar effect. The CSV file, named like
-#'   `bitcoin-btc-seasonality-month-2026-11-07.csv`, holds [seasonality_csv()]: a row per
+#'   `bitcoin-btc-seasonality-month-2026-11-07.csv`, holds [compute_seasonality_groups()]: a row per
 #'   group.
 #' @param id module namespace id, a string, must match the id used in
 #'   [mod_seasonality_ui()]
@@ -93,7 +93,7 @@ mod_seasonality_server <- function(id, history, dark_mode) {
 
     analysis <- reactive({
       validate(need(history(), "Data not available for this coin"))
-      analysis <- seasonality_analysis(history = history(), period = period())
+      analysis <- compute_seasonality_analysis(history = history(), period = period())
       units <- seasonality_periods[[period()]]$units
       validate(need(analysis, paste0("Not enough history: the returns need at least two complete ", units, " in a row")))
       analysis
@@ -114,8 +114,8 @@ mod_seasonality_server <- function(id, history, dark_mode) {
     output$table <- DT::renderDT(seasonality_table(analysis = analysis()))
 
     output$csv <- csv_download(
-      data = reactive(seasonality_csv(analysis = analysis())),
-      stem = reactive(paste0(file_stem(label = analysis()$coin), "-seasonality-", analysis()$period))
+      data = reactive(compute_seasonality_groups(analysis = analysis())),
+      stem = reactive(paste0(generate_file_stem(label = analysis()$coin), "-seasonality-", analysis()$period))
     )
   })
   return(result)

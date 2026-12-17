@@ -7,14 +7,14 @@
 drawdown_text(analysis)
 }
 \arguments{
-\item{analysis}{result of \code{\link[=drawdown_analysis]{drawdown_analysis()}}}
+\item{analysis}{result of \code{\link[=compute_drawdown_analysis]{compute_drawdown_analysis()}}}
 }
 \value{
 list with \code{now} and \code{history}, each with a \code{headline} and \code{points}, a character
 vector of sentences
 }
 \description{
-Builds sentences from the numbers of \code{\link[=drawdown_analysis]{drawdown_analysis()}}, for the Drawdowns
+Builds sentences from the numbers of \code{\link[=compute_drawdown_analysis]{compute_drawdown_analysis()}}, for the Drawdowns
 tab.
 }
 \examples{
@@ -25,5 +25,5 @@ history <- data.frame(
   timestamp = as.Date("2023-01-01") + 0:1095,
   close = 100 * exp(cumsum(stats::rnorm(1096, sd = 0.03)))
 )
-drawdown_text(analysis = drawdown_analysis(history = history))
+drawdown_text(analysis = compute_drawdown_analysis(history = history))
 }
