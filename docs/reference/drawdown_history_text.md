@@ -1,6 +1,7 @@
-# The falls of the history in words
+# Write the falls of the history in words
 
-The falls of the history in words
+Builds the sentences about the deepest fall, the typical fall and the
+days under the high of a coin's history.
 
 ## Usage
 
@@ -12,24 +13,29 @@ drawdown_history_text(analysis)
 
 - analysis:
 
-  The result of
-  [`drawdown_analysis()`](https://sedzinfo.github.io/golemcrypto/reference/drawdown_analysis.md).
+  result of
+  [`compute_drawdown_analysis()`](https://sedzinfo.github.io/golemcrypto/reference/compute_drawdown_analysis.md)
 
 ## Value
 
-A list with a `headline` and `points`.
+list with a `headline` and `points`
 
 ## Examples
 
 ``` r
-btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
-golemcrypto:::drawdown_history_text(analysis = drawdown_analysis(history = btc))
+# a coin of 3 years, with random daily returns
+set.seed(1)
+history <- data.frame(
+  name_symbol = "Alpha (A)",
+  timestamp = as.Date("2023-01-01") + 0:1095,
+  close = 100 * exp(cumsum(stats::rnorm(1096, sd = 0.03)))
+)
+golemcrypto:::drawdown_history_text(analysis = compute_drawdown_analysis(history = history))
 #> $headline
-#> [1] "Since 29 Apr 2013: 15 falls of 20% or more"
+#> [1] "Since 1 Jan 2023: 2 falls of 20% or more"
 #> 
 #> $points
-#> [1] "The deepest: −84.5%, from $1,151 on 4 Dec 2013 to $178.10 on 14 Jan 2015; the price was back at the high on 4 Jan 2017, 1,127 days after the peak."
-#> [2] "The median fall: −34.8%, with the trough 67 days after the peak; the falls that ended got back to the high a median of 86 days after it."          
-#> [3] "Of its 4,977 days, 75% closed 20% or more below the high so far, and 179 days set a new all-time high."                                            
+#> [1] "The deepest: −69.6%, from $182.55 on 22 Dec 2023 to $55.41 on 15 Oct 2025; it has not got back to the high yet."
+#> [2] "Of its 1,096 days, 68% closed 20% or more below the high so far, and 31 days set a new all-time high."          
 #> 
 ```

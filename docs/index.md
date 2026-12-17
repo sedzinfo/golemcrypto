@@ -1,4 +1,4 @@
-# Crypto Time Series Analyzer
+# golemcrypto: a Shiny app to explore cryptocurrency prices and market data
 
 **[Open the live
 app](https://sedzinfo-golemcrypto.share.connect.posit.cloud/)** · [Help
@@ -170,84 +170,6 @@ The application will open in your default web browser. Any
 option can be passed on, for example
 `run_app(options = list(port = 8080))`.
 
-## Screenshots
-
-### Cryptocurrency Price Chart
-
-![Candlestick, volume and drawdown chart of Bitcoin since 2013, on a log
-scale](reference/figures/crypto1.png)
-
-Candlestick, volume and drawdown chart of Bitcoin since 2013, on a log
-scale
-
-### Zoomed In
-
-![The last 3 months of Bitcoin, with the vertical axes fitted to the
-days in view](reference/figures/crypto9.png)
-
-The last 3 months of Bitcoin, with the vertical axes fitted to the days
-in view
-
-### Top 100 Market Overview
-
-![Table of the top 100 coins with color-coded price
-changes](reference/figures/crypto2.png)
-
-Table of the top 100 coins with color-coded price changes
-
-### Coin Comparison
-
-![Close prices of Bitcoin, Ethereum and Tether normalized to
-100](reference/figures/crypto3.png)
-
-Close prices of Bitcoin, Ethereum and Tether normalized to 100
-
-### Market Treemap (dark mode)
-
-![Treemap of the top 100 coins sized by market cap and colored by 24h
-change](reference/figures/crypto4.png)
-
-Treemap of the top 100 coins sized by market cap and colored by 24h
-change
-
-### Returns Calendar (dark mode)
-
-![Monthly returns of Bitcoin by year](reference/figures/crypto5.png)
-
-Monthly returns of Bitcoin by year
-
-### Seasonality (dark mode)
-
-![Bitcoin’s monthly returns by month since 2013: the mean and median
-return of each month, and how often it
-rose](reference/figures/crypto8.png)
-
-Bitcoin’s monthly returns by month since 2013: the mean and median
-return of each month, and how often it rose
-
-### Volatility
-
-![Whether the volatility of Bitcoin’s last 30 days and the move of its
-last 2 days are normal, and the forecast of its next 7 days with the
-value at risk, with pickers for the length of both windows, its 30-day
-volatility since 2013 and its last 90 days in GARCH standard
-deviations](reference/figures/crypto6.png)
-
-Whether the volatility of Bitcoin’s last 30 days and the move of its
-last 2 days are normal, and the forecast of its next 7 days with the
-value at risk, with pickers for the length of both windows, its 30-day
-volatility since 2013 and its last 90 days in GARCH standard deviations
-
-### Drawdowns
-
-![How far Bitcoin is below its all-time high and its 15 falls of 20% or
-more since 2013, on a log-scale price chart and a chart of the distance
-from the high](reference/figures/crypto7.png)
-
-How far Bitcoin is below its all-time high and its 15 falls of 20% or
-more since 2013, on a log-scale price chart and a chart of the distance
-from the high
-
 ## Using the Functions in R
 
 The data, calculations and charts of the app are also available as
@@ -263,33 +185,33 @@ plot_timeseries(history = btc)
 plot_timeseries(history = btc, averages = c(20, 100))   # other moving averages
 plot_timeseries(history = btc, bollinger = TRUE,
                 show_rsi = TRUE)   # with the Bollinger bands and the RSI
-plot_returns_calendar(calendar = monthly_returns(history = btc), label = "Bitcoin (BTC)",
+plot_returns_calendar(calendar = compute_monthly_returns(history = btc), label = "Bitcoin (BTC)",
                       mode = "dark")
 
 # is the recent volatility normal? (needs more than a year of history)
 btc_all <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
-analysis <- volatility_analysis(history = btc_all)
+analysis <- compute_volatility_analysis(history = btc_all)
 volatility_text(analysis = analysis)
 analysis$forecast$days   # the 95% range of the next 7 closes
 plot_volatility(analysis = analysis)
 
 # how far below its all-time high, against its earlier falls
-falls <- drawdown_analysis(history = btc_all)
+falls <- compute_drawdown_analysis(history = btc_all)
 drawdown_text(analysis = falls)
 falls$episodes   # the falls of 20% or more, the deepest first
 plot_drawdowns(analysis = falls)
 
 # several coins over the last year, starting at 100
 history <- get_history(labels = c("Bitcoin (BTC)", "Ethereum (ETH)", "Solana (SOL)"))
-plot_compare(prices = normalize_prices(history = history))
+plot_compare(prices = compute_normalized_prices(history = history))
 
 # the same, relative to Bitcoin: above 100, better than Bitcoin
-plot_compare(prices = relative_prices(prices = normalize_prices(history = history),
+plot_compare(prices = compute_relative_prices(prices = compute_normalized_prices(history = history),
                                       base = "Bitcoin (BTC)"),
              base = "Bitcoin (BTC)")
 
 # calendar effects: the "turn" of the month, the "santa" rally, Sell in May ("half")
-seasonality_text(analysis = seasonality_analysis(history = btc_all, period = "turn"))
+seasonality_text(analysis = compute_seasonality_analysis(history = btc_all, period = "turn"))
 
 # the top 100 coins, which needs the API key
 listings <- get_listings()$data
@@ -408,20 +330,83 @@ minutes.
 - The text is in `inst/app/about.md`, so it can be edited without
   touching the R code
 
-## Dependencies
+## Screenshots
 
-This package relies on several R packages:
+### Cryptocurrency Price Chart
 
-- `shiny` - Web application framework
-- `bslib` - Bootstrap 5 theme and the light/dark mode toggle
-- `plotly` - Interactive plotting
-- `DT` - Interactive tables
-- `shinyWidgets` - Enhanced UI widgets
-- `shinycssloaders` - Loading spinners
-- `crypto2` - Cryptocurrency historical data
-- `coinmarketcapr` - CoinMarketCap API integration
+![Candlestick, volume and drawdown chart of Bitcoin since 2013, on a log
+scale](reference/figures/crypto1.png)
 
-All dependencies will be automatically installed with the package.
+Candlestick, volume and drawdown chart of Bitcoin since 2013, on a log
+scale
+
+### Zoomed In
+
+![The last 3 months of Bitcoin, with the vertical axes fitted to the
+days in view](reference/figures/crypto9.png)
+
+The last 3 months of Bitcoin, with the vertical axes fitted to the days
+in view
+
+### Top 100 Market Overview
+
+![Table of the top 100 coins with color-coded price
+changes](reference/figures/crypto2.png)
+
+Table of the top 100 coins with color-coded price changes
+
+### Coin Comparison
+
+![Close prices of Bitcoin, Ethereum and Tether normalized to
+100](reference/figures/crypto3.png)
+
+Close prices of Bitcoin, Ethereum and Tether normalized to 100
+
+### Market Treemap (dark mode)
+
+![Treemap of the top 100 coins sized by market cap and colored by 24h
+change](reference/figures/crypto4.png)
+
+Treemap of the top 100 coins sized by market cap and colored by 24h
+change
+
+### Returns Calendar (dark mode)
+
+![Monthly returns of Bitcoin by year](reference/figures/crypto5.png)
+
+Monthly returns of Bitcoin by year
+
+### Seasonality (dark mode)
+
+![Bitcoin’s monthly returns by month since 2013: the mean and median
+return of each month, and how often it
+rose](reference/figures/crypto8.png)
+
+Bitcoin’s monthly returns by month since 2013: the mean and median
+return of each month, and how often it rose
+
+### Volatility
+
+![Whether the volatility of Bitcoin’s last 30 days and the move of its
+last 2 days are normal, and the forecast of its next 7 days with the
+value at risk, with pickers for the length of both windows, its 30-day
+volatility since 2013 and its last 90 days in GARCH standard
+deviations](reference/figures/crypto6.png)
+
+Whether the volatility of Bitcoin’s last 30 days and the move of its
+last 2 days are normal, and the forecast of its next 7 days with the
+value at risk, with pickers for the length of both windows, its 30-day
+volatility since 2013 and its last 90 days in GARCH standard deviations
+
+### Drawdowns
+
+![How far Bitcoin is below its all-time high and its 15 falls of 20% or
+more since 2013, on a log-scale price chart and a chart of the distance
+from the high](reference/figures/crypto7.png)
+
+How far Bitcoin is below its all-time high and its 15 falls of 20% or
+more since 2013, on a log-scale price chart and a chart of the distance
+from the high
 
 ## Data Source
 
@@ -441,6 +426,21 @@ start over.
 CoinMarketCap pauses clients that send too many requests in a short
 time. When that happens the R console shows `Retrying in 60 seconds` and
 the chart appears about a minute later.
+
+## Dependencies
+
+This package relies on several R packages:
+
+- `shiny` - Web application framework
+- `bslib` - Bootstrap 5 theme and the light/dark mode toggle
+- `plotly` - Interactive plotting
+- `DT` - Interactive tables
+- `shinyWidgets` - Enhanced UI widgets
+- `shinycssloaders` - Loading spinners
+- `crypto2` - Cryptocurrency historical data
+- `coinmarketcapr` - CoinMarketCap API integration
+
+All dependencies will be automatically installed with the package.
 
 ## Development
 
@@ -489,6 +489,19 @@ nobody uses it instead of using up the active hours of the plan.
 
 Contributions, issues, and feature requests are welcome! Feel free to
 check the [issues page](https://github.com/sedzinfo/golemcrypto/issues).
+
+## Acknowledgments
+
+- [CoinMarketCap](https://coinmarketcap.com/) provides the market data,
+  through its API.
+- [crypto2](https://github.com/sstoeckl/crypto2) by Sebastian Stoeckl
+  downloads the price histories, and
+  [coinmarketcapr](https://github.com/amrrs/coinmarketcapr) the market
+  listings.
+- [shiny](https://shiny.posit.co/),
+  [bslib](https://rstudio.github.io/bslib/),
+  [plotly](https://plotly.com/r/) and
+  [DT](https://rstudio.github.io/DT/) build the app.
 
 ------------------------------------------------------------------------
 

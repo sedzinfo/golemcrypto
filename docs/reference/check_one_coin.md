@@ -1,7 +1,8 @@
 # Stop when a price history holds more than one coin
 
-For the functions that work on one coin at a time, so that a history of
-several coins gives a clear error instead of a wrong result.
+Stops with a clear error when a price history holds several coins, for
+the functions that work on one coin at a time, instead of giving a wrong
+result.
 
 ## Usage
 
@@ -13,12 +14,12 @@ check_one_coin(history)
 
 - history:
 
-  Price history from
-  [`get_history()`](https://sedzinfo.github.io/golemcrypto/reference/get_history.md).
+  price history from
+  [`get_history()`](https://sedzinfo.github.io/golemcrypto/reference/get_history.md)
 
 ## Value
 
-`history`, invisibly, when it holds at most one coin.
+`history`, invisibly, when it holds at most one coin
 
 ## Examples
 

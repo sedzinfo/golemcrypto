@@ -1,7 +1,7 @@
-# The seasonality analysis in words
+# Write the seasonality analysis in words
 
-Sentences built from the numbers of
-[`seasonality_analysis()`](https://sedzinfo.github.io/golemcrypto/reference/seasonality_analysis.md),
+Builds sentences from the numbers of
+[`compute_seasonality_analysis()`](https://sedzinfo.github.io/golemcrypto/reference/compute_seasonality_analysis.md),
 for the Seasonality tab: the best and the worst group, or for a calendar
 effect its two groups, and whether the differences between the groups
 could be chance.
@@ -16,35 +16,41 @@ seasonality_text(analysis)
 
 - analysis:
 
-  The result of
-  [`seasonality_analysis()`](https://sedzinfo.github.io/golemcrypto/reference/seasonality_analysis.md).
+  result of
+  [`compute_seasonality_analysis()`](https://sedzinfo.github.io/golemcrypto/reference/compute_seasonality_analysis.md)
 
 ## Value
 
-A list with `groups` and `chance`, each with a `headline` and `points`,
-a character vector of sentences.
+list with `groups` and `chance`, each with a `headline` and `points`, a
+character vector of sentences
 
 ## Examples
 
 ``` r
-btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
-seasonality_text(analysis = seasonality_analysis(history = btc, period = "day"))
+# a coin of 3 years, with random daily returns
+set.seed(1)
+history <- data.frame(
+  name_symbol = "Alpha (A)",
+  timestamp = as.Date("2023-01-01") + 0:1095,
+  close = 100 * exp(cumsum(stats::rnorm(1096, sd = 0.03)))
+)
+seasonality_text(analysis = compute_seasonality_analysis(history = history, period = "day"))
 #> $groups
 #> $groups$headline
-#> [1] "Best day: Monday, mean +0.55%; worst: Thursday, −0.06%"
+#> [1] "Best day: Thursday, mean +0.44%; worst: Wednesday, −0.32%"
 #> 
 #> $groups$points
-#> [1] "Monday: mean +0.55%, median +0.22%, up 382 of 710 times (54%)."           "Thursday: mean −0.06%, median −0.08%, up 347 of 711 times (49%)."        
-#> [3] "All 4,976 days together: mean +0.19%, median +0.10%, up 52% of the time."
+#> [1] "Thursday: mean +0.44%, median +0.47%, up 87 of 156 times (56%)."          "Wednesday: mean −0.32%, median −0.40%, up 69 of 157 times (44%)."        
+#> [3] "All 1,095 days together: mean +0.01%, median −0.08%, up 48% of the time."
 #> 
 #> 
 #> $chance
 #> $chance$headline
-#> [1] "The differences between the days of the week could well be chance (p = 0.18)"
+#> [1] "The differences between the days of the week could well be chance (p = 0.14)"
 #> 
 #> $chance$points
-#> [1] "A Kruskal-Wallis test asks whether the returns of the days of the week could all come from the same distribution: p = 0.18, so differences as large as these would turn up in about 18% of histories in which they did not matter."
-#> [2] "The returns run from 30 Apr 2013 to 13 Dec 2026: 4,976 days, 710 to 711 per group."                                                                                                                                                
+#> [1] "A Kruskal-Wallis test asks whether the returns of the days of the week could all come from the same distribution: p = 0.14, so differences as large as these would turn up in about 14% of histories in which they did not matter."
+#> [2] "The returns run from 2 Jan 2023 to 31 Dec 2025: 1,095 days, 156 to 157 per group."                                                                                                                                                 
 #> [3] "With 7 days of the week to pick from, the best one looks good partly by luck, and a pattern of the past need not hold: the crypto market has changed a lot since 2013."                                                            
 #> 
 #> 

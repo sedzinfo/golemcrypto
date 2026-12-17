@@ -2,10 +2,7 @@
 
 Downloads the list of the active coins tracked by 'CoinMarketCap' and
 keeps it on disk for a day (see
-[`disk_cache()`](https://sedzinfo.github.io/golemcrypto/reference/disk_cache.md)).
-When the download fails, the kept list is used. Its `name_symbol` column
-holds the labels, such as "Bitcoin (BTC)", that pick coins in
-[`get_history()`](https://sedzinfo.github.io/golemcrypto/reference/get_history.md).
+[`get_disk_cache()`](https://sedzinfo.github.io/golemcrypto/reference/get_disk_cache.md)).
 
 ## Usage
 
@@ -15,15 +12,21 @@ get_coins()
 
 ## Value
 
-The
 [`crypto2::crypto_list()`](https://www.sebastianstoeckl.com/crypto2/dev/reference/crypto_list.html)
-data frame, with a `name_symbol` column.
+data frame, with a `name_symbol` column
+
+## Details
+
+When the download fails, the kept list is used. The `name_symbol` column
+of the result holds the labels, such as "Bitcoin (BTC)", that pick coins
+in
+[`get_history()`](https://sedzinfo.github.io/golemcrypto/reference/get_history.md).
 
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-coins <- get_coins()
-head(coins$name_symbol)
-} # }
+# the download needs an internet connection
+coins <- try(get_coins())
+if (!inherits(coins, "try-error")) head(coins$name_symbol)
+#> [1] "Bitcoin (BTC)"   "Litecoin (LTC)"  "Namecoin (NMC)"  "Terracoin (TRC)" "Peercoin (PPC)"  "Novacoin (NVC)" 
 ```

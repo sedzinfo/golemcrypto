@@ -1,8 +1,7 @@
 # Check a price history for missing days
 
-When 'CoinMarketCap' blocks the same request twice, crypto2 leaves its
-400 days out of the download, which shows as a gap in the dates of a
-coin.
+Checks whether a day is missing between the first and the last day of
+any coin.
 
 ## Usage
 
@@ -14,13 +13,19 @@ has_gaps(history)
 
 - history:
 
-  Price history from
+  price history from
   [`download_history()`](https://sedzinfo.github.io/golemcrypto/reference/download_history.md),
-  sorted by coin and date.
+  sorted by coin and date
 
 ## Value
 
 `TRUE` when a day is missing between the first and the last day of any
+coin
+
+## Details
+
+When 'CoinMarketCap' blocks the same request twice, crypto2 leaves its
+400 days out of the download, which shows as a gap in the dates of a
 coin.
 
 ## Examples

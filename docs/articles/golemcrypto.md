@@ -57,12 +57,12 @@ year ago by default. CoinMarketCap’s data starts on 29 April 2013:
 btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
 tail(btc[, c("timestamp", "open", "high", "low", "close", "volume")])
 #>       timestamp     open     high      low    close      volume
-#> 4972 2026-12-08 47403.43 48131.64 46182.97 47297.52 27815064233
-#> 4973 2026-12-09 47297.52 51023.45 46805.16 50420.13 38810752320
-#> 4974 2026-12-10 50420.13 50432.03 46658.89 46876.63 30962856740
 #> 4975 2026-12-11 46876.63 47395.78 45646.02 46930.44 25486876649
 #> 4976 2026-12-12 46930.44 48234.84 46915.12 47602.06 16254288523
 #> 4977 2026-12-13 47602.06 48661.10 47433.18 47585.77 15309304138
+#> 4978 2026-12-14 47585.77 47986.39 45074.22 45696.64 23520812036
+#> 4979 2026-12-15 45696.64 46050.72 43646.75 44234.40 35786480502
+#> 4980 2026-12-16 44234.40 45168.18 42477.92 43988.54 30463607148
 ```
 
 Each coin’s prices are kept on disk between R sessions. Later calls
@@ -110,79 +110,104 @@ and 70:
 plot_timeseries(history = btc, bollinger = TRUE, show_rsi = TRUE)
 ```
 
-[`bollinger_bands()`](https://sedzinfo.github.io/golemcrypto/reference/bollinger_bands.md)
-and [`rsi()`](https://sedzinfo.github.io/golemcrypto/reference/rsi.md)
+With the close P_t of day t and n days, the average is
+
+\mathrm{SMA}\_t = \frac{1}{n} \sum\_{i=0}^{n-1} P\_{t-i}
+
+and with k standard deviations (2 by default), the bands are
+
+\mathrm{upper}\_t = \mathrm{SMA}\_t + k \sigma_t, \quad
+\mathrm{lower}\_t = \mathrm{SMA}\_t - k \sigma_t, \quad \sigma_t =
+\sqrt{\frac{1}{n} \sum\_{i=0}^{n-1} \left( P\_{t-i} - \mathrm{SMA}\_t
+\right)^2}
+
+The RSI is 100 - 100 / (1 + \bar{u}\_t / \bar{d}\_t), where \bar{u}\_t
+and \bar{d}\_t are the averages of the daily rises and falls, smoothed
+as \bar{u}\_t = ((n - 1) \bar{u}\_{t-1} + u_t) / n with u_t = \max(P_t -
+P\_{t-1}, 0), and the same for \bar{d}\_t with the falls.
+
+[`compute_bollinger_bands()`](https://sedzinfo.github.io/golemcrypto/reference/compute_bollinger_bands.md)
+and
+[`compute_rsi()`](https://sedzinfo.github.io/golemcrypto/reference/compute_rsi.md)
 calculate them, for your own charts or tables:
 
 ``` r
 
 indicators <- data.frame(
   date = btc$timestamp, close = btc$close,
-  bollinger_bands(close = btc$close), rsi = rsi(close = btc$close)
+  compute_bollinger_bands(close = btc$close), rsi = compute_rsi(close = btc$close)
 )
 tail(indicators, 3)
 #>            date    close   middle    upper    lower      rsi
-#> 4975 2026-12-11 46930.44 54332.03 67428.49 41235.58 30.32178
-#> 4976 2026-12-12 47602.06 53654.04 66669.71 40638.37 32.25339
-#> 4977 2026-12-13 47585.77 52972.78 65759.28 40186.29 32.23005
+#> 4978 2026-12-14 45696.64 52270.23 65034.57 39505.88 29.55886
+#> 4979 2026-12-15 44234.40 51463.04 64115.68 38810.39 27.64872
+#> 4980 2026-12-16 43988.54 50637.73 62975.64 38299.81 27.32895
 ```
 
 ## Compare coins
 
 To compare several coins, download them together and pass them through
-[`normalize_prices()`](https://sedzinfo.github.io/golemcrypto/reference/normalize_prices.md).
+[`compute_normalized_prices()`](https://sedzinfo.github.io/golemcrypto/reference/compute_normalized_prices.md).
 It starts every coin at 100 on the first date on which all of them have
-data, so 150 means the price rose by half since that date:
+data, so 150 means the price rose by half since that date. With P\_{c,t}
+the close of coin c on day t and t_0 that first date:
+
+I\_{c,t} = 100 \cdot \frac{P\_{c,t}}{P\_{c,t_0}}
 
 ``` r
 
 history <- get_history(labels = c("Bitcoin (BTC)", "Ethereum (ETH)", "Solana (SOL)"))
-prices <- normalize_prices(history = history)
+prices <- compute_normalized_prices(history = history)
 tail(prices[, c("name_symbol", "timestamp", "close", "index")])
 #>       name_symbol  timestamp    close    index
-#> 1090 Solana (SOL) 2026-12-08 59.65034 46.06877
-#> 1091 Solana (SOL) 2026-12-09 62.38412 48.18010
-#> 1092 Solana (SOL) 2026-12-10 57.87916 44.70086
-#> 1093 Solana (SOL) 2026-12-11 57.27343 44.23305
-#> 1094 Solana (SOL) 2026-12-12 57.08926 44.09081
-#> 1095 Solana (SOL) 2026-12-13 57.47430 44.38818
+#> 1090 Solana (SOL) 2026-12-11 57.27343 46.51845
+#> 1091 Solana (SOL) 2026-12-12 57.08926 46.36887
+#> 1092 Solana (SOL) 2026-12-13 57.47430 46.68160
+#> 1093 Solana (SOL) 2026-12-14 55.79365 45.31655
+#> 1094 Solana (SOL) 2026-12-15 54.86845 44.56509
+#> 1095 Solana (SOL) 2026-12-16 54.15407 43.98486
 plot_compare(prices = prices)
 ```
 
 To see how the coins did against one of them, pass the normalized prices
 to
-[`relative_prices()`](https://sedzinfo.github.io/golemcrypto/reference/relative_prices.md)
+[`compute_relative_prices()`](https://sedzinfo.github.io/golemcrypto/reference/compute_relative_prices.md)
 with the `name_symbol` of that coin, the base. Each of the other lines
-is then its ratio to the base, 100 at the start: above 100 the coin did
-better than the base since then, below it worse, so Ethereum relative to
-Bitcoin is the ETH/BTC ratio. Tell
+is then its ratio to the base, R\_{c,t} = 100 \cdot I\_{c,t} / I\_{b,t},
+100 at the start: above 100 the coin did better than the base since
+then, below it worse, so Ethereum relative to Bitcoin is the ETH/BTC
+ratio. Tell
 [`plot_compare()`](https://sedzinfo.github.io/golemcrypto/reference/plot_compare.md)
 the base, for the title and a dashed line at 100:
 
 ``` r
 
 plot_compare(
-  prices = relative_prices(prices = prices, base = "Bitcoin (BTC)"),
+  prices = compute_relative_prices(prices = prices, base = "Bitcoin (BTC)"),
   base = "Bitcoin (BTC)"
 )
 ```
 
 ## Monthly returns
 
-[`monthly_returns()`](https://sedzinfo.github.io/golemcrypto/reference/monthly_returns.md)
+[`compute_monthly_returns()`](https://sedzinfo.github.io/golemcrypto/reference/compute_monthly_returns.md)
 turns a coin’s prices into a matrix of returns in percent, with a row
-per year and a column per month.
+per year and a column per month. With C_m the last close of month m, the
+return is
+
+r_m = 100 \cdot \left( \frac{C_m}{C\_{m-1}} - 1 \right)
+
 [`plot_returns_calendar()`](https://sedzinfo.github.io/golemcrypto/reference/plot_returns_calendar.md)
 draws it as a heatmap, from red for falls to green for rises:
 
 ``` r
 
-returns <- monthly_returns(history = btc)
+returns <- compute_monthly_returns(history = btc)
 tail(returns, 3)
 #>         Jan    Feb   Mar    Apr   May    Jun  Jul   Aug  Sep   Oct    Nov    Dec
 #> 2024   0.75  43.72 16.56 -15.00 11.30  -7.13 3.10 -8.74 7.39 10.87  37.36  -3.13
 #> 2025   9.61 -17.61 -2.16  14.12 11.07   2.39 8.05 -6.50 5.38 -3.95 -17.49  -3.19
-#> 2026 -10.16 -14.79  1.85  11.83 -3.57 -20.41 7.27 25.05 6.37 -7.32 -23.12 -20.07
+#> 2026 -10.16 -14.79  1.85  11.83 -3.57 -20.41 7.27 25.05 6.37 -7.32 -23.12 -26.11
 plot_returns_calendar(calendar = returns, label = "Bitcoin (BTC)")
 ```
 

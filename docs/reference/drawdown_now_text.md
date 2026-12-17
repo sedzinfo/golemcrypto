@@ -1,6 +1,7 @@
-# The current fall in words
+# Write the current fall in words
 
-The current fall in words
+Builds the sentences about the current fall of a coin from its all-time
+high.
 
 ## Usage
 
@@ -12,24 +13,30 @@ drawdown_now_text(analysis)
 
 - analysis:
 
-  The result of
-  [`drawdown_analysis()`](https://sedzinfo.github.io/golemcrypto/reference/drawdown_analysis.md).
+  result of
+  [`compute_drawdown_analysis()`](https://sedzinfo.github.io/golemcrypto/reference/compute_drawdown_analysis.md)
 
 ## Value
 
-A list with a `headline` and `points`.
+list with a `headline` and `points`
 
 ## Examples
 
 ``` r
-btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
-golemcrypto:::drawdown_now_text(analysis = drawdown_analysis(history = btc))
+# a coin of 3 years, with random daily returns
+set.seed(1)
+history <- data.frame(
+  name_symbol = "Alpha (A)",
+  timestamp = as.Date("2023-01-01") + 0:1095,
+  close = 100 * exp(cumsum(stats::rnorm(1096, sd = 0.03)))
+)
+golemcrypto:::drawdown_now_text(analysis = compute_drawdown_analysis(history = history))
 #> $headline
-#> [1] "Now: −61.9% from the all-time high, in its 4th deepest fall"
+#> [1] "Now: −65.1% from the all-time high, in its deepest fall ever"
 #> 
 #> $points
-#> [1] "The all-time high: $124,753 on 6 Oct 2025, 433 days ago. The lowest close since: $43,018 on 5 Dec 2026, −65.5%."                                                                                                    
-#> [2] "Back to the high takes a rise of +162.2% from the last close of $47,586."                                                                                                                                           
-#> [3] "Earlier falls as deep as −65.5% or deeper: 3. They got back to their high 847 to 1,127 days (median 1,080) after the peak, and 469 to 721 days (median 716) after the trough. This fall has lasted 433 days so far."
+#> [1] "The all-time high: $182.55 on 22 Dec 2023, 740 days ago. The lowest close since: $55.41 on 15 Oct 2025, −69.6%."
+#> [2] "Back to the high takes a rise of +186.8% from the last close of $63.65."                                        
+#> [3] "No earlier fall went as deep as −69.6%."                                                                        
 #> 
 ```

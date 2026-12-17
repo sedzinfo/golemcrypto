@@ -18,36 +18,36 @@ run_app(
 
 - api_key:
 
-  A 'CoinMarketCap' API key, needed for the market listings. By default
-  it is read from the `COINMARKETCAP_APIKEY` environment variable, which
-  can be set in `.Renviron`.
+  'CoinMarketCap' API key, needed for the market listings: by default it
+  is read from the `COINMARKETCAP_APIKEY` environment variable, which
+  can be set in `.Renviron`
 
 - analytics:
 
   `TRUE` to add Google Analytics, through the cookie banner shared with
   the sites of sedzinfo.github.io, which loads it only after the visitor
-  accepts. Meant for the public deployment (see `app.R`); off by
-  default, so that running the app yourself sends nothing.
+  accepts; meant for the public deployment (see `app.R`), off by
+  default, so that running the app yourself sends nothing
 
 - keep_alive:
 
   `TRUE` (the default) to ping the server every 15 seconds while the
-  page is open, so that proxies do not close idle connections. `FALSE`
+  page is open, so that proxies do not close idle connections; `FALSE`
   lets the app go to sleep when nobody uses it, as `app.R` does on
   shinyapps.io, where an app that stays awake uses up the active hours
-  of the plan.
+  of the plan
 
 - ...:
 
-  Further arguments passed to
+  further arguments passed to
   [`shiny::shinyApp()`](https://rdrr.io/pkg/shiny/man/shinyApp.html),
-  for example `options = list(port = 8080)`.
+  for example `options = list(port = 8080)`
 
 ## Value
 
-A [`shiny::shinyApp()`](https://rdrr.io/pkg/shiny/man/shinyApp.html)
-object. Printing it, or calling `run_app()` at the console, opens the
-app in the browser.
+[`shiny::shinyApp()`](https://rdrr.io/pkg/shiny/man/shinyApp.html)
+object, which opens the app in the browser when printed, or when
+`run_app()` is called at the console
 
 ## Details
 

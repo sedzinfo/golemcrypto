@@ -1,4 +1,4 @@
-# The text of the About tab
+# Read the text of the About tab
 
 Reads `inst/app/about.md` and fills in how often the data are downloaded
 again, so that the text follows `refresh_minutes`, `history_minutes` and
@@ -12,7 +12,7 @@ about_text()
 
 ## Value
 
-The Markdown text, as one string.
+Markdown text, as one string
 
 ## Examples
 

@@ -23,24 +23,43 @@ btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
 
 ## Volatility
 
-[`volatility_analysis()`](https://sedzinfo.github.io/golemcrypto/reference/volatility_analysis.md)
+[`compute_volatility_analysis()`](https://sedzinfo.github.io/golemcrypto/reference/compute_volatility_analysis.md)
 asks whether the volatility of the last 30 days, and the move of the
 last 2 days, are normal for the coin. It compares them with the coin’s
 history and with a GARCH(1,1) model, and forecasts the next 7 days. It
 needs more than a year of history.
 
+With the close c_t of day t, it works on the log returns r_t = \ln(c_t /
+c\_{t-1}). The volatility of a period of m days, annualized with 365
+days, is
+
+\sigma\_{month} = s_m \sqrt{365}
+
+where s_m is the standard deviation of its m daily returns, and it is
+compared with the year before by the ratio of variances F = s_m^2 /
+s\_{year}^2. The GARCH(1,1) model gives each day a variance that follows
+the day before:
+
+\sigma_t^2 = \omega + \alpha e\_{t-1}^2 + \beta \sigma\_{t-1}^2
+
+where e_t is the return of day t minus its mean, and the model is fitted
+with Student-t errors. The forecast of the next days, and the value at
+risk, come from the same variance. The help page of
+[`compute_volatility_analysis()`](https://sedzinfo.github.io/golemcrypto/reference/compute_volatility_analysis.md)
+has the details.
+
 ``` r
 
-analysis <- volatility_analysis(history = btc)
+analysis <- compute_volatility_analysis(history = btc)
 volatility_text(analysis = analysis)$month
 #> $headline
 #> [1] "Volatility of the last 30 days: elevated"
 #> 
 #> $points
-#> [1] "86.7% a year, against 44.2% in the year before and a median of 55.7% for all 30-day periods since 2013: the 83rd percentile."               
-#> [2] "Its variance is 3.8 times that of the year before, significant in both tests: the whole month was rougher."                                 
+#> [1] "84.7% a year, against 44.6% in the year before and a median of 55.7% for all 30-day periods since 2013: the 81st percentile."               
+#> [2] "Its variance is 3.6 times that of the year before, significant in both tests: the whole month was rougher."                                 
 #> [3] "The largest day, 4 Dec (−14.03%), was 6.5 standard deviations of the year before: rare, as days that large come about once every 4.2 years."
-#> [4] "The return of the 30 days, −36.6%, is in the 1st percentile of all 30-day periods: one of the most extreme months."
+#> [4] "The return of the 30 days, −32.2%, is in the 3rd percentile of all 30-day periods: one of the most extreme months."
 ```
 
 [`volatility_text()`](https://sedzinfo.github.io/golemcrypto/reference/volatility_text.md)
@@ -52,13 +71,13 @@ as the forecast ranges of the next closes:
 
 analysis$forecast$days
 #>         date    sigma      low   low_50   median  high_50     high
-#> 1 2026-12-12 5.508010 42440.97 45826.26 46948.73 48098.70 51935.27
-#> 2 2026-12-13 5.510384 40657.47 45247.43 46942.99 48746.45 54164.78
-#> 3 2026-12-14 5.512741 39375.09 44825.68 46963.29 49233.03 55976.72
-#> 4 2026-12-15 5.515080 38339.74 44473.67 47022.60 49685.76 57620.78
-#> 5 2026-12-16 5.517402 37401.22 44196.61 47019.77 50073.29 58962.39
-#> 6 2026-12-17 5.519707 36512.59 43916.29 47031.99 50427.44 60331.67
-#> 7 2026-12-18 5.521994 35821.86 43686.84 47067.20 50698.58 61521.04
+#> 1 2026-12-17 4.662256 40406.25 43115.45 44005.24 44913.39 47924.79
+#> 2 2026-12-18 4.670915 39039.09 42661.52 44003.25 45409.34 49654.68
+#> 3 2026-12-19 4.679490 37886.01 42302.34 44021.88 45828.94 51091.08
+#> 4 2026-12-20 4.687982 37036.97 42047.39 44063.03 46156.48 52371.47
+#> 5 2026-12-21 4.696392 36266.60 41801.49 44077.62 46471.01 53561.47
+#> 6 2026-12-22 4.704722 35664.78 41588.44 44095.30 46743.84 54444.16
+#> 7 2026-12-23 4.712971 35001.56 41385.21 44101.05 46984.97 55511.76
 ```
 
 [`plot_volatility()`](https://sedzinfo.github.io/golemcrypto/reference/plot_volatility.md)
@@ -86,17 +105,17 @@ plot_forecast(analysis = analysis)
 ```
 
 The arguments of
-[`volatility_analysis()`](https://sedzinfo.github.io/golemcrypto/reference/volatility_analysis.md)
+[`compute_volatility_analysis()`](https://sedzinfo.github.io/golemcrypto/reference/compute_volatility_analysis.md)
 change the periods. For example, `month_days = 7` and `recent_days = 1`
 ask about the last week and the last day:
 
 ``` r
 
-week <- volatility_analysis(history = btc, month_days = 7, recent_days = 1)
+week <- compute_volatility_analysis(history = btc, month_days = 7, recent_days = 1)
 volatility_text(analysis = week)$month$headline
-#> [1] "Volatility of the last 7 days: high"
+#> [1] "Volatility of the last 7 days: elevated"
 volatility_text(analysis = week)$recent$headline
-#> [1] "Last day, 11 Dec: +0.1%, a normal rise"
+#> [1] "Last day, 16 Dec: −0.6%, a normal fall"
 ```
 
 [`plot_volatility()`](https://sedzinfo.github.io/golemcrypto/reference/plot_volatility.md)
@@ -104,37 +123,42 @@ takes `days` for the days of the middle panel and `context_days` for the
 closes before the forecast, which
 [`plot_forecast()`](https://sedzinfo.github.io/golemcrypto/reference/plot_forecast.md)
 takes too. The length and the probability of the forecast are set in
-[`volatility_analysis()`](https://sedzinfo.github.io/golemcrypto/reference/volatility_analysis.md),
+[`compute_volatility_analysis()`](https://sedzinfo.github.io/golemcrypto/reference/compute_volatility_analysis.md),
 with `forecast_days` and `level`. For example, the next 14 days with 90%
 ranges, after the last 60 closes:
 
 ``` r
 
-two_weeks <- volatility_analysis(history = btc, forecast_days = 14, level = 0.9)
+two_weeks <- compute_volatility_analysis(history = btc, forecast_days = 14, level = 0.9)
 plot_forecast(analysis = two_weeks, context_days = 60)
 ```
 
 ## Drawdowns
 
-[`drawdown_analysis()`](https://sedzinfo.github.io/golemcrypto/reference/drawdown_analysis.md)
+[`compute_drawdown_analysis()`](https://sedzinfo.github.io/golemcrypto/reference/compute_drawdown_analysis.md)
 measures how far the coin is below its all-time high, and lists its
 earlier falls of 20% or more with how long they took to recover:
 
 ``` r
 
-falls <- drawdown_analysis(history = btc)
+falls <- compute_drawdown_analysis(history = btc)
 drawdown_text(analysis = falls)$now
 #> $headline
-#> [1] "Now: −62.4% from the all-time high, in its 4th deepest fall"
+#> [1] "Now: −64.7% from the all-time high, in its 4th deepest fall"
 #> 
 #> $points
-#> [1] "The all-time high: $124,753 on 6 Oct 2025, 431 days ago. The lowest close since: $43,018 on 5 Dec 2026, −65.5%."                                                                                                    
-#> [2] "Back to the high takes a rise of +165.8% from the last close of $46,930."                                                                                                                                           
-#> [3] "Earlier falls as deep as −65.5% or deeper: 3. They got back to their high 847 to 1,127 days (median 1,080) after the peak, and 469 to 721 days (median 716) after the trough. This fall has lasted 431 days so far."
+#> [1] "The all-time high: $124,753 on 6 Oct 2025, 436 days ago. The lowest close since: $43,018 on 5 Dec 2026, −65.5%."                                                                                                    
+#> [2] "Back to the high takes a rise of +183.6% from the last close of $43,989."                                                                                                                                           
+#> [3] "Earlier falls as deep as −65.5% or deeper: 3. They got back to their high 847 to 1,127 days (median 1,080) after the peak, and 469 to 721 days (median 716) after the trough. This fall has lasted 436 days so far."
 ```
 
 The falls are in `falls$episodes`, the deepest first. A fall that has
-not got back to its high yet is marked `ongoing`:
+not gotten back to its high yet is marked `ongoing`. With the close P_t
+of day t and the highest close up to that day H_t, the drawdown is
+
+D_t = \left( \frac{P_t}{H_t} - 1 \right) \times 100
+
+and the depth of a fall is the same ratio at its trough:
 
 ``` r
 
@@ -144,7 +168,7 @@ head(falls$episodes[, columns])
 #> 1 2013-12-04  2015-01-14 -84.52852    2017-01-04       1127   FALSE
 #> 2 2017-12-16  2018-12-15 -83.39901    2020-11-30       1080   FALSE
 #> 3 2021-11-08  2022-11-21 -76.63456    2024-03-04        847   FALSE
-#> 4 2025-10-06  2026-12-05 -65.51706          <NA>        431    TRUE
+#> 4 2025-10-06  2026-12-05 -65.51706          <NA>        436    TRUE
 #> 5 2021-04-13  2021-07-20 -53.06185    2021-10-19        189   FALSE
 #> 6 2013-04-29  2013-07-05 -52.65601    2013-10-15        169   FALSE
 ```
@@ -168,11 +192,11 @@ drawdown_table(analysis = falls)
 ```
 
 To list smaller falls as well, lower `min_depth`, for example
-`drawdown_analysis(history = btc, min_depth = 10)`.
+`compute_drawdown_analysis(history = btc, min_depth = 10)`.
 
 ## Seasonality
 
-[`seasonality_analysis()`](https://sedzinfo.github.io/golemcrypto/reference/seasonality_analysis.md)
+[`compute_seasonality_analysis()`](https://sedzinfo.github.io/golemcrypto/reference/compute_seasonality_analysis.md)
 asks whether some periods bring better returns than others. The period
 is one of:
 
@@ -189,11 +213,20 @@ or a calendar effect of the stock market, its returns against the rest:
   2 of January;
 - `"half"`, Sell in May: May to October against November to April.
 
-A Kruskal-Wallis test then asks whether the differences could be chance.
+The return of a period is r_k = (C_k / C\_{k-1} - 1) \times 100, with
+C_k the last close of period k. A Kruskal-Wallis test then asks whether
+the differences could be chance. With k groups, N returns in all, and
+R_g the sum of the ranks of the n_g returns of group g, its statistic,
+before the correction for ties, is
+
+H = \frac{12}{N (N + 1)} \sum\_{g=1}^{k} \frac{R_g^2}{n_g} - 3 (N + 1)
+
+and its p-value comes from a chi-squared distribution with k - 1 degrees
+of freedom.
 
 ``` r
 
-months <- seasonality_analysis(history = btc, period = "month")
+months <- compute_seasonality_analysis(history = btc, period = "month")
 text <- seasonality_text(analysis = months)
 text$groups$headline
 #> [1] "Best month: November, mean +37.2%; worst: September, −2.5%"
@@ -226,7 +259,7 @@ The other periods work the same way, for example the days of the week:
 
 ``` r
 
-plot_seasonality(analysis = seasonality_analysis(history = btc, period = "day"))
+plot_seasonality(analysis = compute_seasonality_analysis(history = btc, period = "day"))
 ```
 
 and the calendar effects, for example the turn of the month, whose two
@@ -234,11 +267,11 @@ groups are the days of the turn and the rest of the month:
 
 ``` r
 
-turn <- seasonality_analysis(history = btc, period = "turn")
+turn <- compute_seasonality_analysis(history = btc, period = "turn")
 seasonality_text(analysis = turn)$groups$headline
-#> [1] "Turn of the month: mean +0.26% a day; rest of the month: +0.18%"
+#> [1] "Turn of the month: mean +0.26% a day; rest of the month: +0.17%"
 seasonality_text(analysis = turn)$chance$headline
-#> [1] "The differences between the turn of the month and the rest of the month could well be chance (p = 0.18)"
+#> [1] "The differences between the turn of the month and the rest of the month could well be chance (p = 0.17)"
 ```
 
 ## Dark mode and saving

@@ -1,6 +1,7 @@
-# How rare a volume is, in words
+# Describe how rare a volume is
 
-How rare a volume is, in words
+Describes a volume in words, by how often a volume that far from usual
+comes.
 
 ## Usage
 
@@ -12,13 +13,13 @@ volume_verdict(one_in_days)
 
 - one_in_days:
 
-  A volume this far from usual comes about once in so many days.
+  a volume this far from usual comes about once in so many days
 
 ## Value
 
 "normal", "unusual", "rare" or "very rare", with the thresholds of
 [`move_verdict()`](https://sedzinfo.github.io/golemcrypto/reference/move_verdict.md),
-or `NA`.
+or `NA`
 
 ## Examples
 

@@ -1,5 +1,36 @@
 # Changelog
 
+## golemcrypto (development version)
+
+### Breaking changes
+
+- Exported functions were renamed to follow the naming rules, and the
+  old names are gone:
+  - `normalize_prices()` -\>
+    [`compute_normalized_prices()`](https://sedzinfo.github.io/golemcrypto/reference/compute_normalized_prices.md)
+  - `relative_prices()` -\>
+    [`compute_relative_prices()`](https://sedzinfo.github.io/golemcrypto/reference/compute_relative_prices.md)
+  - `monthly_returns()` -\>
+    [`compute_monthly_returns()`](https://sedzinfo.github.io/golemcrypto/reference/compute_monthly_returns.md)
+  - `moving_average()` -\>
+    [`compute_moving_average()`](https://sedzinfo.github.io/golemcrypto/reference/compute_moving_average.md)
+  - `bollinger_bands()` -\>
+    [`compute_bollinger_bands()`](https://sedzinfo.github.io/golemcrypto/reference/compute_bollinger_bands.md)
+  - `rsi()` -\>
+    [`compute_rsi()`](https://sedzinfo.github.io/golemcrypto/reference/compute_rsi.md)
+  - `drawdown()` -\>
+    [`compute_drawdown()`](https://sedzinfo.github.io/golemcrypto/reference/compute_drawdown.md)
+  - `drawdown_episodes()` -\>
+    [`compute_drawdown_episodes()`](https://sedzinfo.github.io/golemcrypto/reference/compute_drawdown_episodes.md)
+  - `drawdown_analysis()` -\>
+    [`compute_drawdown_analysis()`](https://sedzinfo.github.io/golemcrypto/reference/compute_drawdown_analysis.md)
+  - `seasonal_returns()` -\>
+    [`compute_seasonal_returns()`](https://sedzinfo.github.io/golemcrypto/reference/compute_seasonal_returns.md)
+  - `seasonality_analysis()` -\>
+    [`compute_seasonality_analysis()`](https://sedzinfo.github.io/golemcrypto/reference/compute_seasonality_analysis.md)
+  - `volatility_analysis()` -\>
+    [`compute_volatility_analysis()`](https://sedzinfo.github.io/golemcrypto/reference/compute_volatility_analysis.md)
+
 ## golemcrypto 0.1.0
 
 ### Breaking changes
@@ -39,9 +70,7 @@
     could be chance, with a Kruskal-Wallis test. A chart shows the mean
     and median return of each group and the share of its returns that
     were gains, and a table lists the groups. Only complete periods
-    count.
-    [`seasonal_returns()`](https://sedzinfo.github.io/golemcrypto/reference/seasonal_returns.md),
-    [`seasonality_analysis()`](https://sedzinfo.github.io/golemcrypto/reference/seasonality_analysis.md),
+    count. `seasonal_returns()`, `seasonality_analysis()`,
     [`seasonality_text()`](https://sedzinfo.github.io/golemcrypto/reference/seasonality_text.md),
     [`plot_seasonality()`](https://sedzinfo.github.io/golemcrypto/reference/plot_seasonality.md)
     and
@@ -53,9 +82,7 @@
     chart shows the close on a log scale and the distance from the high,
     with each fall of 10%, 20%, 30%, 40% or 50% or more shaded and
     numbered, and a table lists those falls with their peak, trough,
-    depth and days.
-    [`drawdown_episodes()`](https://sedzinfo.github.io/golemcrypto/reference/drawdown_episodes.md),
-    [`drawdown_analysis()`](https://sedzinfo.github.io/golemcrypto/reference/drawdown_analysis.md),
+    depth and days. `drawdown_episodes()`, `drawdown_analysis()`,
     [`drawdown_text()`](https://sedzinfo.github.io/golemcrypto/reference/drawdown_text.md),
     [`plot_drawdowns()`](https://sedzinfo.github.io/golemcrypto/reference/plot_drawdowns.md)
     and
@@ -76,7 +103,7 @@
     the chart measure the volatility over 7, 14, 60 or 90 days instead
     of 30, and the recent move over 1, 3 or 7 days instead of 2; the
     volume is still compared with the 30 days before.
-    [`volatility_analysis()`](https://sedzinfo.github.io/golemcrypto/reference/volatility_analysis.md),
+    `volatility_analysis()`,
     [`volatility_text()`](https://sedzinfo.github.io/golemcrypto/reference/volatility_text.md)
     and
     [`plot_volatility()`](https://sedzinfo.github.io/golemcrypto/reference/plot_volatility.md)
@@ -90,10 +117,7 @@
   when a log scale helps.
 - The Timeseries chart shows the 50- and 200-day moving averages, and a
   drawdown chart of how far the price is below its all-time high.
-  [`moving_average()`](https://sedzinfo.github.io/golemcrypto/reference/moving_average.md)
-  and
-  [`drawdown()`](https://sedzinfo.github.io/golemcrypto/reference/drawdown.md)
-  compute them, and
+  `moving_average()` and `drawdown()` compute them, and
   [`plot_timeseries()`](https://sedzinfo.github.io/golemcrypto/reference/plot_timeseries.md)
   gained the `averages` and `show_drawdown` arguments. Its vertical axes
   follow the days in view, so the candles of a zoomed-in week fill the
@@ -114,8 +138,7 @@
   [`get_coins()`](https://sedzinfo.github.io/golemcrypto/reference/get_coins.md),
   [`get_history()`](https://sedzinfo.github.io/golemcrypto/reference/get_history.md),
   [`get_listings()`](https://sedzinfo.github.io/golemcrypto/reference/get_listings.md),
-  [`normalize_prices()`](https://sedzinfo.github.io/golemcrypto/reference/normalize_prices.md),
-  [`monthly_returns()`](https://sedzinfo.github.io/golemcrypto/reference/monthly_returns.md),
+  `normalize_prices()`, `monthly_returns()`,
   [`plot_timeseries()`](https://sedzinfo.github.io/golemcrypto/reference/plot_timeseries.md),
   [`plot_compare()`](https://sedzinfo.github.io/golemcrypto/reference/plot_compare.md),
   [`plot_returns_calendar()`](https://sedzinfo.github.io/golemcrypto/reference/plot_returns_calendar.md),
@@ -138,22 +161,20 @@
   [`shiny::shinyApp()`](https://rdrr.io/pkg/shiny/man/shinyApp.html),
   for example `run_app(options = list(port = 8080))`.
 - **Timeseries** can add the 20-day Bollinger bands and a panel of the
-  14-day RSI, from two boxes above the chart.
-  [`bollinger_bands()`](https://sedzinfo.github.io/golemcrypto/reference/bollinger_bands.md),
-  [`rsi()`](https://sedzinfo.github.io/golemcrypto/reference/rsi.md) and
-  `plot_timeseries(bollinger = , show_rsi = )` do the same from R.
+  14-day RSI, from two boxes above the chart. `bollinger_bands()`,
+  `rsi()` and `plot_timeseries(bollinger = , show_rsi = )` do the same
+  from R.
 - **Compare** can show the coins relative to one of them, picked under
   “Relative to”: the ratio of their lines, so a line that rises beat the
   base, and Ethereum relative to Bitcoin is the ETH/BTC ratio.
-  [`relative_prices()`](https://sedzinfo.github.io/golemcrypto/reference/relative_prices.md)
-  does the same from R, and `plot_compare(base = )` draws it.
+  `relative_prices()` does the same from R, and `plot_compare(base = )`
+  draws it.
 - **Seasonality** also tests three calendar effects of the stock market
   against the rest: the turn of the month (the last day of a month and
   the first 3 of the next), the Santa rally (the last 5 days of December
   and the first 2 of January) and Sell in May (May to October against
-  November to April).
-  [`effect_days()`](https://sedzinfo.github.io/golemcrypto/reference/effect_days.md)
-  puts the days in or out of an effect.
+  November to April). `effect_days()` puts the days in or out of an
+  effect.
 
 ### Bug fixes and smaller changes
 

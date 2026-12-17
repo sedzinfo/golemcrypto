@@ -1,8 +1,8 @@
 # Run code with a fixed random seed
 
-The random numbers repeat from one run to the next, and the random state
-of the R session is put back afterwards, so the code does not change the
-random numbers of the user.
+Runs code with a fixed random seed and puts the random state of the R
+session back afterwards, so the code does not change the random numbers
+of the user.
 
 ## Usage
 
@@ -14,15 +14,19 @@ with_seed(seed, code)
 
 - seed:
 
-  An integer for [`set.seed()`](https://rdrr.io/r/base/Random.html).
+  integer for [`set.seed()`](https://rdrr.io/r/base/Random.html)
 
 - code:
 
-  The code to run.
+  the code to run
 
 ## Value
 
-The value of `code`.
+the value of `code`
+
+## Details
+
+The random numbers repeat from one run to the next.
 
 ## Examples
 

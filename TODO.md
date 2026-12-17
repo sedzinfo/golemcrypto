@@ -2,12 +2,11 @@
 
 ## Help pages
 
-- **Size of the site**: `docs/` is 94 MB. `reference/plot_timeseries.html` is 18.4 MB, with
-  three plotly charts of the full BTC history, and `search.json` is 22 MB, most of it that page.
-  Slow on phones. The examples of `plot_timeseries()` now use a short made-up history, so the
-  next rebuild of the site makes the page much smaller; check it then. Further ways to shrink
-  it: drop plotly's `attrs` (a copy of the data) after `plotly_build()`, round the prices, and
-  use `hovertemplate` in place of `text`.
+- **Size of the site**: the rebuild of 2026-12-17 brought `docs/` from 94 MB to 39 MB:
+  `reference/plot_timeseries.html` from 18.4 MB to 1.1 MB, and `search.json` from 22 MB to 2.4 MB.
+  The largest page is now `articles/golemcrypto.html`, 5.5 MB. Further ways to shrink it: drop
+  plotly's `attrs` (a copy of the data) after `plotly_build()`, round the prices, and use
+  `hovertemplate` in place of `text`.
 - **British text shared with golemmarkets and golemstockindices**: "has not got back" in
   `drawdown_text()` (R/fct_drawdown.R) and "rise towards it" in `volatility_text()`
   (R/fct_volatility.R). American: "has not gotten back" and "rise toward it". golemmarkets
@@ -27,15 +26,6 @@
     `format_number()`.
   Kept on purpose: `fetch_listings()`, `download_history()`, `has_gaps()` and `keep_history()`
   start with a verb that says what they do, and `with_seed()` follows the idiom of withr.
-- **Site shows the old names**: `docs/` (pkgdown) still has the old function names until its next
-  build, and the build leaves the old reference pages behind. Delete them or not, your call:
-  `docs/reference/<old>.html` for bollinger_bands, button_colors, change_color, coin_history,
-  coin_label, disk_cache, drawdown, drawdown_analysis, drawdown_csv, drawdown_episodes,
-  effect_days, file_stem, garch_fit, garch_forecast, garch_risk, garch_variance, iso_week,
-  key_info, kupiec_test, listings_problem, minutes_since, monthly_returns, moving_average,
-  normalize_prices, period_bounds, relative_prices, rolling_sum, rsi, seasonal_returns,
-  seasonality_analysis, seasonality_csv, shift, t_quantile, tail_probability, text_color,
-  use_api_key, volatility_analysis, volatility_csv, volume_ratio.
 - **Examples that use the API**: the example of `get_listings()` runs without `try()` and uses one
   credit when `COINMARKETCAP_APIKEY` is set (R CMD check does not see the key). Wrap it in
   `if (interactive())` if you do not want that.

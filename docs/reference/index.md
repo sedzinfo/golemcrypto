@@ -16,58 +16,58 @@
 
 ## Calculations
 
-- [`normalize_prices()`](https://sedzinfo.github.io/golemcrypto/reference/normalize_prices.md)
+- [`compute_normalized_prices()`](https://sedzinfo.github.io/golemcrypto/reference/compute_normalized_prices.md)
   : Normalize close prices to 100
-- [`relative_prices()`](https://sedzinfo.github.io/golemcrypto/reference/relative_prices.md)
-  : Normalized prices relative to one of the coins
-- [`monthly_returns()`](https://sedzinfo.github.io/golemcrypto/reference/monthly_returns.md)
-  : Monthly returns of a coin
-- [`moving_average()`](https://sedzinfo.github.io/golemcrypto/reference/moving_average.md)
-  : Moving average of prices
-- [`bollinger_bands()`](https://sedzinfo.github.io/golemcrypto/reference/bollinger_bands.md)
-  : Bollinger bands of prices
-- [`rsi()`](https://sedzinfo.github.io/golemcrypto/reference/rsi.md) :
-  Relative strength index of prices
-- [`drawdown()`](https://sedzinfo.github.io/golemcrypto/reference/drawdown.md)
-  : Drawdown of prices
-- [`drawdown_episodes()`](https://sedzinfo.github.io/golemcrypto/reference/drawdown_episodes.md)
-  : Falls of the price from its all-time high
-- [`drawdown_analysis()`](https://sedzinfo.github.io/golemcrypto/reference/drawdown_analysis.md)
-  : Drawdown analysis of a coin
+- [`compute_relative_prices()`](https://sedzinfo.github.io/golemcrypto/reference/compute_relative_prices.md)
+  : Compute normalized prices relative to one of the coins
+- [`compute_monthly_returns()`](https://sedzinfo.github.io/golemcrypto/reference/compute_monthly_returns.md)
+  : Compute monthly returns of a coin
+- [`compute_moving_average()`](https://sedzinfo.github.io/golemcrypto/reference/compute_moving_average.md)
+  : Compute the moving average of prices
+- [`compute_bollinger_bands()`](https://sedzinfo.github.io/golemcrypto/reference/compute_bollinger_bands.md)
+  : Compute Bollinger bands of prices
+- [`compute_rsi()`](https://sedzinfo.github.io/golemcrypto/reference/compute_rsi.md)
+  : Compute the relative strength index of prices
+- [`compute_drawdown()`](https://sedzinfo.github.io/golemcrypto/reference/compute_drawdown.md)
+  : Compute the drawdown of prices
+- [`compute_drawdown_episodes()`](https://sedzinfo.github.io/golemcrypto/reference/compute_drawdown_episodes.md)
+  : Split a price history into falls
+- [`compute_drawdown_analysis()`](https://sedzinfo.github.io/golemcrypto/reference/compute_drawdown_analysis.md)
+  : Analyze the drawdowns of a coin
 - [`drawdown_text()`](https://sedzinfo.github.io/golemcrypto/reference/drawdown_text.md)
-  : The drawdown analysis in words
-- [`volatility_analysis()`](https://sedzinfo.github.io/golemcrypto/reference/volatility_analysis.md)
-  : Volatility analysis of a coin
+  : Write the drawdown analysis in words
+- [`compute_volatility_analysis()`](https://sedzinfo.github.io/golemcrypto/reference/compute_volatility_analysis.md)
+  : Analyze the volatility of a coin
 - [`volatility_text()`](https://sedzinfo.github.io/golemcrypto/reference/volatility_text.md)
-  : The volatility analysis in words
-- [`seasonal_returns()`](https://sedzinfo.github.io/golemcrypto/reference/seasonal_returns.md)
-  : The return of each complete period of a coin
-- [`seasonality_analysis()`](https://sedzinfo.github.io/golemcrypto/reference/seasonality_analysis.md)
-  : Seasonality analysis of a coin
+  : Describe a volatility analysis in words
+- [`compute_seasonal_returns()`](https://sedzinfo.github.io/golemcrypto/reference/compute_seasonal_returns.md)
+  : Compute the returns of the periods of a coin
+- [`compute_seasonality_analysis()`](https://sedzinfo.github.io/golemcrypto/reference/compute_seasonality_analysis.md)
+  : Analyze the seasonality of a coin
 - [`seasonality_text()`](https://sedzinfo.github.io/golemcrypto/reference/seasonality_text.md)
-  : The seasonality analysis in words
+  : Write the seasonality analysis in words
 
 ## Charts and tables
 
 - [`plot_timeseries()`](https://sedzinfo.github.io/golemcrypto/reference/plot_timeseries.md)
-  : Candlestick chart of a coin's prices
+  : Plot the candlestick chart of a coin
 - [`plot_compare()`](https://sedzinfo.github.io/golemcrypto/reference/plot_compare.md)
-  : Line chart of normalized close prices
+  : Plot normalized close prices
 - [`plot_returns_calendar()`](https://sedzinfo.github.io/golemcrypto/reference/plot_returns_calendar.md)
-  : Heatmap of monthly returns by year
+  : Plot the heat map of monthly returns by year
 - [`plot_volatility()`](https://sedzinfo.github.io/golemcrypto/reference/plot_volatility.md)
-  : Volatility chart of a coin
+  : Plot the volatility of a coin
 - [`plot_forecast()`](https://sedzinfo.github.io/golemcrypto/reference/plot_forecast.md)
-  : Forecast chart of a coin
+  : Plot the forecast of a coin
 - [`plot_drawdowns()`](https://sedzinfo.github.io/golemcrypto/reference/plot_drawdowns.md)
-  : Drawdown chart of a coin
+  : Plot the falls of a coin from its high
 - [`plot_seasonality()`](https://sedzinfo.github.io/golemcrypto/reference/plot_seasonality.md)
-  : Seasonality chart of a coin
+  : Plot the seasonality of a coin
 - [`plot_treemap()`](https://sedzinfo.github.io/golemcrypto/reference/plot_treemap.md)
-  : Treemap of the top 100 coins
+  : Plot the treemap of the top 100 coins
 - [`listings_table()`](https://sedzinfo.github.io/golemcrypto/reference/listings_table.md)
-  : Table of the market listings
+  : Tabulate the market listings
 - [`drawdown_table()`](https://sedzinfo.github.io/golemcrypto/reference/drawdown_table.md)
-  : Table of the falls of a coin
+  : Tabulate the falls of a coin
 - [`seasonality_table()`](https://sedzinfo.github.io/golemcrypto/reference/seasonality_table.md)
-  : Table of the seasonality of a coin
+  : Tabulate the seasonality of a coin

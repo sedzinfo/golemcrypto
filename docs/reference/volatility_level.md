@@ -1,6 +1,7 @@
-# Volatility level from its percentile
+# Name the volatility level from its percentile
 
-Volatility level from its percentile
+Names a volatility by where it falls among the coin's past periods of
+the same length.
 
 ## Usage
 
@@ -12,13 +13,13 @@ volatility_level(percentile)
 
 - percentile:
 
-  Where the volatility falls among all the coin's past periods of the
-  same length, from 0 to 100.
+  where the volatility falls among all the coin's past periods of the
+  same length, from 0 to 100
 
 ## Value
 
 "normal" below the 60th percentile, "elevated" to the 85th, "high" to
-the 95th and "extreme" above it.
+the 95th and "extreme" above it
 
 ## Examples
 

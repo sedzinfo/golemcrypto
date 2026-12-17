@@ -1,7 +1,7 @@
-# One card of a summary in words
+# Build one card of a summary in words
 
-A card of the Volatility and Drawdowns tabs: a headline and a list of
-sentences.
+Builds a card of the Volatility and Drawdowns tabs: a headline and a
+list of sentences.
 
 ## Usage
 
@@ -13,15 +13,14 @@ summary_card(part)
 
 - part:
 
-  A list with a `headline` and `points`, as in the results of
+  list with a `headline` and `points`, as in the results of
   [`volatility_text()`](https://sedzinfo.github.io/golemcrypto/reference/volatility_text.md)
   and
-  [`drawdown_text()`](https://sedzinfo.github.io/golemcrypto/reference/drawdown_text.md).
+  [`drawdown_text()`](https://sedzinfo.github.io/golemcrypto/reference/drawdown_text.md)
 
 ## Value
 
-A
-[`bslib::card()`](https://rstudio.github.io/bslib/reference/card.html).
+[`bslib::card()`](https://rstudio.github.io/bslib/reference/card.html)
 
 ## Examples
 
