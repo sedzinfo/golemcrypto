@@ -2,24 +2,27 @@
 % Please edit documentation in R/fct_calc.R
 \name{moving_average}
 \alias{moving_average}
-\title{Moving average of prices}
+\title{Compute the moving average of prices}
 \usage{
 moving_average(close, days)
 }
 \arguments{
-\item{close}{Numeric vector of close prices, sorted by date.}
+\item{close}{numeric vector of close prices, sorted by date}
 
-\item{days}{Number of days to average, such as 50 or 200.}
+\item{days}{number of days to average, such as 50 or 200}
 }
 \value{
-A numeric vector as long as \code{close}, \code{NA} for the first
-\code{days - 1} days, and all \code{NA} when there are fewer than \code{days} closes,
-as for a coin younger than the average.
+numeric vector as long as \code{close}, \code{NA} for the first \code{days - 1} days, and all
+\code{NA} when there are fewer than \code{days} closes, as for a coin younger than the average
 }
 \description{
-The simple moving average: each day's value is the mean of the
-last \code{days} closes, that day included, so the first \code{days - 1} days have
-none.
+Computes the simple moving average: each day's value is the mean of the last
+\code{days} closes, that day included.
+}
+\details{
+The first \code{days - 1} days have none. With \eqn{P_t} the close on day \eqn{t} and
+\eqn{n} the number of days,
+\deqn{\mathrm{SMA}_t = \frac{1}{n} \sum_{i=0}^{n-1} P_{t-i}}
 }
 \examples{
 moving_average(close = c(1, 2, 3, 4, 5), days = 3)

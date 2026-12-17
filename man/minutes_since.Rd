@@ -2,18 +2,18 @@
 % Please edit documentation in R/utils_helpers.R
 \name{minutes_since}
 \alias{minutes_since}
-\title{Minutes since a time}
+\title{Compute the minutes since a time}
 \usage{
 minutes_since(time)
 }
 \arguments{
-\item{time}{POSIXct.}
+\item{time}{POSIXct time}
 }
 \value{
-The number of minutes from \code{time} until now.
+number of minutes from \code{time} until now
 }
 \description{
-Minutes since a time
+Computes the number of minutes from a time until now.
 }
 \examples{
 golemcrypto:::minutes_since(time = Sys.time() - 90)

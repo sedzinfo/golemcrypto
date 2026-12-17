@@ -2,23 +2,25 @@
 % Please edit documentation in R/fct_volatility.R
 \name{move_verdict}
 \alias{move_verdict}
-\title{How rare a move is, in words}
+\title{Describe how rare a move is}
 \usage{
 move_verdict(one_in_days, up)
 }
 \arguments{
-\item{one_in_days}{A move this large happens about once in so many days.}
+\item{one_in_days}{a move this large happens about once in so many days}
 
-\item{up}{\code{TRUE} for a rise, \code{FALSE} for a fall.}
+\item{up}{\code{TRUE} for a rise, \code{FALSE} for a fall}
 }
 \value{
-A character string such as "rare fall", or \code{NA}.
+character string such as "rare fall", or \code{NA}
 }
 \description{
-The thresholds are in days, as crypto trades every day: a move
-seen about every month or more often is normal, less often than monthly but
-more than once a year unusual, once in 1 to 10 years rare, and rarer than
-that very rare.
+Describes a move in words, by how often a move that large happens.
+}
+\details{
+The thresholds are in days, as crypto trades every day: a move seen about every
+month or more often is normal, less often than monthly but more than once a year
+unusual, once in 1 to 10 years rare, and rarer than that very rare.
 }
 \examples{
 golemcrypto:::move_verdict(one_in_days = c(12, 400, 5000), up = c(TRUE, FALSE, FALSE))

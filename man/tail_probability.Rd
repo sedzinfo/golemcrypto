@@ -2,22 +2,27 @@
 % Please edit documentation in R/fct_volatility.R
 \name{tail_probability}
 \alias{tail_probability}
-\title{Probability of a Student-t move at least this far from 0}
+\title{Compute the probability of a Student-t move at least this far from 0}
 \usage{
 tail_probability(z, nu)
 }
 \arguments{
-\item{z}{Numeric vector of moves in standard deviations.}
+\item{z}{numeric vector of moves in standard deviations}
 
-\item{nu}{Degrees of freedom, above 2.}
+\item{nu}{degrees of freedom, above 2}
 }
 \value{
-A numeric vector of probabilities.
+numeric vector of probabilities
 }
 \description{
-For the Student-t distribution scaled to a variance of 1, as
-in \code{\link[=garch_fit]{garch_fit()}}: the probability of a value as low as \code{z} when \code{z} is
-negative, or as high as \code{z} when it is positive.
+Computes, for the Student-t distribution scaled to a variance of 1, as in
+\code{\link[=garch_fit]{garch_fit()}}, the probability of a value as low as \code{z} when \code{z} is negative, or as high
+as \code{z} when it is positive.
+}
+\details{
+With \eqn{F_\nu} the distribution function of the Student-t distribution with
+\eqn{\nu} degrees of freedom, the probability is
+\deqn{p = F_\nu\left(-|z| \sqrt{\frac{\nu}{\nu - 2}}\right)}
 }
 \examples{
 golemcrypto:::tail_probability(z = c(-4, 2), nu = 4)

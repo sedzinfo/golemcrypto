@@ -2,27 +2,38 @@
 % Please edit documentation in R/fct_plots.R
 \name{plot_treemap}
 \alias{plot_treemap}
-\title{Treemap of the top 100 coins}
+\title{Plot the treemap of the top 100 coins}
 \usage{
 plot_treemap(listings, mode = "light")
 }
 \arguments{
-\item{listings}{The \code{data} of \code{\link[=get_listings]{get_listings()}}.}
+\item{listings}{the \code{data} of \code{\link[=get_listings]{get_listings()}}}
 
-\item{mode}{\code{"light"} (the default) or \code{"dark"}, to suit a light or dark
-page.}
+\item{mode}{\code{"light"} (the default) or \code{"dark"}, to suit a light or dark page}
 }
 \value{
-A plotly object.
+plotly object
 }
 \description{
-Each box is sized by market cap and colored from red to green
-by the 24h price change. The color limits are the 5th and 95th percentiles
+Plots each coin as a box sized by market cap and colored from red to green by the 24h price change.
+}
+\details{
+The color limits are the 5th and 95th percentiles
 of the changes, so a few outliers do not wash out the rest. Coins without
 24h change are labeled n/a and colored white.
 }
 \examples{
-\dontshow{if (nzchar(Sys.getenv("COINMARKETCAP_APIKEY"))) withAutoprint(\{ # examplesIf}
-plot_treemap(listings = get_listings()$data)
-\dontshow{\}) # examplesIf}
+listings <- data.frame(
+  name_symbol = c("Alpha (A)", "Beta (B)", "Gamma (C)"),
+  USD_price = c(121, 25, 0.5),
+  USD_volume_24h = c(1e9, 5e8, 1e6),
+  USD_percent_change_24h = c(2.5, -4, 0.3),
+  USD_percent_change_7d = c(10, -1, 3),
+  USD_percent_change_30d = c(-5, 20, 0),
+  USD_percent_change_60d = c(7, -12, 1),
+  USD_percent_change_90d = c(30, -40, 2),
+  USD_market_cap = c(2e12, 3e11, 1e9),
+  USD_fully_diluted_market_cap = c(2.1e12, 3e11, 1e9)
+)
+plot_treemap(listings = listings)
 }

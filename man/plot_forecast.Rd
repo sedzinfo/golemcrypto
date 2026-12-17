@@ -2,35 +2,42 @@
 % Please edit documentation in R/fct_plots.R
 \name{plot_forecast}
 \alias{plot_forecast}
-\title{Forecast chart of a coin}
+\title{Plot the forecast of a coin}
 \usage{
 plot_forecast(analysis, mode = "light", context_days = 30)
 }
 \arguments{
-\item{analysis}{The result of \code{\link[=volatility_analysis]{volatility_analysis()}}, with a forecast:
-there is none when the GARCH model could not be fitted.}
+\item{analysis}{the result of \code{\link[=volatility_analysis]{volatility_analysis()}}, with a forecast: there is none when the GARCH model could not be fitted}
 
-\item{mode}{\code{"light"} (the default) or \code{"dark"}, to suit a light or dark
-page.}
+\item{mode}{\code{"light"} (the default) or \code{"dark"}, to suit a light or dark page}
 
-\item{context_days}{Closes before the forecast.}
+\item{context_days}{closes before the forecast}
 }
 \value{
-A plotly object.
+plotly object
 }
 \description{
-The last closes of a coin and the forecast of its next days
-from the GARCH model of \code{\link[=volatility_analysis]{volatility_analysis()}}: the median close, and the
+Plots the last closes of a coin and the forecast of its next days from the GARCH model of \code{\link[=volatility_analysis]{volatility_analysis()}}.
+}
+\details{
+The forecast is the median close, and the
 ranges of the middle half and of probability \code{level}, which start from the
 last close. Hover over the median line for the ranges of a day. It is the
 lower panel of \code{\link[=plot_volatility]{plot_volatility()}}, on its own.
 }
 \examples{
-btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
-plot_forecast(analysis = volatility_analysis(history = btc))
+set.seed(1)
+prices <- data.frame(
+  name = "Alpha",
+  name_symbol = "Alpha (A)",
+  timestamp = as.Date("2024-01-01") + 0:999,
+  close = 100 * exp(cumsum(rnorm(1000, mean = 0.001, sd = 0.02)))
+)
+analysis <- volatility_analysis(history = prices)
+plot_forecast(analysis = analysis)
 # the next 14 days after the last 60 closes
 plot_forecast(
-  analysis = volatility_analysis(history = btc, forecast_days = 14),
+  analysis = volatility_analysis(history = prices, forecast_days = 14),
   context_days = 60
 )
 }

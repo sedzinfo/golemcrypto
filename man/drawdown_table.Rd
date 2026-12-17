@@ -2,23 +2,30 @@
 % Please edit documentation in R/fct_plots.R
 \name{drawdown_table}
 \alias{drawdown_table}
-\title{Table of the falls of a coin}
+\title{Tabulate the falls of a coin}
 \usage{
 drawdown_table(analysis)
 }
 \arguments{
-\item{analysis}{The result of \code{\link[=drawdown_analysis]{drawdown_analysis()}}.}
+\item{analysis}{the result of \code{\link[=drawdown_analysis]{drawdown_analysis()}}}
 }
 \value{
-A DT datatable.
+DT datatable
 }
 \description{
-A sortable table of the falls of \code{\link[=drawdown_analysis]{drawdown_analysis()}}, the
-deepest first, with the numbers of the chart of \code{\link[=plot_drawdowns]{plot_drawdowns()}}. The
-fall is shaded red, more strongly the deeper it is, and the current fall,
-which has not got back to its high, is in bold.
+Builds a sortable table of the falls of \code{\link[=drawdown_analysis]{drawdown_analysis()}}, the deepest first, with the numbers of the chart of \code{\link[=plot_drawdowns]{plot_drawdowns()}}.
+}
+\details{
+The fall is shaded red, more strongly the deeper it is, and the current fall,
+which has not gotten back to its high, is in bold.
 }
 \examples{
-btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
-drawdown_table(analysis = drawdown_analysis(history = btc))
+set.seed(1)
+prices <- data.frame(
+  name = "Alpha",
+  name_symbol = "Alpha (A)",
+  timestamp = as.Date("2024-01-01") + 0:999,
+  close = 100 * exp(cumsum(rnorm(1000, mean = 0.001, sd = 0.02)))
+)
+drawdown_table(analysis = drawdown_analysis(history = prices))
 }

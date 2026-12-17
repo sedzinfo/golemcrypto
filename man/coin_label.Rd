@@ -7,15 +7,18 @@
 coin_label(coins)
 }
 \arguments{
-\item{coins}{Data frame with \code{name} and \code{symbol} columns.}
+\item{coins}{data frame with \code{name} and \code{symbol} columns}
 }
 \value{
-A character vector with one label per row of \code{coins}.
+character vector with one label per row of \code{coins}
 }
 \description{
-The label identifies coins throughout the package: in the
-arguments of \code{\link[=get_history]{get_history()}}, and in the pickers, tables and plots of the
-app.
+Labels coins with their name and symbol, as they are identified throughout the
+package.
+}
+\details{
+The label is used in the arguments of \code{\link[=get_history]{get_history()}}, and in the pickers, tables
+and plots of the app.
 }
 \examples{
 golemcrypto:::coin_label(coins = data.frame(

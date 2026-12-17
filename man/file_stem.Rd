@@ -7,14 +7,14 @@
 file_stem(label)
 }
 \arguments{
-\item{label}{Character string, such as a coin label.}
+\item{label}{character string, such as a coin label}
 }
 \value{
-A character string that can be used in a file name.
+character string that can be used in a file name
 }
 \description{
-Lower case, with every run of characters other than letters and
-digits replaced by a hyphen, so that "Bitcoin (BTC)" becomes "bitcoin-btc".
+Turns a label into lower case, with every run of characters other than letters
+and digits replaced by a hyphen, so that "Bitcoin (BTC)" becomes "bitcoin-btc".
 }
 \examples{
 golemcrypto:::file_stem(label = "Bitcoin (BTC)")

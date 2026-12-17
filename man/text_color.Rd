@@ -2,18 +2,18 @@
 % Please edit documentation in R/utils_helpers.R
 \name{text_color}
 \alias{text_color}
-\title{Text color of the light or dark mode}
+\title{Get the text color of the light or dark mode}
 \usage{
 text_color(mode)
 }
 \arguments{
-\item{mode}{\code{"light"} or \code{"dark"}, the mode of the app.}
+\item{mode}{\code{"light"} or \code{"dark"}, the mode of the app}
 }
 \value{
-A CSS color, the body text color of Bootstrap in that mode.
+CSS color, the body text color of Bootstrap in that mode
 }
 \description{
-Text color of the light or dark mode
+Gets the body text color of Bootstrap in the light or dark mode.
 }
 \examples{
 golemcrypto:::text_color(mode = "dark")

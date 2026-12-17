@@ -1,60 +1,65 @@
 ##########################################################################################
-#
+# COLORS OF PRICE CHANGES
 ##########################################################################################
-#' @title Color of a price change
-#' @description Losses are red and gains green, more opaque the larger the
-#' change, so that changes near zero take the color of the page in light and
-#' dark mode. At most 75% opaque, so the text on top stays readable in both
-#' modes.
-#' @param strength Numbers from 0, no change, to 1, the largest change.
-#' @param gain `TRUE` for gains, `FALSE` for losses.
-#' @return CSS `rgba()` colors, one per `strength`.
+#' @title Compute the color of a price change
+#' @description Computes the colors of price changes: losses are red and gains green, more
+#'   opaque the larger the change, so that changes near zero take the color of the page in
+#'   light and dark mode.
+#' @details The colors are at most 75% opaque, so the text on top stays readable in both
+#'   modes.
+#' @param strength numbers from 0, no change, to 1, the largest change
+#' @param gain `TRUE` for gains, `FALSE` for losses
+#' @return CSS `rgba()` colors, one per `strength`
 #' @keywords internal
 #' @examples
 #' golemcrypto:::change_color(strength = c(0, 0.5, 1), gain = TRUE)
 change_color <- function(strength, gain) {
   rgb <- if (gain) "25,135,84" else "220,53,69"
-  sprintf("rgba(%s,%.3f)", rgb, 0.75 * strength)
+  result <- sprintf("rgba(%s,%.3f)", rgb, 0.75 * strength)
+  return(result)
 }
 ##########################################################################################
-#
+# COLOR SCALE OF PRICE CHANGES
 ##########################################################################################
-#' @title Color scale for price changes
-#' @description The plotly version of `change_color()`: losses below the
-#' middle, gains above it and no color in the middle.
+#' @title Set the color scale for price changes
+#' @description Sets the plotly version of `change_color()`: losses below the middle, gains
+#'   above it and no color in the middle.
 #' @noRd
 #' @examples
 #' \dontrun{
 #' colorscale_change
 #' }
 colorscale_change <- list(
-  c(0, change_color(1, gain = FALSE)),
-  c(0.5, change_color(0, gain = FALSE)),
-  c(0.5, change_color(0, gain = TRUE)),
-  c(1, change_color(1, gain = TRUE))
+  c(0, change_color(strength = 1, gain = FALSE)),
+  c(0.5, change_color(strength = 0, gain = FALSE)),
+  c(0.5, change_color(strength = 0, gain = TRUE)),
+  c(1, change_color(strength = 1, gain = TRUE))
 )
 ##########################################################################################
-#
+# TEXT COLOR
 ##########################################################################################
-#' @title Text color of the light or dark mode
-#' @param mode `"light"` or `"dark"`, the mode of the app.
-#' @return A CSS color, the body text color of Bootstrap in that mode.
+#' @title Get the text color of the light or dark mode
+#' @description Gets the body text color of Bootstrap in the light or dark mode.
+#' @param mode `"light"` or `"dark"`, the mode of the app
+#' @return CSS color, the body text color of Bootstrap in that mode
 #' @keywords internal
 #' @examples
 #' golemcrypto:::text_color(mode = "dark")
 text_color <- function(mode) {
-  if (identical(mode, "dark")) "#dee2e6" else "#212529"
+  result <- if (identical(mode, "dark")) "#dee2e6" else "#212529"
+  return(result)
 }
 ##########################################################################################
-#
+# PLOT THEME
 ##########################################################################################
-#' @title Match a plotly chart to the light or dark mode of the app
-#' @description plotly ignores the Bootstrap theme, so the backgrounds are
-#' made transparent and the text and grid colors are switched to suit the mode,
-#' on every axis of a chart with several panels.
-#' @param p A plotly object.
-#' @param mode `"light"` or `"dark"`, the value of the dark mode toggle.
-#' @return The plotly object `p`, with its layout changed.
+#' @title Match a plotly chart to the light or dark mode
+#' @description Switches the text and grid colors of a plotly chart to suit the mode of the
+#'   app and makes its backgrounds transparent.
+#' @details plotly ignores the Bootstrap theme, so this is done on every axis of a chart with
+#'   several panels.
+#' @param p plotly object
+#' @param mode `"light"` or `"dark"`, the value of the dark mode toggle
+#' @return the plotly object `p`, with its layout changed
 #' @keywords internal
 #' @examples
 #' p <- plotly::plot_ly(x = 1:3, y = c(2, 1, 3), type = "scatter", mode = "lines")
@@ -63,42 +68,45 @@ plot_theme <- function(p, mode) {
   grid <- list(gridcolor = if (identical(mode, "dark")) "rgba(255,255,255,0.1)" else "rgba(0,0,0,0.1)")
   # a chart made with subplot() has an axis per panel: yaxis2, yaxis3, ...
   axes <- union(c("xaxis", "yaxis"), grep("^[xy]axis[0-9]*$", names(p$x$layout), value = TRUE))
-  do.call(plotly::layout, c(
+  result <- do.call(plotly::layout, c(
     list(p,
       paper_bgcolor = "rgba(0,0,0,0)",
       plot_bgcolor = "rgba(0,0,0,0)",
-      font = list(color = text_color(mode))
+      font = list(color = text_color(mode = mode))
     ),
     stats::setNames(rep(list(grid), length(axes)), axes)
   ))
+  return(result)
 }
 ##########################################################################################
-#
+# BUTTON COLORS
 ##########################################################################################
-#' @title Background colors of plotly buttons for the light or dark mode
-#' @description plotly buttons default to a light background, which hides the
-#' light text of the dark mode.
-#' @param mode `"light"` or `"dark"`, the mode of the app.
-#' @return A list with the `bgcolor` and `activecolor` of the buttons, as
-#'   used by a plotly `rangeselector`.
+#' @title Get the button colors of the light or dark mode
+#' @description Gets the background colors of plotly buttons for the light or dark mode.
+#' @details plotly buttons default to a light background, which hides the light text of the
+#'   dark mode.
+#' @param mode `"light"` or `"dark"`, the mode of the app
+#' @return list with the `bgcolor` and `activecolor` of the buttons, as used by a plotly
+#'   `rangeselector`
 #' @keywords internal
 #' @examples
 #' golemcrypto:::button_colors(mode = "dark")
 button_colors <- function(mode) {
   if (identical(mode, "dark")) {
-    list(bgcolor = "#343a40", activecolor = "#6c757d")
+    result <- list(bgcolor = "#343a40", activecolor = "#6c757d")
   } else {
-    list(bgcolor = "#eeeeee", activecolor = "#d4d4d4")
+    result <- list(bgcolor = "#eeeeee", activecolor = "#d4d4d4")
   }
+  return(result)
 }
 ##########################################################################################
-#
+# ONE COIN CHECK
 ##########################################################################################
 #' @title Stop when a price history holds more than one coin
-#' @description For the functions that work on one coin at a time, so that a
-#' history of several coins gives a clear error instead of a wrong result.
-#' @param history Price history from [get_history()].
-#' @return `history`, invisibly, when it holds at most one coin.
+#' @description Stops with a clear error when a price history holds several coins, for the
+#'   functions that work on one coin at a time, instead of giving a wrong result.
+#' @param history price history from [get_history()]
+#' @return `history`, invisibly, when it holds at most one coin
 #' @keywords internal
 #' @examples
 #' history <- data.frame(name_symbol = c("Alpha (A)", "Beta (B)"))
@@ -112,30 +120,34 @@ check_one_coin <- function(history) {
       call. = FALSE
     )
   }
-  invisible(history)
+  return(invisible(history))
 }
 ##########################################################################################
-#
+# MINUTES SINCE
 ##########################################################################################
-#' @title Minutes since a time
-#' @param time POSIXct.
-#' @return The number of minutes from `time` until now.
+#' @title Compute the minutes since a time
+#' @description Computes the number of minutes from a time until now.
+#' @param time POSIXct time
+#' @return number of minutes from `time` until now
 #' @keywords internal
 #' @examples
 #' golemcrypto:::minutes_since(time = Sys.time() - 90)
 minutes_since <- function(time) {
-  as.numeric(difftime(Sys.time(), time, units = "mins"))
+  result <- as.numeric(difftime(Sys.time(), time, units = "mins"))
+  return(result)
 }
 ##########################################################################################
-#
+# UPDATED TEXT
 ##########################################################################################
-#' @title Text with the source and time of the market listings
-#' @param time POSIXct. When the listings were downloaded, `NULL` when no
-#'   download has worked yet.
-#' @param problem Why the last download failed, from [get_listings()], or
-#'   `NULL` when it worked.
-#' @return A character string such as "Data: CoinMarketCap, updated 14:32",
-#'   followed by `problem`, or `NULL` when there is no `time`.
+#' @title Build the text with the source and time of the market listings
+#' @description Builds a text such as "Data: CoinMarketCap, updated 14:32", followed by the
+#'   problem of the last download, if there was one.
+#' @param time POSIXct time when the listings were downloaded, `NULL` when no download has
+#'   worked yet
+#' @param problem why the last download failed, from [get_listings()], or `NULL` when it
+#'   worked
+#' @return character string such as "Data: CoinMarketCap, updated 14:32", followed by
+#'   `problem`, or `NULL` when there is no `time`
 #' @keywords internal
 #' @examples
 #' golemcrypto:::updated_text(time = Sys.time())
@@ -147,17 +159,18 @@ updated_text <- function(time, problem = NULL) {
   if (is.null(time)) {
     return(NULL)
   }
-  paste0("Data: CoinMarketCap, updated ", format(time, "%H:%M"), if (!is.null(problem)) paste(".", problem))
+  result <- paste0("Data: CoinMarketCap, updated ", format(time, "%H:%M"), if (!is.null(problem)) paste(".", problem))
+  return(result)
 }
 ##########################################################################################
-#
+# SUMMARY CARD
 ##########################################################################################
-#' @title One card of a summary in words
-#' @description A card of the Volatility and Drawdowns tabs: a headline and
-#' a list of sentences.
-#' @param part A list with a `headline` and `points`, as in the results of
-#'   [volatility_text()] and [drawdown_text()].
-#' @return A `bslib::card()`.
+#' @title Build one card of a summary in words
+#' @description Builds a card of the Volatility and Drawdowns tabs: a headline and a list of
+#'   sentences.
+#' @param part list with a `headline` and `points`, as in the results of [volatility_text()]
+#'   and [drawdown_text()]
+#' @return `bslib::card()`
 #' @keywords internal
 #' @examples
 #' golemcrypto:::summary_card(part = list(
@@ -165,8 +178,9 @@ updated_text <- function(time, problem = NULL) {
 #'   points = c("Day by day: 4 Nov +0.4%, 5 Nov +0.6%.", "...")
 #' ))
 summary_card <- function(part) {
-  bslib::card(
+  result <- bslib::card(
     bslib::card_header(tags$strong(part$headline)),
     bslib::card_body(tags$ul(class = "mb-0", lapply(part$points, tags$li)))
   )
+  return(result)
 }

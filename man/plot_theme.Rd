@@ -2,22 +2,25 @@
 % Please edit documentation in R/utils_helpers.R
 \name{plot_theme}
 \alias{plot_theme}
-\title{Match a plotly chart to the light or dark mode of the app}
+\title{Match a plotly chart to the light or dark mode}
 \usage{
 plot_theme(p, mode)
 }
 \arguments{
-\item{p}{A plotly object.}
+\item{p}{plotly object}
 
-\item{mode}{\code{"light"} or \code{"dark"}, the value of the dark mode toggle.}
+\item{mode}{\code{"light"} or \code{"dark"}, the value of the dark mode toggle}
 }
 \value{
-The plotly object \code{p}, with its layout changed.
+the plotly object \code{p}, with its layout changed
 }
 \description{
-plotly ignores the Bootstrap theme, so the backgrounds are
-made transparent and the text and grid colors are switched to suit the mode,
-on every axis of a chart with several panels.
+Switches the text and grid colors of a plotly chart to suit the mode of the
+app and makes its backgrounds transparent.
+}
+\details{
+plotly ignores the Bootstrap theme, so this is done on every axis of a chart with
+several panels.
 }
 \examples{
 p <- plotly::plot_ly(x = 1:3, y = c(2, 1, 3), type = "scatter", mode = "lines")

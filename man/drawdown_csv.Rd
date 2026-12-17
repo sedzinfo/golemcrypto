@@ -2,22 +2,27 @@
 % Please edit documentation in R/fct_drawdown.R
 \name{drawdown_csv}
 \alias{drawdown_csv}
-\title{The falls of a drawdown analysis, as one table}
+\title{Tabulate the falls of a drawdown analysis}
 \usage{
 drawdown_csv(analysis)
 }
 \arguments{
-\item{analysis}{The result of \code{\link[=drawdown_analysis]{drawdown_analysis()}}.}
+\item{analysis}{result of \code{\link[=drawdown_analysis]{drawdown_analysis()}}}
 }
 \value{
-The \code{episodes} of the analysis, with the depth renamed
-\code{fall_pct}.
+the \code{episodes} of the analysis, with the depth renamed \code{fall_pct}
 }
 \description{
-The table behind the CSV button of the Drawdowns tab.
+Builds the table behind the CSV button of the Drawdowns tab.
 }
 \examples{
-btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
-head(golemcrypto:::drawdown_csv(analysis = drawdown_analysis(history = btc)))
+# a coin of 3 years, with random daily returns
+set.seed(1)
+history <- data.frame(
+  name_symbol = "Alpha (A)",
+  timestamp = as.Date("2023-01-01") + 0:1095,
+  close = 100 * exp(cumsum(stats::rnorm(1096, sd = 0.03)))
+)
+head(golemcrypto:::drawdown_csv(analysis = drawdown_analysis(history = history)))
 }
 \keyword{internal}

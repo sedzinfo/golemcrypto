@@ -2,31 +2,31 @@
 % Please edit documentation in R/mod_timeseries.R
 \name{mod_timeseries_ui}
 \alias{mod_timeseries_ui}
-\title{Timeseries module - UI}
+\title{Build the Timeseries tab}
 \usage{
 mod_timeseries_ui(id, coins)
 }
 \arguments{
-\item{id}{Character. Module namespace id.}
+\item{id}{module namespace id, a string}
 
-\item{coins}{Data frame of coins from \code{\link[=get_coins]{get_coins()}}, whose \code{name_symbol}
-labels fill the picker.}
+\item{coins}{data frame of coins from \code{\link[=get_coins]{get_coins()}}, whose \code{name_symbol} labels fill the
+picker}
 }
 \value{
-A \code{tagList} of Shiny UI elements.
+\code{tagList} of Shiny UI elements
 }
 \description{
-A coin picker with live search, boxes that add the Bollinger
-bands and the RSI, a button that downloads the coin's daily prices as CSV,
-and a candlestick chart of those prices, with the trading volume
-underneath.
+Builds a coin picker with live search, boxes that add the Bollinger bands
+and the RSI, a button that downloads the coin's daily prices as CSV, and a candlestick
+chart of those prices, with the trading volume underneath.
 }
 \examples{
-\dontrun{
-shiny::fluidPage(golemcrypto:::mod_timeseries_ui(
-  id = "timeseries",
-  coins = golemcrypto:::get_coins()
-))
-}
+coins <- data.frame(
+  id = 1:3,
+  name = c("Bitcoin", "Ethereum", "Tether"),
+  symbol = c("BTC", "ETH", "USDT"),
+  name_symbol = c("Bitcoin (BTC)", "Ethereum (ETH)", "Tether (USDT)")
+)
+shiny::fluidPage(golemcrypto:::mod_timeseries_ui(id = "timeseries", coins = coins))
 }
 \keyword{internal}

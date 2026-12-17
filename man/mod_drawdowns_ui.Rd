@@ -2,26 +2,23 @@
 % Please edit documentation in R/mod_drawdowns.R
 \name{mod_drawdowns_ui}
 \alias{mod_drawdowns_ui}
-\title{Drawdowns module - UI}
+\title{Build the Drawdowns tab}
 \usage{
 mod_drawdowns_ui(id)
 }
 \arguments{
-\item{id}{Character. Module namespace id.}
+\item{id}{module namespace id, a string}
 }
 \value{
-A \code{tagList} of Shiny UI elements.
+\code{tagList} of Shiny UI elements
 }
 \description{
-For the coin selected in the Timeseries tab: a choice of the
-smallest fall to list, a button that downloads the falls as CSV, the
-drawdown chart, the table of the falls, and under it two cards that say in
-words how far the coin is below its all-time high and how that compares
-with its earlier falls.
+Builds, for the coin selected in the Timeseries tab, a choice of the
+smallest fall to list, a button that downloads the falls as CSV, the drawdown chart,
+the table of the falls, and under it two cards that say in words how far the coin is
+below its all-time high and how that compares with its earlier falls.
 }
 \examples{
-\dontrun{
 shiny::fluidPage(golemcrypto:::mod_drawdowns_ui(id = "drawdowns"))
-}
 }
 \keyword{internal}

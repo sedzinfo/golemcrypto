@@ -7,17 +7,19 @@
 with_seed(seed, code)
 }
 \arguments{
-\item{seed}{An integer for \code{\link[=set.seed]{set.seed()}}.}
+\item{seed}{integer for \code{\link[=set.seed]{set.seed()}}}
 
-\item{code}{The code to run.}
+\item{code}{the code to run}
 }
 \value{
-The value of \code{code}.
+the value of \code{code}
 }
 \description{
-The random numbers repeat from one run to the next, and the
-random state of the R session is put back afterwards, so the code does not
-change the random numbers of the user.
+Runs code with a fixed random seed and puts the random state of the R
+session back afterwards, so the code does not change the random numbers of the user.
+}
+\details{
+The random numbers repeat from one run to the next.
 }
 \examples{
 golemcrypto:::with_seed(seed = 1, code = runif(2))

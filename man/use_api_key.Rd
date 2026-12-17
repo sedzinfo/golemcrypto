@@ -7,19 +7,18 @@
 use_api_key(api_key = Sys.getenv("COINMARKETCAP_APIKEY"))
 }
 \arguments{
-\item{api_key}{A 'CoinMarketCap' API key, by default the
-\code{COINMARKETCAP_APIKEY} environment variable.}
+\item{api_key}{'CoinMarketCap' API key, by default the \code{COINMARKETCAP_APIKEY} environment
+variable}
 }
 \value{
-The key, invisibly.
+the key, invisibly
 }
 \description{
-Checks that there is a key and passes it to 'coinmarketcapr',
-which also sets the address of the API.
+Checks that there is a key and passes it to 'coinmarketcapr', which also sets
+the address of the API.
 }
 \examples{
-\dontrun{
-golemcrypto:::use_api_key()
-}
+# stops with a message when there is no key
+try(golemcrypto:::use_api_key())
 }
 \keyword{internal}

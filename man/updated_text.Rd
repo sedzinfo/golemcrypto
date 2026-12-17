@@ -2,23 +2,24 @@
 % Please edit documentation in R/utils_helpers.R
 \name{updated_text}
 \alias{updated_text}
-\title{Text with the source and time of the market listings}
+\title{Build the text with the source and time of the market listings}
 \usage{
 updated_text(time, problem = NULL)
 }
 \arguments{
-\item{time}{POSIXct. When the listings were downloaded, \code{NULL} when no
-download has worked yet.}
+\item{time}{POSIXct time when the listings were downloaded, \code{NULL} when no download has
+worked yet}
 
-\item{problem}{Why the last download failed, from \code{\link[=get_listings]{get_listings()}}, or
-\code{NULL} when it worked.}
+\item{problem}{why the last download failed, from \code{\link[=get_listings]{get_listings()}}, or \code{NULL} when it
+worked}
 }
 \value{
-A character string such as "Data: CoinMarketCap, updated 14:32",
-followed by \code{problem}, or \code{NULL} when there is no \code{time}.
+character string such as "Data: CoinMarketCap, updated 14:32", followed by
+\code{problem}, or \code{NULL} when there is no \code{time}
 }
 \description{
-Text with the source and time of the market listings
+Builds a text such as "Data: CoinMarketCap, updated 14:32", followed by the
+problem of the last download, if there was one.
 }
 \examples{
 golemcrypto:::updated_text(time = Sys.time())

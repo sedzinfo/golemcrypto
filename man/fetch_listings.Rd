@@ -7,17 +7,16 @@
 fetch_listings()
 }
 \value{
-A data frame with one row per coin, sorted by market cap, with a
-\code{name_symbol} label and the USD price, volume, price change, market cap
-and dominance columns shown in the app.
+data frame with one row per coin, sorted by market cap, with a \code{name_symbol} label
+and the USD price, volume, price change, market cap and dominance columns shown in the
+app
 }
 \description{
 Calls the 'CoinMarketCap' API with the key from \code{\link[=use_api_key]{use_api_key()}}.
 }
 \examples{
-\dontrun{
-listings <- golemcrypto:::fetch_listings()
-head(listings)
-}
+# needs an API key and an internet connection
+listings <- try(golemcrypto:::fetch_listings())
+if (!inherits(listings, "try-error")) head(listings)
 }
 \keyword{internal}

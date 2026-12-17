@@ -2,20 +2,23 @@
 % Please edit documentation in R/utils_helpers.R
 \name{button_colors}
 \alias{button_colors}
-\title{Background colors of plotly buttons for the light or dark mode}
+\title{Get the button colors of the light or dark mode}
 \usage{
 button_colors(mode)
 }
 \arguments{
-\item{mode}{\code{"light"} or \code{"dark"}, the mode of the app.}
+\item{mode}{\code{"light"} or \code{"dark"}, the mode of the app}
 }
 \value{
-A list with the \code{bgcolor} and \code{activecolor} of the buttons, as
-used by a plotly \code{rangeselector}.
+list with the \code{bgcolor} and \code{activecolor} of the buttons, as used by a plotly
+\code{rangeselector}
 }
 \description{
-plotly buttons default to a light background, which hides the
-light text of the dark mode.
+Gets the background colors of plotly buttons for the light or dark mode.
+}
+\details{
+plotly buttons default to a light background, which hides the light text of the
+dark mode.
 }
 \examples{
 golemcrypto:::button_colors(mode = "dark")

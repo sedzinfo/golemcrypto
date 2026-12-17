@@ -1,6 +1,7 @@
-# Crypto Time Series Analyzer
+# golemcrypto: a Shiny app to explore cryptocurrency prices and market data
 
 **[Open the live app](https://sedzinfo-golemcrypto.share.connect.posit.cloud/)** · [Help pages](https://sedzinfo.github.io/golemcrypto/reference/)
+
 
 ## What it does
 
@@ -114,35 +115,6 @@ run_app()
 
 The application will open in your default web browser. Any [`shiny::shinyApp()`](https://shiny.posit.co/r/reference/shiny/latest/shinyapp.html) option can be passed on, for example `run_app(options = list(port = 8080))`.
 
-## Screenshots
-
-### Cryptocurrency Price Chart
-![Candlestick, volume and drawdown chart of Bitcoin since 2013, on a log scale](man/figures/crypto1.png)
-
-### Zoomed In
-![The last 3 months of Bitcoin, with the vertical axes fitted to the days in view](man/figures/crypto9.png)
-
-### Top 100 Market Overview
-![Table of the top 100 coins with color-coded price changes](man/figures/crypto2.png)
-
-### Coin Comparison
-![Close prices of Bitcoin, Ethereum and Tether normalized to 100](man/figures/crypto3.png)
-
-### Market Treemap (dark mode)
-![Treemap of the top 100 coins sized by market cap and colored by 24h change](man/figures/crypto4.png)
-
-### Returns Calendar (dark mode)
-![Monthly returns of Bitcoin by year](man/figures/crypto5.png)
-
-### Seasonality (dark mode)
-![Bitcoin's monthly returns by month since 2013: the mean and median return of each month, and how often it rose](man/figures/crypto8.png)
-
-### Volatility
-![Whether the volatility of Bitcoin's last 30 days and the move of its last 2 days are normal, and the forecast of its next 7 days with the value at risk, with pickers for the length of both windows, its 30-day volatility since 2013 and its last 90 days in GARCH standard deviations](man/figures/crypto6.png)
-
-### Drawdowns
-![How far Bitcoin is below its all-time high and its 15 falls of 20% or more since 2013, on a log-scale price chart and a chart of the distance from the high](man/figures/crypto7.png)
-
 ## Using the Functions in R
 
 The data, calculations and charts of the app are also available as functions, for scripts and R Markdown reports:
@@ -250,6 +222,43 @@ Coins are picked by their label, such as `"Bitcoin (BTC)"`, and `get_coins()$nam
 - Linear and log scales: how each is drawn, with an example chart, and when a log scale helps
 - The text is in `inst/app/about.md`, so it can be edited without touching the R code
 
+## Screenshots
+
+### Cryptocurrency Price Chart
+![Candlestick, volume and drawdown chart of Bitcoin since 2013, on a log scale](man/figures/crypto1.png)
+
+### Zoomed In
+![The last 3 months of Bitcoin, with the vertical axes fitted to the days in view](man/figures/crypto9.png)
+
+### Top 100 Market Overview
+![Table of the top 100 coins with color-coded price changes](man/figures/crypto2.png)
+
+### Coin Comparison
+![Close prices of Bitcoin, Ethereum and Tether normalized to 100](man/figures/crypto3.png)
+
+### Market Treemap (dark mode)
+![Treemap of the top 100 coins sized by market cap and colored by 24h change](man/figures/crypto4.png)
+
+### Returns Calendar (dark mode)
+![Monthly returns of Bitcoin by year](man/figures/crypto5.png)
+
+### Seasonality (dark mode)
+![Bitcoin's monthly returns by month since 2013: the mean and median return of each month, and how often it rose](man/figures/crypto8.png)
+
+### Volatility
+![Whether the volatility of Bitcoin's last 30 days and the move of its last 2 days are normal, and the forecast of its next 7 days with the value at risk, with pickers for the length of both windows, its 30-day volatility since 2013 and its last 90 days in GARCH standard deviations](man/figures/crypto6.png)
+
+### Drawdowns
+![How far Bitcoin is below its all-time high and its 15 falls of 20% or more since 2013, on a log-scale price chart and a chart of the distance from the high](man/figures/crypto7.png)
+
+## Data Source
+
+Market data is provided by [CoinMarketCap](https://coinmarketcap.com/) through their API.
+
+Price histories are downloaded with [crypto2](https://github.com/sstoeckl/crypto2) and kept on disk between R sessions, in the folder given by `tools::R_user_dir("crypto", "cache")`. CoinMarketCap sends at most 400 days per request, so the first download of a coin's full history takes about 13 requests; after that, only the days since the last download are fetched, in a single request. To keep the downloads somewhere else, set `options(crypto.cache_dir = "path/to/folder")`, and delete the folder to start over.
+
+CoinMarketCap pauses clients that send too many requests in a short time. When that happens the R console shows `Retrying in 60 seconds` and the chart appears about a minute later.
+
 ## Dependencies
 
 This package relies on several R packages:
@@ -264,14 +273,6 @@ This package relies on several R packages:
 - `coinmarketcapr` - CoinMarketCap API integration
 
 All dependencies will be automatically installed with the package.
-
-## Data Source
-
-Market data is provided by [CoinMarketCap](https://coinmarketcap.com/) through their API.
-
-Price histories are downloaded with [crypto2](https://github.com/sstoeckl/crypto2) and kept on disk between R sessions, in the folder given by `tools::R_user_dir("crypto", "cache")`. CoinMarketCap sends at most 400 days per request, so the first download of a coin's full history takes about 13 requests; after that, only the days since the last download are fetched, in a single request. To keep the downloads somewhere else, set `options(crypto.cache_dir = "path/to/folder")`, and delete the folder to start over.
-
-CoinMarketCap pauses clients that send too many requests in a short time. When that happens the R console shows `Retrying in 60 seconds` and the chart appears about a minute later.
 
 ## Development
 
@@ -305,6 +306,12 @@ Run the tests with `devtools::test()`, and the full package check with `devtools
 ## Contributing
 
 Contributions, issues, and feature requests are welcome! Feel free to check the [issues page](https://github.com/sedzinfo/golemcrypto/issues).
+
+## Acknowledgments
+
+- [CoinMarketCap](https://coinmarketcap.com/) provides the market data, through its API.
+- [crypto2](https://github.com/sstoeckl/crypto2) by Sebastian Stoeckl downloads the price histories, and [coinmarketcapr](https://github.com/amrrs/coinmarketcapr) the market listings.
+- [shiny](https://shiny.posit.co/), [bslib](https://rstudio.github.io/bslib/), [plotly](https://plotly.com/r/) and [DT](https://rstudio.github.io/DT/) build the app.
 
 ---
 

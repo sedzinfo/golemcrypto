@@ -2,38 +2,47 @@
 % Please edit documentation in R/mod_returns_calendar.R
 \name{mod_returns_calendar_server}
 \alias{mod_returns_calendar_server}
-\title{Returns calendar module - server}
+\title{Run the Returns calendar tab}
 \usage{
 mod_returns_calendar_server(id, history, dark_mode)
 }
 \arguments{
-\item{id}{Character. Module namespace id, must match the id used in
-\code{\link[=mod_returns_calendar_ui]{mod_returns_calendar_ui()}}.}
+\item{id}{module namespace id, a string, must match the id used in
+\code{\link[=mod_returns_calendar_ui]{mod_returns_calendar_ui()}}}
 
-\item{history}{Reactive returning the price history of the selected coin,
-from \code{\link[=mod_timeseries_server]{mod_timeseries_server()}}.}
+\item{history}{reactive returning the price history of the selected coin, from
+\code{\link[=mod_timeseries_server]{mod_timeseries_server()}}}
 
-\item{dark_mode}{Reactive returning \code{"light"} or \code{"dark"}, the mode of the
-app.}
+\item{dark_mode}{reactive returning \code{"light"} or \code{"dark"}, the mode of the app}
 }
 \value{
-None. Called for its side effect of registering the module server.
+none; called for its side effect of registering the module server
 }
 \description{
-Renders the monthly returns of the coin selected in the
-Timeseries tab, reusing its price history instead of downloading it again,
-and serves them as a CSV file named like
-\verb{bitcoin-btc-monthly-returns-2026-10-24.csv}, with a \code{year} column and one
-column per month.
+Renders the monthly returns of the coin selected in the Timeseries tab,
+reusing its price history instead of downloading it again, and serves them as CSV.
+}
+\details{
+The CSV file is named like \verb{bitcoin-btc-monthly-returns-2026-10-24.csv}, with a
+\code{year} column and one column per month.
 }
 \examples{
-\dontrun{
-# inside app_server():
-function(input, output, session) {
-  dark_mode <- reactive(input$dark_mode)
-  history <- mod_timeseries_server(id = "timeseries", coins = coins, dark_mode = dark_mode)
-  mod_returns_calendar_server(id = "returns_calendar", history = history, dark_mode = dark_mode)
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
+# the module on a page of its own, without the styles of the app
+history <- data.frame(
+  name_symbol = "Alpha (A)",
+  timestamp = as.Date("2022-01-01") + 0:899,
+  close = 100 * exp(cumsum(c(0, stats::rnorm(n = 899, sd = 0.03))))
+)
+ui <- shiny::fluidPage(golemcrypto:::mod_returns_calendar_ui(id = "returns_calendar"))
+server <- function(input, output, session) {
+  golemcrypto:::mod_returns_calendar_server(
+    id = "returns_calendar",
+    history = shiny::reactive(history),
+    dark_mode = shiny::reactive("light")
+  )
 }
-}
+shiny::shinyApp(ui = ui, server = server)
+\dontshow{\}) # examplesIf}
 }
 \keyword{internal}

@@ -7,16 +7,21 @@
 normalize_prices(history)
 }
 \arguments{
-\item{history}{Price history from \code{\link[=get_history]{get_history()}}, with \code{name_symbol},
-\code{timestamp} and \code{close} columns, sorted by coin and date.}
+\item{history}{price history from \code{\link[=get_history]{get_history()}}, with \code{name_symbol}, \code{timestamp} and
+\code{close} columns, sorted by coin and date}
 }
 \value{
-\code{history} from the first common date on, with an \code{index} column.
+\code{history} from the first common date on, with an \code{index} column
 }
 \description{
-Every coin starts at 100 on the first date on which all of them
-have data, so their lines can be compared directly: 150 means the price rose
-by half since that date.
+Normalizes the close prices of coins so that every coin starts at 100 on the
+first date on which all of them have data.
+}
+\details{
+The lines can then be compared directly: 150 means the price rose by half since
+that date. With \eqn{P_{c,t}} the close of coin \eqn{c} on day \eqn{t} and \eqn{t_0} the
+first date on which all coins have data, the index is
+\deqn{I_{c,t} = 100 \cdot \frac{P_{c,t}}{P_{c,t_0}}, \quad t \ge t_0}
 }
 \examples{
 history <- data.frame(

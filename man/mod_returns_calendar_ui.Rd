@@ -2,23 +2,21 @@
 % Please edit documentation in R/mod_returns_calendar.R
 \name{mod_returns_calendar_ui}
 \alias{mod_returns_calendar_ui}
-\title{Returns calendar module - UI}
+\title{Build the Returns calendar tab}
 \usage{
 mod_returns_calendar_ui(id)
 }
 \arguments{
-\item{id}{Character. Module namespace id.}
+\item{id}{module namespace id, a string}
 }
 \value{
-A \code{tagList} of Shiny UI elements.
+\code{tagList} of Shiny UI elements
 }
 \description{
-A button that downloads the monthly returns as CSV, and a
-heatmap of the monthly returns of the coin selected in the Timeseries tab.
+Builds a button that downloads the monthly returns as CSV, and a heatmap of
+the monthly returns of the coin selected in the Timeseries tab.
 }
 \examples{
-\dontrun{
 shiny::fluidPage(golemcrypto:::mod_returns_calendar_ui(id = "returns_calendar"))
-}
 }
 \keyword{internal}

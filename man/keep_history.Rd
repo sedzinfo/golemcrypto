@@ -7,28 +7,33 @@
 keep_history(key, history, from)
 }
 \arguments{
-\item{key}{Key of the coin in \code{\link[=disk_cache]{disk_cache()}}.}
+\item{key}{key of the coin in \code{\link[=disk_cache]{disk_cache()}}}
 
-\item{history}{Price history of the coin, or \code{NULL} when the download
-failed.}
+\item{history}{price history of the coin, or \code{NULL} when the download failed}
 
-\item{from}{Date. The first day asked for, which can be earlier than the
-first day of the coin.}
+\item{from}{date of the first day asked for, which can be earlier than the first day of the
+coin}
 }
 \value{
-A list with the \code{history}, \code{from} and the \code{time} of the download,
-or \code{NULL} when \code{history} is \code{NULL}.
+list with the \code{history}, \code{from} and the \code{time} of the download, or \code{NULL} when
+\code{history} is \code{NULL}
 }
 \description{
-A history with missing days (see \code{\link[=has_gaps]{has_gaps()}}) is returned but
-not kept, so the next call downloads it again.
+Keeps a downloaded price history in the disk cache.
+}
+\details{
+A history with missing days (see \code{\link[=has_gaps]{has_gaps()}}) is returned but not kept, so the
+next call downloads it again.
 }
 \examples{
-\dontrun{
-coins <- get_coins()
-btc <- coins[coins$name_symbol == "Bitcoin (BTC)", ]
-history <- golemcrypto:::download_history(coin = btc, start_date = Sys.Date() - 30)
-golemcrypto:::keep_history(key = "history_1", history = history, from = Sys.Date() - 30)
-}
+# a history with a few days, kept in a temporary cache
+old <- options(crypto.cache_dir = tempfile("crypto-cache-"))
+history <- data.frame(
+  name_symbol = "Alpha (A)",
+  timestamp = as.Date("2024-01-01") + 0:2,
+  close = c(10, 11, 12)
+)
+golemcrypto:::keep_history(key = "history_1", history = history, from = as.Date("2024-01-01"))
+options(old)
 }
 \keyword{internal}

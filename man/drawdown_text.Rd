@@ -2,22 +2,28 @@
 % Please edit documentation in R/fct_drawdown.R
 \name{drawdown_text}
 \alias{drawdown_text}
-\title{The drawdown analysis in words}
+\title{Write the drawdown analysis in words}
 \usage{
 drawdown_text(analysis)
 }
 \arguments{
-\item{analysis}{The result of \code{\link[=drawdown_analysis]{drawdown_analysis()}}.}
+\item{analysis}{result of \code{\link[=drawdown_analysis]{drawdown_analysis()}}}
 }
 \value{
-A list with \code{now} and \code{history}, each with a \code{headline} and
-\code{points}, a character vector of sentences.
+list with \code{now} and \code{history}, each with a \code{headline} and \code{points}, a character
+vector of sentences
 }
 \description{
-Sentences built from the numbers of \code{\link[=drawdown_analysis]{drawdown_analysis()}},
-for the Drawdowns tab.
+Builds sentences from the numbers of \code{\link[=drawdown_analysis]{drawdown_analysis()}}, for the Drawdowns
+tab.
 }
 \examples{
-btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
-drawdown_text(analysis = drawdown_analysis(history = btc))
+# a coin of 3 years, with random daily returns
+set.seed(1)
+history <- data.frame(
+  name_symbol = "Alpha (A)",
+  timestamp = as.Date("2023-01-01") + 0:1095,
+  close = 100 * exp(cumsum(stats::rnorm(1096, sd = 0.03)))
+)
+drawdown_text(analysis = drawdown_analysis(history = history))
 }

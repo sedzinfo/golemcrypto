@@ -2,24 +2,31 @@
 % Please edit documentation in R/fct_plots.R
 \name{seasonality_table}
 \alias{seasonality_table}
-\title{Table of the seasonality of a coin}
+\title{Tabulate the seasonality of a coin}
 \usage{
 seasonality_table(analysis)
 }
 \arguments{
-\item{analysis}{The result of \code{\link[=seasonality_analysis]{seasonality_analysis()}}.}
+\item{analysis}{the result of \code{\link[=seasonality_analysis]{seasonality_analysis()}}}
 }
 \value{
-A DT datatable.
+DT datatable
 }
 \description{
-A table with a row per group of \code{\link[=seasonality_analysis]{seasonality_analysis()}}, in
-their natural order, with the numbers of the chart of
-\code{\link[=plot_seasonality]{plot_seasonality()}}. The mean and the median are shaded red below 0 and
+Builds a table with a row per group of \code{\link[=seasonality_analysis]{seasonality_analysis()}}, in their natural order, with the numbers of the chart of \code{\link[=plot_seasonality]{plot_seasonality()}}.
+}
+\details{
+The mean and the median are shaded red below 0 and
 green above it, and the share up red below 50\% and green above it, more
 strongly the further they are from the middle.
 }
 \examples{
-btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
-seasonality_table(analysis = seasonality_analysis(history = btc, period = "month"))
+set.seed(1)
+prices <- data.frame(
+  name = "Alpha",
+  name_symbol = "Alpha (A)",
+  timestamp = as.Date("2024-01-01") + 0:799,
+  close = 100 * exp(cumsum(rnorm(800, mean = 0.001, sd = 0.02)))
+)
+seasonality_table(analysis = seasonality_analysis(history = prices, period = "month"))
 }

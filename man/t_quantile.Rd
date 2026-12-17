@@ -2,20 +2,26 @@
 % Please edit documentation in R/fct_volatility.R
 \name{t_quantile}
 \alias{t_quantile}
-\title{Quantile of the Student-t distribution scaled to a variance of 1}
+\title{Compute a quantile of the Student-t distribution scaled to a variance of 1}
 \usage{
 t_quantile(p, nu)
 }
 \arguments{
-\item{p}{Numeric vector of probabilities.}
+\item{p}{numeric vector of probabilities}
 
-\item{nu}{Degrees of freedom, above 2.}
+\item{nu}{degrees of freedom, above 2}
 }
 \value{
-The quantiles, in standard deviations.
+the quantiles, in standard deviations
 }
 \description{
-Quantile of the Student-t distribution scaled to a variance of 1
+Computes the quantile of the Student-t distribution, scaled to a variance
+of 1, for each probability.
+}
+\details{
+With \eqn{t_{\nu, p}} the quantile of the Student-t distribution with
+\eqn{\nu} degrees of freedom, the quantile is
+\deqn{q_p = t_{\nu, p} \sqrt{\frac{\nu - 2}{\nu}}}
 }
 \examples{
 golemcrypto:::t_quantile(p = c(0.025, 0.975), nu = 4)

@@ -2,39 +2,50 @@
 % Please edit documentation in R/mod_timeseries.R
 \name{mod_timeseries_server}
 \alias{mod_timeseries_server}
-\title{Timeseries module - server}
+\title{Run the Timeseries tab}
 \usage{
 mod_timeseries_server(id, coins, dark_mode)
 }
 \arguments{
-\item{id}{Character. Module namespace id, must match the id used in
-\code{\link[=mod_timeseries_ui]{mod_timeseries_ui()}}.}
+\item{id}{module namespace id, a string, must match the id used in \code{\link[=mod_timeseries_ui]{mod_timeseries_ui()}}}
 
-\item{coins}{Data frame of coins from \code{\link[=get_coins]{get_coins()}}.}
+\item{coins}{data frame of coins from \code{\link[=get_coins]{get_coins()}}}
 
-\item{dark_mode}{Reactive returning \code{"light"} or \code{"dark"}, the mode of the
-app.}
+\item{dark_mode}{reactive returning \code{"light"} or \code{"dark"}, the mode of the app}
 }
 \value{
-A reactive returning the price history of the selected coin, from
-\code{\link[=get_history]{get_history()}}, which the Returns calendar reuses.
+reactive returning the price history of the selected coin, from \code{\link[=get_history]{get_history()}},
+which the Returns calendar reuses
 }
 \description{
-Downloads the full price history of the selected coin, renders
-its candlestick chart, with the Bollinger bands and the RSI when their
-boxes are ticked, and serves it as a CSV file named like
-\verb{bitcoin-btc-history-2026-10-24.csv}, with the columns \code{date}, \code{name_symbol},
-\code{open}, \code{high}, \code{low}, \code{close}, \code{volume} and \code{market_cap}.
+Downloads the full price history of the selected coin, renders its
+candlestick chart, with the Bollinger bands and the RSI when their boxes are ticked,
+and serves it as CSV.
+}
+\details{
+The CSV file is named like \verb{bitcoin-btc-history-2026-10-24.csv}, with the
+columns \code{date}, \code{name_symbol}, \code{open}, \code{high}, \code{low}, \code{close}, \code{volume} and
+\code{market_cap}.
 }
 \examples{
-\dontrun{
-# inside app_server():
-function(input, output, session) {
-  history <- mod_timeseries_server(
-    id = "timeseries", coins = coins,
-    dark_mode = reactive(input$dark_mode)
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
+# the module on a page of its own, without the styles of the app; picking a coin
+# downloads its prices, so it needs an internet connection and an API key
+coins <- data.frame(
+  id = 1:3,
+  name = c("Bitcoin", "Ethereum", "Tether"),
+  symbol = c("BTC", "ETH", "USDT"),
+  name_symbol = c("Bitcoin (BTC)", "Ethereum (ETH)", "Tether (USDT)")
+)
+ui <- shiny::fluidPage(golemcrypto:::mod_timeseries_ui(id = "timeseries", coins = coins))
+server <- function(input, output, session) {
+  history <- golemcrypto:::mod_timeseries_server(
+    id = "timeseries",
+    coins = coins,
+    dark_mode = shiny::reactive("light")
   )
 }
-}
+shiny::shinyApp(ui = ui, server = server)
+\dontshow{\}) # examplesIf}
 }
 \keyword{internal}

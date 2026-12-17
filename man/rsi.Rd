@@ -2,27 +2,32 @@
 % Please edit documentation in R/fct_calc.R
 \name{rsi}
 \alias{rsi}
-\title{Relative strength index of prices}
+\title{Compute the relative strength index of prices}
 \usage{
 rsi(close, days = 14)
 }
 \arguments{
-\item{close}{Numeric vector of close prices, sorted by date.}
+\item{close}{numeric vector of close prices, sorted by date}
 
-\item{days}{Number of days of the averages, 14 by default.}
+\item{days}{number of days of the averages, 14 by default}
 }
 \value{
-A numeric vector as long as \code{close}, \code{NA} for the first \code{days}
-days, 100 when the coin only rose and 50 when it did not move.
+numeric vector as long as \code{close}, \code{NA} for the first \code{days} days, 100 when the
+coin only rose and 50 when it did not move
 }
 \description{
-J. Welles Wilder's RSI, from 0 to 100: the share of the
-average daily rise in the average daily move,
-\verb{100 - 100 / (1 + average rise / average fall)}. The first averages are
-the means of the rises and the falls of the first \code{days} days; after that
-each day counts for \code{1 / days} of the average and the day before for the
-rest, as Wilder smoothed them. Traders read above 70 as overbought, a run
-up that may pause, and below 30 as oversold.
+Computes J. Welles Wilder's RSI, from 0 to 100: the share of the average daily
+rise in the average daily move.
+}
+\details{
+The first averages are the means of the rises and the falls of the first \code{days}
+days; after that each day counts for \code{1 / days} of the average and the day before for
+the rest, as Wilder smoothed them. Traders read above 70 as overbought, a run up that
+may pause, and below 30 as oversold. With the rise
+\eqn{u_t = \max(P_t - P_{t-1}, 0)} and the fall \eqn{d_t = \max(P_{t-1} - P_t, 0)}, and
+\eqn{U_t} and \eqn{D_t} their smoothed averages over \eqn{n} days, so that
+\eqn{U_t = \frac{(n - 1) U_{t-1} + u_t}{n}} and the same for \eqn{D_t},
+\deqn{\mathrm{RSI}_t = 100 - \frac{100}{1 + U_t / D_t}}
 }
 \examples{
 rsi(close = c(100, 101, 102, 101, 103, 104, 103, 105), days = 3)

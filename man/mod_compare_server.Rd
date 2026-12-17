@@ -2,38 +2,51 @@
 % Please edit documentation in R/mod_compare.R
 \name{mod_compare_server}
 \alias{mod_compare_server}
-\title{Compare module - server}
+\title{Run the Compare tab}
 \usage{
 mod_compare_server(id, coins, dark_mode)
 }
 \arguments{
-\item{id}{Character. Module namespace id, must match the id used in
-\code{\link[=mod_compare_ui]{mod_compare_ui()}}.}
+\item{id}{module namespace id, a string, must match the id used in \code{\link[=mod_compare_ui]{mod_compare_ui()}}}
 
-\item{coins}{Data frame of coins from \code{\link[=get_coins]{get_coins()}}.}
+\item{coins}{data frame of coins from \code{\link[=get_coins]{get_coins()}}}
 
-\item{dark_mode}{Reactive returning \code{"light"} or \code{"dark"}, the mode of the
-app.}
+\item{dark_mode}{reactive returning \code{"light"} or \code{"dark"}, the mode of the app}
 }
 \value{
-None. Called for its side effect of registering the module server.
+none; called for its side effect of registering the module server
 }
 \description{
-Downloads the price history of the selected coins from the start
-date, renders their close prices normalized to 100, and serves them as a CSV
-file named like \verb{compare-2026-10-24.csv}, with the columns \code{date},
-\code{name_symbol}, \code{close} and \code{index}. The download waits until the selection
-has not changed for 1.5 seconds, instead of starting on every click in the
-picker. With a coin picked under "Relative to", the chart shows the others
-relative to it with \code{\link[=relative_prices]{relative_prices()}}, and the CSV file, named like
+Downloads the price history of the selected coins from the start date,
+renders their close prices normalized to 100, and serves them as a CSV file.
+}
+\details{
+The CSV file is named like \verb{compare-2026-10-24.csv}, with the columns \code{date},
+\code{name_symbol}, \code{close} and \code{index}. The download waits until the selection has not
+changed for 1.5 seconds, instead of starting on every click in the picker. With a coin
+picked under "Relative to", the chart shows the others relative to it with
+\code{\link[=relative_prices]{relative_prices()}}, and the CSV file, named like
 \verb{compare-vs-bitcoin-btc-2026-10-24.csv}, adds \code{base} and \code{relative}.
 }
 \examples{
-\dontrun{
-# inside app_server():
-function(input, output, session) {
-  mod_compare_server(id = "compare", coins = coins, dark_mode = reactive(input$dark_mode))
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
+# the module on a page of its own, without the styles of the app; picking coins
+# downloads their prices, so it needs an internet connection and an API key
+coins <- data.frame(
+  id = 1:3,
+  name = c("Bitcoin", "Ethereum", "Tether"),
+  symbol = c("BTC", "ETH", "USDT"),
+  name_symbol = c("Bitcoin (BTC)", "Ethereum (ETH)", "Tether (USDT)")
+)
+ui <- shiny::fluidPage(golemcrypto:::mod_compare_ui(
+  id = "compare",
+  coins = coins,
+  top_coins = c("Bitcoin (BTC)", "Ethereum (ETH)")
+))
+server <- function(input, output, session) {
+  golemcrypto:::mod_compare_server(id = "compare", coins = coins, dark_mode = shiny::reactive("light"))
 }
-}
+shiny::shinyApp(ui = ui, server = server)
+\dontshow{\}) # examplesIf}
 }
 \keyword{internal}

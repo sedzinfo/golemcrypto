@@ -2,16 +2,15 @@
 % Please edit documentation in R/fct_drawdown.R
 \name{drawdown_analysis}
 \alias{drawdown_analysis}
-\title{Drawdown analysis of a coin}
+\title{Analyze the drawdowns of a coin}
 \usage{
 drawdown_analysis(history, min_depth = 20)
 }
 \arguments{
-\item{history}{Price history of one coin from \code{\link[=get_history]{get_history()}}, with all
-of it: the highs are those of the history given.}
+\item{history}{price history of one coin from \code{\link[=get_history]{get_history()}}, with all of it: the highs
+are those of the history given}
 
-\item{min_depth}{Smallest fall of the history to list, in percent below
-the high.}
+\item{min_depth}{smallest fall of the history to list, in percent below the high}
 }
 \value{
 \code{NULL} when there are fewer than 2 prices, or a list with:
@@ -38,22 +37,38 @@ day of the history left out.}
 }
 }
 \description{
-How far is the coin below its all-time high, and how does
-that compare with its earlier falls? See \code{\link[=drawdown_episodes]{drawdown_episodes()}} for how
-the falls are found.
+Computes how far a coin is below its all-time high, and how that compares with
+its earlier falls, found as in \code{\link[=drawdown_episodes]{drawdown_episodes()}}.
+}
+\details{
+\strong{Now}: the last close against the all-time high, the lowest close since that
+high, the rise the price needs to get back to it, and the earlier falls that went at least
+as deep as the current one has so far: how many days they took to get back to their high.
 
-\strong{Now}: the last close against the all-time high, the lowest close since
-that high, the rise the price needs to get back to it, and the earlier
-falls that went at least as deep as the current one has so far: how many
-days they took to get back to their high.
+\strong{The history}: the falls of at least \code{min_depth} percent, the deepest first, the share
+of days that closed that far below the high, and the days that closed at a new all-time
+high.
 
-\strong{The history}: the falls of at least \code{min_depth} percent, the deepest
-first, the share of days that closed that far below the high, and the
-days that closed at a new all-time high.
+With the close \eqn{P_t} of day \eqn{t} and the highest close up to that day
+\eqn{H_t = \max_{s \le t} P_s}, the drawdown of the day, in percent, is
+\deqn{D_t = \left(\frac{P_t}{H_t} - 1\right) \times 100}
+Of the last day \eqn{n}, the rise needed to get back to the high is
+\deqn{\left(\frac{H_n}{P_n} - 1\right) \times 100}
+With \eqn{m} the \code{min_depth}, the share of the days that closed at least \eqn{m} percent
+below the high is
+\deqn{share\_under = \frac{100}{n} \sum_{t=1}^{n} 1(D_t \le -m)}
+where \eqn{1(\cdot)} is 1 when its condition holds and 0 otherwise, and the number of new
+highs is \eqn{\sum_{t=2}^{n} 1(P_t > H_{t-1})}.
 }
 \examples{
-btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
-analysis <- drawdown_analysis(history = btc)
+# a coin of 3 years, with random daily returns
+set.seed(1)
+history <- data.frame(
+  name_symbol = "Alpha (A)",
+  timestamp = as.Date("2023-01-01") + 0:1095,
+  close = 100 * exp(cumsum(stats::rnorm(1096, sd = 0.03)))
+)
+analysis <- drawdown_analysis(history = history)
 analysis$now$drawdown_pct
 analysis$episodes
 drawdown_text(analysis = analysis)

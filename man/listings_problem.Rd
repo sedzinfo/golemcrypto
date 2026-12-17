@@ -2,20 +2,22 @@
 % Please edit documentation in R/fct_data.R
 \name{listings_problem}
 \alias{listings_problem}
-\title{Why the market listings cannot be downloaded}
+\title{Explain why the market listings cannot be downloaded}
 \usage{
 listings_problem(info = key_info())
 }
 \arguments{
-\item{info}{The answer of \code{\link[=key_info]{key_info()}}.}
+\item{info}{answer of \code{\link[=key_info]{key_info()}}}
 }
 \value{
-A character string for the visitors of the app.
+character string for the visitors of the app
 }
 \description{
-Tells the visitors of the app when the API key has used up its
-credits for the month or the day, and when the limit resets. For any other
-failure, it says that the download is tried again in 10 minutes.
+Tells the visitors of the app when the API key has used up its credits for the
+month or the day, and when the limit resets.
+}
+\details{
+For any other failure, it says that the download is tried again in 10 minutes.
 }
 \examples{
 info <- list(

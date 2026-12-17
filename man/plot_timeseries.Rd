@@ -2,7 +2,7 @@
 % Please edit documentation in R/fct_plots.R
 \name{plot_timeseries}
 \alias{plot_timeseries}
-\title{Candlestick chart of a coin's prices}
+\title{Plot the candlestick chart of a coin}
 \usage{
 plot_timeseries(
   history,
@@ -14,35 +14,31 @@ plot_timeseries(
 )
 }
 \arguments{
-\item{history}{Price history of one coin from \code{\link[=get_history]{get_history()}}. The
-averages and the drawdown use the whole history, so pass all of it and
-zoom with the range buttons.}
+\item{history}{price history of one coin from \code{\link[=get_history]{get_history()}}; the averages and the drawdown use the whole history, so pass all of it and zoom with the range buttons}
 
-\item{mode}{\code{"light"} (the default) or \code{"dark"}, to suit a light or dark
-page.}
+\item{mode}{\code{"light"} (the default) or \code{"dark"}, to suit a light or dark page}
 
-\item{averages}{Days of the moving averages to draw (see
-\code{\link[=moving_average]{moving_average()}}), or \code{NULL} for none.}
+\item{averages}{days of the moving averages to draw (see \code{\link[=moving_average]{moving_average()}}), or \code{NULL} for none}
 
-\item{show_drawdown}{\code{TRUE} to add the drawdown chart (see \code{\link[=drawdown]{drawdown()}}).}
+\item{show_drawdown}{\code{TRUE} to add the drawdown chart (see \code{\link[=drawdown]{drawdown()}})}
 
-\item{bollinger}{\code{TRUE} to add the 20-day Bollinger bands to the prices
-(see \code{\link[=bollinger_bands]{bollinger_bands()}}).}
+\item{bollinger}{\code{TRUE} to add the 20-day Bollinger bands to the prices (see \code{\link[=bollinger_bands]{bollinger_bands()}})}
 
-\item{show_rsi}{\code{TRUE} to add a chart of the 14-day relative strength
-index under the prices (see \code{\link[=rsi]{rsi()}}), with dashed lines at 30 and 70.}
+\item{show_rsi}{\code{TRUE} to add a chart of the 14-day relative strength index under the prices (see \code{\link[=rsi]{rsi()}}), with dashed lines at 30 and 70}
 }
 \value{
-A plotly object.
+plotly object
 }
 \description{
-Plots the daily open, high, low and close prices, with a line
-through the close, its moving averages, date range buttons and a range
-slider. Underneath, smaller charts show the trading volume and the
-drawdown: how far the price is below its all-time high so far. A click on
-a legend entry hides or shows that line. On request, the Bollinger bands
-are drawn around the prices, and a panel of the relative strength index,
-whose axis always runs from 0 to 100, right under them.
+Plots the daily open, high, low and close prices, with a line through the close, its moving averages, date range buttons and a range slider.
+}
+\details{
+Underneath, smaller charts show the trading volume and the
+drawdown: how far the price is below its all-time high so far, in percent,
+\deqn{d_t = \left(\frac{P_t}{\max_{s \le t} P_s} - 1\right) \times 100}
+where \eqn{P_t} is the close of day \eqn{t}. A click on a legend entry hides or shows that line.
+On request, the Bollinger bands are drawn around the prices, and a panel of the
+relative strength index, whose axis always runs from 0 to 100, right under them.
 
 The vertical axes follow the days in view: zoomed in, each runs from the
 lowest to the highest value of those days, so a week's candles fill the
@@ -51,10 +47,20 @@ high. The Linear and Log buttons switch the axis of the prices; on the log
 axis equal distances are equal percentages, which suits the whole history.
 }
 \examples{
-btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
-plot_timeseries(history = btc)
+set.seed(1)
+prices <- data.frame(
+  name = "Alpha",
+  name_symbol = "Alpha (A)",
+  timestamp = as.Date("2024-01-01") + 0:299,
+  close = 100 * exp(cumsum(rnorm(300, mean = 0.001, sd = 0.02)))
+)
+prices$open <- prices$close * 0.99
+prices$high <- prices$close * 1.02
+prices$low <- prices$close * 0.97
+prices$volume <- 1e6
+plot_timeseries(history = prices)
 # shorter averages, and no drawdown chart
-plot_timeseries(history = btc, averages = c(20, 100), show_drawdown = FALSE)
+plot_timeseries(history = prices, averages = c(20, 100), show_drawdown = FALSE)
 # with the Bollinger bands and the RSI
-plot_timeseries(history = btc, bollinger = TRUE, show_rsi = TRUE)
+plot_timeseries(history = prices, bollinger = TRUE, show_rsi = TRUE)
 }

@@ -2,30 +2,30 @@
 % Please edit documentation in R/mod_about.R
 \name{mod_about_server}
 \alias{mod_about_server}
-\title{About module - server}
+\title{Run the About tab}
 \usage{
 mod_about_server(id, dark_mode)
 }
 \arguments{
-\item{id}{Character. Module namespace id, must match the id used in
-\code{\link[=mod_about_ui]{mod_about_ui()}}.}
+\item{id}{module namespace id, a string, must match the id used in \code{\link[=mod_about_ui]{mod_about_ui()}}}
 
-\item{dark_mode}{Reactive returning \code{"light"} or \code{"dark"}, the mode of the
-app.}
+\item{dark_mode}{reactive returning \code{"light"} or \code{"dark"}, the mode of the app}
 }
 \value{
-None. Called for its side effect of registering the module server.
+none; called for its side effect of registering the module server
 }
 \description{
-Draws the example of the linear and log axes in the light or
-dark mode of the app.
+Draws the example of the linear and log axes in the light or dark mode of
+the app.
 }
 \examples{
-\dontrun{
-# inside app_server():
-function(input, output, session) {
-  mod_about_server(id = "about", dark_mode = reactive(input$dark_mode))
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
+# the module on a page of its own, without the styles of the app
+ui <- shiny::fluidPage(golemcrypto:::mod_about_ui(id = "about"))
+server <- function(input, output, session) {
+  golemcrypto:::mod_about_server(id = "about", dark_mode = shiny::reactive("light"))
 }
-}
+shiny::shinyApp(ui = ui, server = server)
+\dontshow{\}) # examplesIf}
 }
 \keyword{internal}

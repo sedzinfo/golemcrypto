@@ -7,26 +7,29 @@
 download_history(coin, start_date)
 }
 \arguments{
-\item{coin}{One row of \code{\link[=get_coins]{get_coins()}}.}
+\item{coin}{one row of \code{\link[=get_coins]{get_coins()}}}
 
-\item{start_date}{Date. The first day to download.}
+\item{start_date}{date of the first day to download}
 }
 \value{
-The price history of the coin, as described in \code{\link[=get_history]{get_history()}},
-or \code{NULL} when nothing could be downloaded.
+price history of the coin, as described in \code{\link[=get_history]{get_history()}}, or \code{NULL} when nothing
+could be downloaded
 }
 \description{
-Downloads the daily USD prices with \code{\link[crypto2:crypto_history]{crypto2::crypto_history()}},
-in requests of 400 days. A failed download is reported as a message instead
-of an error.
+Downloads the daily USD prices with \code{\link[crypto2:crypto_history]{crypto2::crypto_history()}}, in requests
+of 400 days.
+}
+\details{
+A failed download is reported as a message instead of an error.
 }
 \examples{
-\dontrun{
-coins <- get_coins()
-golemcrypto:::download_history(
-  coin = coins[coins$name_symbol == "Bitcoin (BTC)", ],
-  start_date = Sys.Date() - 30
-)
+# the download needs an internet connection
+coins <- try(get_coins())
+if (!inherits(coins, "try-error")) {
+  golemcrypto:::download_history(
+    coin = coins[coins$name_symbol == "Bitcoin (BTC)", ],
+    start_date = Sys.Date() - 30
+  )
 }
 }
 \keyword{internal}

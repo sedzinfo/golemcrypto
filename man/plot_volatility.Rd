@@ -2,36 +2,47 @@
 % Please edit documentation in R/fct_plots.R
 \name{plot_volatility}
 \alias{plot_volatility}
-\title{Volatility chart of a coin}
+\title{Plot the volatility of a coin}
 \usage{
 plot_volatility(analysis, mode = "light", days = 90, context_days = 30)
 }
 \arguments{
-\item{analysis}{The result of \code{\link[=volatility_analysis]{volatility_analysis()}}.}
+\item{analysis}{the result of \code{\link[=volatility_analysis]{volatility_analysis()}}}
 
-\item{mode}{\code{"light"} (the default) or \code{"dark"}, to suit a light or dark
-page.}
+\item{mode}{\code{"light"} (the default) or \code{"dark"}, to suit a light or dark page}
 
-\item{days}{Days of the middle panel.}
+\item{days}{days of the middle panel}
 
-\item{context_days}{Closes before the forecast in the lower panel.}
+\item{context_days}{closes before the forecast in the lower panel}
 }
 \value{
-A plotly object.
+plotly object
 }
 \description{
-Three panels. The upper one is the volatility of every
+Plots three panels: the volatility over the whole history, the last days in standard deviations, and the forecast of the next days.
+}
+\details{
+The upper panel is the volatility of every
 \code{month_days}-day period over the whole history, annualized, with its
 median and 95th percentile: where the line is now shows how rough the
-last month was. The middle one shows each of the last \code{days} days as a bar
+last month was. With the log returns \eqn{r_t}, it is
+\deqn{\sigma_t = 100 \cdot \sqrt{365} \cdot \mathrm{sd}(r_{t-m+1}, \dots, r_t)}
+for \eqn{m} days. The middle panel shows each of the last \code{days} days as a bar
 of its move in the standard deviations the GARCH model expected for it,
-red for falls and green for rises, with lines at 2 and 4 standard
-deviations. The lower one shows the last \code{context_days} closes and the
+\eqn{z_t = e_t / \sigma_t}, with \eqn{e_t} the residual and \eqn{\sigma_t} the
+model's standard deviation of the day, red for falls and green for rises, with lines at 2 and 4 standard
+deviations. The lower panel shows the last \code{context_days} closes and the
 forecast of the next days: the median close, and the ranges of the middle
 half and of probability \code{level} (see \code{\link[=volatility_analysis]{volatility_analysis()}}). Without a
 GARCH model only the upper panel is drawn.
 }
 \examples{
-btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
-plot_volatility(analysis = volatility_analysis(history = btc))
+set.seed(1)
+prices <- data.frame(
+  name = "Alpha",
+  name_symbol = "Alpha (A)",
+  timestamp = as.Date("2024-01-01") + 0:999,
+  close = 100 * exp(cumsum(rnorm(1000, mean = 0.001, sd = 0.02)))
+)
+plot_volatility(analysis = volatility_analysis(history = prices))
 }

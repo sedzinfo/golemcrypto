@@ -2,29 +2,30 @@
 % Please edit documentation in R/fct_plots.R
 \name{plot_compare}
 \alias{plot_compare}
-\title{Line chart of normalized close prices}
+\title{Plot normalized close prices}
 \usage{
 plot_compare(prices, mode = "light", base = NULL)
 }
 \arguments{
-\item{prices}{Prices from \code{\link[=normalize_prices]{normalize_prices()}}.}
+\item{prices}{prices from \code{\link[=normalize_prices]{normalize_prices()}}}
 
-\item{mode}{\code{"light"} (the default) or \code{"dark"}, to suit a light or dark
-page.}
+\item{mode}{\code{"light"} (the default) or \code{"dark"}, to suit a light or dark page}
 
-\item{base}{\code{NULL} for the normalized prices, or the \code{name_symbol} of the
-coin that \code{prices}, from \code{\link[=relative_prices]{relative_prices()}}, are relative to, for the
-title and a dashed line at 100, where a coin did as well as the base.}
+\item{base}{\code{NULL} for the normalized prices, or the \code{name_symbol} of the coin that \code{prices}, from \code{\link[=relative_prices]{relative_prices()}}, are relative to, for the title and a dashed line at 100, where a coin did as well as the base}
 }
 \value{
-A plotly object.
+plotly object
 }
 \description{
-One line per coin, with buttons that switch the y axis between
-a linear and a log scale.
+Plots one line per coin, with buttons that switch the y axis between a linear and a log scale.
 }
 \examples{
-history <- get_history(labels = c("Bitcoin (BTC)", "Ethereum (ETH)", "Solana (SOL)"))
+set.seed(1)
+history <- data.frame(
+  name_symbol = rep(c("Bitcoin (BTC)", "Ethereum (ETH)", "Solana (SOL)"), each = 100),
+  timestamp = rep(as.Date("2024-01-01") + 0:99, 3),
+  close = 100 * exp(as.vector(replicate(3, cumsum(rnorm(100, mean = 0.001, sd = 0.02)))))
+)
 plot_compare(prices = normalize_prices(history = history))
 # against Bitcoin
 plot_compare(

@@ -1,25 +1,33 @@
 ##########################################################################################
-#
+# DRAWDOWN EPISODES
 ##########################################################################################
-#' @title Falls of the price from its all-time high
-#' @description Splits a price history into its falls, the drawdown episodes.
-#' A fall starts on the last close at an all-time high, the peak, goes down
-#' to its lowest close, the trough, and ends on the first close back at or
-#' above the peak. The last fall is still going on when the price has not got
-#' back to its high. The highs are those of the history given: for a coin
-#' whose history starts after its real all-time high, the first fall starts
-#' on the first day.
-#' @param close Numeric vector of close prices, sorted by date.
-#' @param date Dates of the closes.
-#' @param min_depth Smallest fall to keep, in percent below the peak: 20
-#'   keeps the falls that went at least 20% down. The default, 0, keeps them
-#'   all.
-#' @return A data frame with a row per fall, the deepest first:
+#' @title Split a price history into falls
+#' @description Splits a price history into its falls from the all-time high, the drawdown
+#'   episodes.
+#' @details A fall starts on the last close at an all-time high, the peak, goes down to its
+#'   lowest close, the trough, and ends on the first close back at or above the peak. The last
+#'   fall is still going on when the price has not gotten back to its high. The highs are those of
+#'   the history given: for a coin whose history starts after its real all-time high, the first
+#'   fall starts on the first day.
+#'
+#'   With the peak price \eqn{P_{peak}} and the trough price \eqn{P_{trough}}, the depth of a
+#'   fall in percent is
+#'   \deqn{depth = \left(\frac{P_{trough}}{P_{peak}} - 1\right) \times 100}
+#'   and, with the dates of the peak, the trough and the recovery,
+#'   \deqn{days\_to\_trough = d_{trough} - d_{peak}, \quad
+#'   days\_to\_recover = d_{recovery} - d_{trough}, \quad
+#'   days\_total = d_{recovery} - d_{peak}}
+#'   where \eqn{d_{recovery}} is the last date while the fall goes on.
+#' @param close numeric vector of close prices, sorted by date
+#' @param date dates of the closes
+#' @param min_depth smallest fall to keep, in percent below the peak: 20 keeps the falls that
+#'   went at least 20% down, and the default, 0, keeps them all
+#' @return data frame with a row per fall, the deepest first:
 #'   `peak_date` and `peak_price`, `trough_date` and `trough_price`,
 #'   `depth_pct` (from -100 to 0), `days_to_trough` (from the peak),
 #'   `recovery_date` (`NA` while the fall goes on), `days_to_recover` (from
 #'   the trough), `days_total` (from the peak to the recovery, or to the last
-#'   date while the fall goes on) and `ongoing`.
+#'   date while the fall goes on) and `ongoing`
 #' @export
 #' @examples
 #' drawdown_episodes(close = c(100, 120, 90, 130, 65, 70), date = as.Date("2026-01-01") + 0:5)
@@ -55,28 +63,35 @@ drawdown_episodes <- function(close, date, min_depth = 0) {
   episodes <- episodes[episodes$depth_pct <= -min_depth, ]
   episodes <- episodes[order(episodes$depth_pct, episodes$peak_date), ]
   rownames(episodes) <- NULL
-  episodes
+  return(episodes)
 }
 ##########################################################################################
-#
+# DRAWDOWN ANALYSIS
 ##########################################################################################
-#' @title Drawdown analysis of a coin
-#' @description How far is the coin below its all-time high, and how does
-#' that compare with its earlier falls? See [drawdown_episodes()] for how
-#' the falls are found.
+#' @title Analyze the drawdowns of a coin
+#' @description Computes how far a coin is below its all-time high, and how that compares with
+#'   its earlier falls, found as in [drawdown_episodes()].
+#' @details **Now**: the last close against the all-time high, the lowest close since that
+#'   high, the rise the price needs to get back to it, and the earlier falls that went at least
+#'   as deep as the current one has so far: how many days they took to get back to their high.
 #'
-#' **Now**: the last close against the all-time high, the lowest close since
-#' that high, the rise the price needs to get back to it, and the earlier
-#' falls that went at least as deep as the current one has so far: how many
-#' days they took to get back to their high.
+#'   **The history**: the falls of at least `min_depth` percent, the deepest first, the share
+#'   of days that closed that far below the high, and the days that closed at a new all-time
+#'   high.
 #'
-#' **The history**: the falls of at least `min_depth` percent, the deepest
-#' first, the share of days that closed that far below the high, and the
-#' days that closed at a new all-time high.
-#' @param history Price history of one coin from [get_history()], with all
-#'   of it: the highs are those of the history given.
-#' @param min_depth Smallest fall of the history to list, in percent below
-#'   the high.
+#'   With the close \eqn{P_t} of day \eqn{t} and the highest close up to that day
+#'   \eqn{H_t = \max_{s \le t} P_s}, the drawdown of the day, in percent, is
+#'   \deqn{D_t = \left(\frac{P_t}{H_t} - 1\right) \times 100}
+#'   Of the last day \eqn{n}, the rise needed to get back to the high is
+#'   \deqn{\left(\frac{H_n}{P_n} - 1\right) \times 100}
+#'   With \eqn{m} the `min_depth`, the share of the days that closed at least \eqn{m} percent
+#'   below the high is
+#'   \deqn{share\_under = \frac{100}{n} \sum_{t=1}^{n} 1(D_t \le -m)}
+#'   where \eqn{1(\cdot)} is 1 when its condition holds and 0 otherwise, and the number of new
+#'   highs is \eqn{\sum_{t=2}^{n} 1(P_t > H_{t-1})}.
+#' @param history price history of one coin from [get_history()], with all of it: the highs
+#'   are those of the history given
+#' @param min_depth smallest fall of the history to list, in percent below the high
 #' @return `NULL` when there are fewer than 2 prices, or a list with:
 #'   \describe{
 #'     \item{coin, first_date, last_date, min_depth}{What was analyzed.}
@@ -101,13 +116,19 @@ drawdown_episodes <- function(close, date, min_depth = 0) {
 #'   }
 #' @export
 #' @examples
-#' btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
-#' analysis <- drawdown_analysis(history = btc)
+#' # a coin of 3 years, with random daily returns
+#' set.seed(1)
+#' history <- data.frame(
+#'   name_symbol = "Alpha (A)",
+#'   timestamp = as.Date("2023-01-01") + 0:1095,
+#'   close = 100 * exp(cumsum(stats::rnorm(1096, sd = 0.03)))
+#' )
+#' analysis <- drawdown_analysis(history = history)
 #' analysis$now$drawdown_pct
 #' analysis$episodes
 #' drawdown_text(analysis = analysis)
 drawdown_analysis <- function(history, min_depth = 20) {
-  check_one_coin(history)
+  check_one_coin(history = history)
   history <- history[is.finite(history$close) & history$close > 0, ]
   history <- history[order(history$timestamp), ]
   n <- nrow(history)
@@ -117,8 +138,8 @@ drawdown_analysis <- function(history, min_depth = 20) {
   close <- history$close
   date <- as.Date(history$timestamp)
   high <- cummax(close)
-  from_high <- drawdown(close)
-  all <- drawdown_episodes(close, date)
+  from_high <- drawdown(close = close)
+  all <- drawdown_episodes(close = close, date = date)
   at_high <- max(which(close >= high))
   now <- list(
     date = date[n],
@@ -142,7 +163,7 @@ drawdown_analysis <- function(history, min_depth = 20) {
   } else {
     now$previous <- utils::head(episodes[order(episodes$peak_date, decreasing = TRUE), ], 1)
   }
-  list(
+  result <- list(
     coin = unique(history$name_symbol),
     first_date = date[1],
     last_date = date[n],
@@ -153,23 +174,41 @@ drawdown_analysis <- function(history, min_depth = 20) {
     share_under = mean(from_high <= -min_depth) * 100,
     new_highs = sum(close[-1] > high[-n])
   )
+  return(result)
 }
 ##########################################################################################
-#
+# NUMBER AND DATE FORMATS
 ##########################################################################################
-#' @title Number and date formats of the drawdown text
+#' @title Write a date with its year
+#' @description Writes a date as day, month and year, such as "10 Nov 2021".
+#' @param date dates
+#' @return character vector, one string per date
 #' @noRd
 #' @examples
 #' \dontrun{
 #' long_date(date = as.Date("2021-11-10"))
 #' }
-long_date <- function(date) paste(short_date(date), format(date, "%Y"))
+long_date <- function(date) {
+  result <- paste(short_date(date = date), format(date, "%Y"))
+  return(result)
+}
+#' @title Write a number of days
+#' @description Writes a number of days with its unit, such as "1 day" or "1,234 days".
+#' @param days numbers of days
+#' @return character vector, one string per number
 #' @noRd
 #' @examples
 #' \dontrun{
 #' days_text(days = c(1, 1234))
 #' }
-days_text <- function(days) paste(fmt(days, 0), ifelse(!is.na(days) & days == 1, "day", "days"))
+days_text <- function(days) {
+  result <- paste(fmt(x = days, digits = 0), ifelse(!is.na(days) & days == 1, "day", "days"))
+  return(result)
+}
+#' @title Write a spread of days
+#' @description Writes one number of days, or the range and the median of several.
+#' @param days numbers of days
+#' @return character string, such as "30 to 400 days (median 120)"
 #' @noRd
 #' @examples
 #' \dontrun{
@@ -178,105 +217,139 @@ days_text <- function(days) paste(fmt(days, 0), ifelse(!is.na(days) & days == 1,
 #' }
 spread_text <- function(days) {
   if (length(days) == 1) {
-    days_text(days)
+    result <- days_text(days = days)
   } else {
-    sprintf("%s to %s days (median %s)", fmt(min(days), 0), fmt(max(days), 0), fmt(stats::median(days), 0))
+    result <- sprintf(
+      "%s to %s days (median %s)",
+      fmt(x = min(days), digits = 0), fmt(x = max(days), digits = 0), fmt(x = stats::median(days), digits = 0)
+    )
   }
+  return(result)
 }
+#' @title Write a number of falls
+#' @description Writes a number of falls with its unit, such as "1 fall" or "12 falls".
+#' @param count number of falls
+#' @return character string
 #' @noRd
 #' @examples
 #' \dontrun{
 #' falls_text(count = 1)
 #' falls_text(count = 12)
 #' }
-falls_text <- function(count) if (count == 1) "1 fall" else paste(fmt(count, 0), "falls")
-##########################################################################################
-#
-##########################################################################################
-#' @title The drawdown analysis in words
-#' @description Sentences built from the numbers of [drawdown_analysis()],
-#' for the Drawdowns tab.
-#' @param analysis The result of [drawdown_analysis()].
-#' @return A list with `now` and `history`, each with a `headline` and
-#'   `points`, a character vector of sentences.
-#' @export
-#' @examples
-#' btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
-#' drawdown_text(analysis = drawdown_analysis(history = btc))
-drawdown_text <- function(analysis) {
-  list(now = drawdown_now_text(analysis), history = drawdown_history_text(analysis))
+falls_text <- function(count) {
+  result <- if (count == 1) "1 fall" else paste(fmt(x = count, digits = 0), "falls")
+  return(result)
 }
 ##########################################################################################
-#
+# DRAWDOWN TEXT
 ##########################################################################################
-#' @title The current fall in words
-#' @param analysis The result of [drawdown_analysis()].
-#' @return A list with a `headline` and `points`.
+#' @title Write the drawdown analysis in words
+#' @description Builds sentences from the numbers of [drawdown_analysis()], for the Drawdowns
+#'   tab.
+#' @param analysis result of [drawdown_analysis()]
+#' @return list with `now` and `history`, each with a `headline` and `points`, a character
+#'   vector of sentences
+#' @export
+#' @examples
+#' # a coin of 3 years, with random daily returns
+#' set.seed(1)
+#' history <- data.frame(
+#'   name_symbol = "Alpha (A)",
+#'   timestamp = as.Date("2023-01-01") + 0:1095,
+#'   close = 100 * exp(cumsum(stats::rnorm(1096, sd = 0.03)))
+#' )
+#' drawdown_text(analysis = drawdown_analysis(history = history))
+drawdown_text <- function(analysis) {
+  result <- list(now = drawdown_now_text(analysis = analysis), history = drawdown_history_text(analysis = analysis))
+  return(result)
+}
+##########################################################################################
+# CURRENT FALL TEXT
+##########################################################################################
+#' @title Write the current fall in words
+#' @description Builds the sentences about the current fall of a coin from its all-time high.
+#' @param analysis result of [drawdown_analysis()]
+#' @return list with a `headline` and `points`
 #' @keywords internal
 #' @examples
-#' btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
-#' golemcrypto:::drawdown_now_text(analysis = drawdown_analysis(history = btc))
+#' # a coin of 3 years, with random daily returns
+#' set.seed(1)
+#' history <- data.frame(
+#'   name_symbol = "Alpha (A)",
+#'   timestamp = as.Date("2023-01-01") + 0:1095,
+#'   close = 100 * exp(cumsum(stats::rnorm(1096, sd = 0.03)))
+#' )
+#' golemcrypto:::drawdown_now_text(analysis = drawdown_analysis(history = history))
 drawdown_now_text <- function(analysis) {
   now <- analysis$now
   depth <- analysis$min_depth
   if (now$drawdown_pct == 0) {
     previous <- now$previous
     points <- c(
-      sprintf("The last close, %s on %s, is the highest in the coin's history.", price_text(now$close), long_date(now$date)),
+      sprintf("The last close, %s on %s, is the highest in the coin's history.", price_text(x = now$close), long_date(date = now$date)),
       if (nrow(previous) == 0) {
         sprintf("It has had no fall of %d%% or more from a high.", depth)
       } else {
         sprintf(
           "The last fall of %d%% or more went %s%% from the high of %s, down to %s on %s; the price was back at the high on %s, %s after the peak.",
-          depth, signed(previous$depth_pct), long_date(previous$peak_date), price_text(previous$trough_price),
-          long_date(previous$trough_date), long_date(previous$recovery_date), days_text(previous$days_total)
+          depth, signed(x = previous$depth_pct), long_date(date = previous$peak_date), price_text(x = previous$trough_price),
+          long_date(date = previous$trough_date), long_date(date = previous$recovery_date), days_text(days = previous$days_total)
         )
       }
     )
     return(list(headline = "Now: at an all-time high", points = points))
   }
   earlier <- now$earlier
-  rank <- if (now$rank == 1) "its deepest fall ever" else paste("its", ordinal(now$rank), "deepest fall")
+  rank <- if (now$rank == 1) "its deepest fall ever" else paste("its", ordinal(x = now$rank), "deepest fall")
   points <- c(
     sprintf(
       "The all-time high: %s on %s, %s ago. The lowest close since: %s on %s, %s%%.",
-      price_text(now$high_price), long_date(now$high_date), days_text(now$days_since_high),
-      price_text(now$low_price), long_date(now$low_date), signed(now$deepest_pct)
+      price_text(x = now$high_price), long_date(date = now$high_date), days_text(days = now$days_since_high),
+      price_text(x = now$low_price), long_date(date = now$low_date), signed(x = now$deepest_pct)
     ),
-    sprintf("Back to the high takes a rise of %s%% from the last close of %s.", signed(now$rise_needed_pct), price_text(now$close)),
+    sprintf("Back to the high takes a rise of %s%% from the last close of %s.", signed(x = now$rise_needed_pct), price_text(x = now$close)),
     if (nrow(earlier) == 0) {
-      sprintf("No earlier fall went as deep as %s%%.", signed(now$deepest_pct))
+      sprintf("No earlier fall went as deep as %s%%.", signed(x = now$deepest_pct))
     } else {
       sprintf(
         "Earlier falls as deep as %s%% or deeper: %d. They got back to their high %s after the peak, and %s after the trough. This fall has lasted %s so far.",
-        signed(now$deepest_pct), nrow(earlier), spread_text(earlier$days_total), spread_text(earlier$days_to_recover),
-        days_text(now$days_since_high)
+        signed(x = now$deepest_pct), nrow(earlier), spread_text(days = earlier$days_total), spread_text(days = earlier$days_to_recover),
+        days_text(days = now$days_since_high)
       )
     }
   )
-  list(
-    headline = sprintf("Now: %s%% from the all-time high, in %s", signed(now$drawdown_pct), rank),
+  result <- list(
+    headline = sprintf("Now: %s%% from the all-time high, in %s", signed(x = now$drawdown_pct), rank),
     points = points
   )
+  return(result)
 }
 ##########################################################################################
-#
+# HISTORY OF FALLS TEXT
 ##########################################################################################
-#' @title The falls of the history in words
-#' @param analysis The result of [drawdown_analysis()].
-#' @return A list with a `headline` and `points`.
+#' @title Write the falls of the history in words
+#' @description Builds the sentences about the deepest fall, the typical fall and the days
+#'   under the high of a coin's history.
+#' @param analysis result of [drawdown_analysis()]
+#' @return list with a `headline` and `points`
 #' @keywords internal
 #' @examples
-#' btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
-#' golemcrypto:::drawdown_history_text(analysis = drawdown_analysis(history = btc))
+#' # a coin of 3 years, with random daily returns
+#' set.seed(1)
+#' history <- data.frame(
+#'   name_symbol = "Alpha (A)",
+#'   timestamp = as.Date("2023-01-01") + 0:1095,
+#'   close = 100 * exp(cumsum(stats::rnorm(1096, sd = 0.03)))
+#' )
+#' golemcrypto:::drawdown_history_text(analysis = drawdown_analysis(history = history))
 drawdown_history_text <- function(analysis) {
   episodes <- analysis$episodes
   depth <- analysis$min_depth
-  since <- long_date(analysis$first_date)
+  since <- long_date(date = analysis$first_date)
   days <- as.numeric(analysis$last_date - analysis$first_date) + 1
   highs <- sprintf(
     "Of its %s, %s%% closed %d%% or more below the high so far, and %s set a new all-time high.",
-    days_text(days), fmt(analysis$share_under, 0), depth, if (analysis$new_highs == 0) "no day" else days_text(analysis$new_highs)
+    days_text(days = days), fmt(x = analysis$share_under, digits = 0), depth, if (analysis$new_highs == 0) "no day" else days_text(days = analysis$new_highs)
   )
   if (nrow(episodes) == 0) {
     return(list(headline = sprintf("Since %s: no fall of %d%% or more", since, depth), points = highs))
@@ -285,42 +358,48 @@ drawdown_history_text <- function(analysis) {
   end <- if (deepest$ongoing) {
     "it has not got back to the high yet"
   } else {
-    sprintf("the price was back at the high on %s, %s after the peak", long_date(deepest$recovery_date), days_text(deepest$days_total))
+    sprintf("the price was back at the high on %s, %s after the peak", long_date(date = deepest$recovery_date), days_text(days = deepest$days_total))
   }
   done <- episodes[!episodes$ongoing, ]
   typical <- if (nrow(episodes) >= 3 && nrow(done) >= 2) {
     sprintf(
       "The median fall: %s%%, with the trough %s after the peak; the falls that ended got back to the high a median of %s after it.",
-      signed(stats::median(episodes$depth_pct)), days_text(stats::median(episodes$days_to_trough)), days_text(stats::median(done$days_total))
+      signed(x = stats::median(episodes$depth_pct)), days_text(days = stats::median(episodes$days_to_trough)), days_text(days = stats::median(done$days_total))
     )
   }
-  list(
-    headline = sprintf("Since %s: %s of %d%% or more", since, falls_text(nrow(episodes)), depth),
+  result <- list(
+    headline = sprintf("Since %s: %s of %d%% or more", since, falls_text(count = nrow(episodes)), depth),
     points = c(
       sprintf(
         "The deepest: %s%%, from %s on %s to %s on %s; %s.",
-        signed(deepest$depth_pct), price_text(deepest$peak_price), long_date(deepest$peak_date),
-        price_text(deepest$trough_price), long_date(deepest$trough_date), end
+        signed(x = deepest$depth_pct), price_text(x = deepest$peak_price), long_date(date = deepest$peak_date),
+        price_text(x = deepest$trough_price), long_date(date = deepest$trough_date), end
       ),
       typical,
       highs
     )
   )
+  return(result)
 }
 ##########################################################################################
-#
+# DRAWDOWN TABLE
 ##########################################################################################
-#' @title The falls of a drawdown analysis, as one table
-#' @description The table behind the CSV button of the Drawdowns tab.
-#' @param analysis The result of [drawdown_analysis()].
-#' @return The `episodes` of the analysis, with the depth renamed
-#'   `fall_pct`.
+#' @title Tabulate the falls of a drawdown analysis
+#' @description Builds the table behind the CSV button of the Drawdowns tab.
+#' @param analysis result of [drawdown_analysis()]
+#' @return the `episodes` of the analysis, with the depth renamed `fall_pct`
 #' @keywords internal
 #' @examples
-#' btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
-#' head(golemcrypto:::drawdown_csv(analysis = drawdown_analysis(history = btc)))
+#' # a coin of 3 years, with random daily returns
+#' set.seed(1)
+#' history <- data.frame(
+#'   name_symbol = "Alpha (A)",
+#'   timestamp = as.Date("2023-01-01") + 0:1095,
+#'   close = 100 * exp(cumsum(stats::rnorm(1096, sd = 0.03)))
+#' )
+#' head(golemcrypto:::drawdown_csv(analysis = drawdown_analysis(history = history)))
 drawdown_csv <- function(analysis) {
   episodes <- analysis$episodes
   names(episodes)[names(episodes) == "depth_pct"] <- "fall_pct"
-  episodes
+  return(episodes)
 }

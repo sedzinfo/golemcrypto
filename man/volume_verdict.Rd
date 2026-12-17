@@ -2,20 +2,20 @@
 % Please edit documentation in R/fct_volatility.R
 \name{volume_verdict}
 \alias{volume_verdict}
-\title{How rare a volume is, in words}
+\title{Describe how rare a volume is}
 \usage{
 volume_verdict(one_in_days)
 }
 \arguments{
-\item{one_in_days}{A volume this far from usual comes about once in so many
-days.}
+\item{one_in_days}{a volume this far from usual comes about once in so many days}
 }
 \value{
 "normal", "unusual", "rare" or "very rare", with the thresholds of
-\code{\link[=move_verdict]{move_verdict()}}, or \code{NA}.
+\code{\link[=move_verdict]{move_verdict()}}, or \code{NA}
 }
 \description{
-How rare a volume is, in words
+Describes a volume in words, by how often a volume that far from usual
+comes.
 }
 \examples{
 golemcrypto:::volume_verdict(one_in_days = c(10, 100, 1000, 5000))

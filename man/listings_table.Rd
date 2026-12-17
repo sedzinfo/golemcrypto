@@ -2,26 +2,37 @@
 % Please edit documentation in R/fct_plots.R
 \name{listings_table}
 \alias{listings_table}
-\title{Table of the market listings}
+\title{Tabulate the market listings}
 \usage{
 listings_table(listings)
 }
 \arguments{
-\item{listings}{The \code{data} of \code{\link[=get_listings]{get_listings()}}.}
+\item{listings}{the \code{data} of \code{\link[=get_listings]{get_listings()}}}
 }
 \value{
-A DT datatable.
+DT datatable
 }
 \description{
-A sortable table with 100 rows per page and numbers rounded
-to 2 decimals, showing the price in dollars and the price changes in
-percent. Losses are shaded red and gains green, more strongly the larger the
+Builds a sortable table of the market listings with 100 rows per page, the price in dollars and the price changes in percent.
+}
+\details{
+Numbers are rounded to 2 decimals. Losses are shaded red and gains green, more strongly the larger the
 change, in steps of 0.1 percentile from the 5th to the 95th. Changes near
 zero keep the table's own background, so the table suits the light and the
 dark mode.
 }
 \examples{
-\dontshow{if (nzchar(Sys.getenv("COINMARKETCAP_APIKEY"))) withAutoprint(\{ # examplesIf}
-listings_table(listings = get_listings()$data)
-\dontshow{\}) # examplesIf}
+listings <- data.frame(
+  name_symbol = c("Alpha (A)", "Beta (B)", "Gamma (C)"),
+  USD_price = c(121, 25, 0.5),
+  USD_volume_24h = c(1e9, 5e8, 1e6),
+  USD_percent_change_24h = c(2.5, -4, 0.3),
+  USD_percent_change_7d = c(10, -1, 3),
+  USD_percent_change_30d = c(-5, 20, 0),
+  USD_percent_change_60d = c(7, -12, 1),
+  USD_percent_change_90d = c(30, -40, 2),
+  USD_market_cap = c(2e12, 3e11, 1e9),
+  USD_fully_diluted_market_cap = c(2.1e12, 3e11, 1e9)
+)
+listings_table(listings = listings)
 }

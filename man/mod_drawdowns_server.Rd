@@ -2,38 +2,47 @@
 % Please edit documentation in R/mod_drawdowns.R
 \name{mod_drawdowns_server}
 \alias{mod_drawdowns_server}
-\title{Drawdowns module - server}
+\title{Run the Drawdowns tab}
 \usage{
 mod_drawdowns_server(id, history, dark_mode)
 }
 \arguments{
-\item{id}{Character. Module namespace id, must match the id used in
-\code{\link[=mod_drawdowns_ui]{mod_drawdowns_ui()}}.}
+\item{id}{module namespace id, a string, must match the id used in \code{\link[=mod_drawdowns_ui]{mod_drawdowns_ui()}}}
 
-\item{history}{Reactive returning the price history of the selected coin,
-from \code{\link[=mod_timeseries_server]{mod_timeseries_server()}}.}
+\item{history}{reactive returning the price history of the selected coin, from
+\code{\link[=mod_timeseries_server]{mod_timeseries_server()}}}
 
-\item{dark_mode}{Reactive returning \code{"light"} or \code{"dark"}, the mode of the
-app.}
+\item{dark_mode}{reactive returning \code{"light"} or \code{"dark"}, the mode of the app}
 }
 \value{
-None. Called for its side effect of registering the module server.
+none; called for its side effect of registering the module server
 }
 \description{
-Analyzes the falls of the coin selected in the Timeseries
-tab from its all-time high with \code{\link[=drawdown_analysis]{drawdown_analysis()}}, and shows them in
-words, as a chart and as a table. The CSV file, named like
-\verb{bitcoin-btc-drawdowns-2026-11-06.csv}, holds \code{\link[=drawdown_csv]{drawdown_csv()}}: a row per
-fall of the chosen size.
+Analyzes the falls of the coin selected in the Timeseries tab from its
+all-time high with \code{\link[=drawdown_analysis]{drawdown_analysis()}}, and shows them in words, as a chart and as a
+table.
+}
+\details{
+The CSV file, named like \verb{bitcoin-btc-drawdowns-2026-11-06.csv}, holds
+\code{\link[=drawdown_csv]{drawdown_csv()}}: a row per fall of the chosen size.
 }
 \examples{
-\dontrun{
-# inside app_server():
-function(input, output, session) {
-  dark_mode <- reactive(input$dark_mode)
-  history <- mod_timeseries_server(id = "timeseries", coins = coins, dark_mode = dark_mode)
-  mod_drawdowns_server(id = "drawdowns", history = history, dark_mode = dark_mode)
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
+# the module on a page of its own, without the styles of the app
+history <- data.frame(
+  name_symbol = "Alpha (A)",
+  timestamp = as.Date("2022-01-01") + 0:899,
+  close = 100 * exp(cumsum(c(0, stats::rnorm(n = 899, sd = 0.03))))
+)
+ui <- shiny::fluidPage(golemcrypto:::mod_drawdowns_ui(id = "drawdowns"))
+server <- function(input, output, session) {
+  golemcrypto:::mod_drawdowns_server(
+    id = "drawdowns",
+    history = shiny::reactive(history),
+    dark_mode = shiny::reactive("light")
+  )
 }
-}
+shiny::shinyApp(ui = ui, server = server)
+\dontshow{\}) # examplesIf}
 }
 \keyword{internal}

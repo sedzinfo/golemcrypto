@@ -2,7 +2,7 @@ light <- reactive("light")
 
 test_that("the timeseries module reports a coin it cannot download", {
   testServer(mod_timeseries_server, args = list(coins = coins, dark_mode = light), {
-    expect_message(session$setInputs(coin = "Unknown (X)"), "No coin is labelled")
+    expect_message(session$setInputs(coin = "Unknown (X)"), "No coin is labeled")
     expect_error(output$plot, "Data not available for this coin")
     expect_error(output$csv)
     expect_null(session$getReturned()())
@@ -16,7 +16,7 @@ test_that("the compare module waits for the coin selection, then reports missing
         session$setInputs(coins = "Unknown (X)", start = as.Date("2024-01-01"))
         session$elapse(2000)
       },
-      "No coin is labelled"
+      "No coin is labeled"
     )
     expect_error(output$plot, "Data not available for the selected coins")
   })

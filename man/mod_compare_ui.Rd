@@ -2,35 +2,38 @@
 % Please edit documentation in R/mod_compare.R
 \name{mod_compare_ui}
 \alias{mod_compare_ui}
-\title{Compare module - UI}
+\title{Build the Compare tab}
 \usage{
 mod_compare_ui(id, coins, top_coins)
 }
 \arguments{
-\item{id}{Character. Module namespace id.}
+\item{id}{module namespace id, a string}
 
-\item{coins}{Data frame of coins from \code{\link[=get_coins]{get_coins()}}, whose \code{name_symbol}
-labels fill the picker.}
+\item{coins}{data frame of coins from \code{\link[=get_coins]{get_coins()}}, whose \code{name_symbol} labels fill the
+picker}
 
-\item{top_coins}{Coin labels sorted by market cap; the first three that
-are in \code{coins} are selected at start.}
+\item{top_coins}{coin labels sorted by market cap; the first three that are in \code{coins}
+are selected at start}
 }
 \value{
-A \code{tagList} of Shiny UI elements.
+\code{tagList} of Shiny UI elements
 }
 \description{
-A picker for up to 10 coins, a start date, a coin to show
-the others relative to, a button that downloads the normalized prices as
-CSV, and a chart of the coins' close prices normalized to 100.
+Builds a picker for up to 10 coins, a start date, a coin to show the others
+relative to, a button that downloads the normalized prices as CSV, and a chart of the
+coins' close prices normalized to 100.
 }
 \examples{
-\dontrun{
-coins <- golemcrypto:::get_coins()
+coins <- data.frame(
+  id = 1:3,
+  name = c("Bitcoin", "Ethereum", "Tether"),
+  symbol = c("BTC", "ETH", "USDT"),
+  name_symbol = c("Bitcoin (BTC)", "Ethereum (ETH)", "Tether (USDT)")
+)
 shiny::fluidPage(golemcrypto:::mod_compare_ui(
   id = "compare",
   coins = coins,
   top_coins = c("Bitcoin (BTC)", "Ethereum (ETH)")
 ))
-}
 }
 \keyword{internal}

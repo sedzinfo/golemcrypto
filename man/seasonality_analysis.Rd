@@ -2,7 +2,7 @@
 % Please edit documentation in R/fct_seasonality.R
 \name{seasonality_analysis}
 \alias{seasonality_analysis}
-\title{Seasonality analysis of a coin}
+\title{Analyze the seasonality of a coin}
 \usage{
 seasonality_analysis(
   history,
@@ -10,12 +10,10 @@ seasonality_analysis(
 )
 }
 \arguments{
-\item{history}{Price history of one coin from \code{\link[=get_history]{get_history()}}, with all
-of it.}
+\item{history}{price history of one coin from \code{\link[=get_history]{get_history()}}, with all of it}
 
-\item{period}{\code{"day"}, \code{"week"}, \code{"month"} or \code{"year"}, or a calendar
-effect: \code{"turn"} (the turn of the month), \code{"santa"} (the Santa rally) or
-\code{"half"} (Sell in May).}
+\item{period}{\code{"day"}, \code{"week"}, \code{"month"} or \code{"year"}, or a calendar effect: \code{"turn"}
+(the turn of the month), \code{"santa"} (the Santa rally) or \code{"half"} (Sell in May)}
 }
 \value{
 \code{NULL} when the history has no complete period with one before
@@ -33,22 +31,41 @@ fewer than two groups have returns, or no group has two.}
 }
 }
 \description{
-Do some days of the week, weeks of the year, months or years
-of the halving cycle bring better returns than others? The returns of the
-complete periods (see \code{\link[=seasonal_returns]{seasonal_returns()}}) are summed up by group, and a
-Kruskal-Wallis test asks whether the differences between the groups are
-larger than chance would give. The test compares the ranks of the
-returns, so a few extreme months do not decide it, but it takes the
-returns as independent, which crypto returns are only roughly: calm and
-wild stretches come in runs.
+Asks whether some days of the week, weeks of the year, months or years of the
+halving cycle bring better returns than others.
+}
+\details{
+The returns of the complete periods (see \code{\link[=seasonal_returns]{seasonal_returns()}}) are summed up by
+group, and a Kruskal-Wallis test asks whether the differences between the groups are
+larger than chance would give. The test compares the ranks of the returns, so a few
+extreme months do not decide it, but it takes the returns as independent, which crypto
+returns are only roughly: calm and wild stretches come in runs.
 
-The calendar effects (\code{"turn"}, \code{"santa"} and \code{"half"}, see
-\code{\link[=seasonal_returns]{seasonal_returns()}}) have two groups, the returns in the effect and the
-rest, for which the test is the same as a Wilcoxon rank-sum test.
+Of the \eqn{n_g} returns \eqn{r_i} of a group \eqn{g}, the table has the mean
+\eqn{\bar{r}_g = \frac{1}{n_g} \sum_i r_i}, the median, the best and the worst, and the
+share of the returns above 0,
+\deqn{up\_pct_g = \frac{100}{n_g} \sum_i 1(r_i > 0)}
+With \eqn{k} groups, \eqn{N} returns in all and \eqn{R_g} the sum of the ranks of the
+returns of group \eqn{g} among all of them, the Kruskal-Wallis statistic is
+\deqn{H = \frac{\frac{12}{N (N + 1)} \sum_{g=1}^{k} \frac{R_g^2}{n_g} - 3 (N + 1)}{1 -
+  \sum_j (t_j^3 - t_j) / (N^3 - N)}}
+where \eqn{t_j} is the number of returns tied at the \eqn{j}-th tied value. The p-value
+is the chance that a chi-squared variable with \eqn{k - 1} degrees of freedom is at least
+\eqn{H}.
+
+The calendar effects (\code{"turn"}, \code{"santa"} and \code{"half"}, see \code{\link[=seasonal_returns]{seasonal_returns()}}) have
+two groups, the returns in the effect and the rest, for which the test is the same as a
+Wilcoxon rank-sum test.
 }
 \examples{
-btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
-analysis <- seasonality_analysis(history = btc, period = "month")
+# a coin of 3 years, with random daily returns
+set.seed(1)
+history <- data.frame(
+  name_symbol = "Alpha (A)",
+  timestamp = as.Date("2023-01-01") + 0:1095,
+  close = 100 * exp(cumsum(stats::rnorm(1096, sd = 0.03)))
+)
+analysis <- seasonality_analysis(history = history, period = "month")
 analysis$groups
 analysis$p_value
 seasonality_text(analysis = analysis)

@@ -39,6 +39,16 @@ btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
 
 `volatility_analysis()` asks whether the volatility of the last 30 days, and the move of the last 2 days, are normal for the coin. It compares them with the coin's history and with a GARCH(1,1) model, and forecasts the next 7 days. It needs more than a year of history.
 
+With the close $c_t$ of day $t$, it works on the log returns $r_t = \ln(c_t / c_{t-1})$. The volatility of a period of $m$ days, annualized with 365 days, is
+
+$$\sigma_{month} = s_m \sqrt{365}$$
+
+where $s_m$ is the standard deviation of its $m$ daily returns, and it is compared with the year before by the ratio of variances $F = s_m^2 / s_{year}^2$. The GARCH(1,1) model gives each day a variance that follows the day before:
+
+$$\sigma_t^2 = \omega + \alpha e_{t-1}^2 + \beta \sigma_{t-1}^2$$
+
+where $e_t$ is the return of day $t$ minus its mean, and the model is fitted with Student-t errors. The forecast of the next days, and the value at risk, come from the same variance. The help page of `volatility_analysis()` has the details.
+
 ```{r volatility}
 analysis <- volatility_analysis(history = btc)
 volatility_text(analysis = analysis)$month
@@ -90,7 +100,11 @@ falls <- drawdown_analysis(history = btc)
 drawdown_text(analysis = falls)$now
 ```
 
-The falls are in `falls$episodes`, the deepest first. A fall that has not got back to its high yet is marked `ongoing`:
+The falls are in `falls$episodes`, the deepest first. A fall that has not gotten back to its high yet is marked `ongoing`. With the close $P_t$ of day $t$ and the highest close up to that day $H_t$, the drawdown is
+
+$$D_t = \left( \frac{P_t}{H_t} - 1 \right) \times 100$$
+
+and the depth of a fall is the same ratio at its trough:
 
 ```{r episodes}
 columns <- c("peak_date", "trough_date", "depth_pct", "recovery_date", "days_total", "ongoing")
@@ -126,7 +140,11 @@ or a calendar effect of the stock market, its returns against the rest:
 - `"santa"`, the Santa rally: the last 5 days of December and the first 2 of January;
 - `"half"`, Sell in May: May to October against November to April.
 
-A Kruskal-Wallis test then asks whether the differences could be chance.
+The return of a period is $r_k = (C_k / C_{k-1} - 1) \times 100$, with $C_k$ the last close of period $k$. A Kruskal-Wallis test then asks whether the differences could be chance. With $k$ groups, $N$ returns in all, and $R_g$ the sum of the ranks of the $n_g$ returns of group $g$, its statistic, before the correction for ties, is
+
+$$H = \frac{12}{N (N + 1)} \sum_{g=1}^{k} \frac{R_g^2}{n_g} - 3 (N + 1)$$
+
+and its p-value comes from a chi-squared distribution with $k - 1$ degrees of freedom.
 
 ```{r seasonality}
 months <- seasonality_analysis(history = btc, period = "month")

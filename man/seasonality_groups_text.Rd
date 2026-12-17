@@ -2,26 +2,34 @@
 % Please edit documentation in R/fct_seasonality.R
 \name{seasonality_groups_text}
 \alias{seasonality_groups_text}
-\title{The best and the worst group in words}
+\title{Write the best and the worst group in words}
 \usage{
 seasonality_groups_text(analysis)
 }
 \arguments{
-\item{analysis}{The result of \code{\link[=seasonality_analysis]{seasonality_analysis()}}.}
+\item{analysis}{result of \code{\link[=seasonality_analysis]{seasonality_analysis()}}}
 }
 \value{
-A list with a \code{headline} and \code{points}.
+list with a \code{headline} and \code{points}
 }
 \description{
-By the mean return, among the groups with at least half the
-returns of the largest group: week 53, which only some years have, would
-otherwise often come first or last by luck. A calendar effect gives both
-of its groups, however few the returns of the effect, and how the effect
-is defined.
+Builds the sentences about the best and the worst group by the mean return.
+}
+\details{
+The groups compared are those with at least half the returns of the largest group:
+week 53, which only some years have, would otherwise often come first or last by luck. A
+calendar effect gives both of its groups, however few the returns of the effect, and how
+the effect is defined.
 }
 \examples{
-btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
-analysis <- seasonality_analysis(history = btc, period = "month")
+# a coin of 3 years, with random daily returns
+set.seed(1)
+history <- data.frame(
+  name_symbol = "Alpha (A)",
+  timestamp = as.Date("2023-01-01") + 0:1095,
+  close = 100 * exp(cumsum(stats::rnorm(1096, sd = 0.03)))
+)
+analysis <- seasonality_analysis(history = history, period = "month")
 golemcrypto:::seasonality_groups_text(analysis = analysis)
 }
 \keyword{internal}

@@ -7,34 +7,36 @@
 get_history(labels, start_date = Sys.Date() - 365, coins = get_coins())
 }
 \arguments{
-\item{labels}{Character vector of coin labels, such as "Bitcoin (BTC)",
-from the \code{name_symbol} column of \code{\link[=get_coins]{get_coins()}}.}
+\item{labels}{character vector of coin labels, such as "Bitcoin (BTC)", from the
+\code{name_symbol} column of \code{\link[=get_coins]{get_coins()}}}
 
-\item{start_date}{Date. The first day to get, a year ago by default.}
+\item{start_date}{date of the first day to get, a year ago by default}
 
-\item{coins}{Data frame of coins from \code{\link[=get_coins]{get_coins()}}, to look the labels up.}
+\item{coins}{data frame of coins from \code{\link[=get_coins]{get_coins()}}, to look the labels up}
 }
 \value{
-A data frame with one row per coin and day, sorted by coin and
-date, with the \code{open}, \code{high}, \code{low}, \code{close} and \code{volume} columns,
-\code{timestamp} as a Date and the \code{name_symbol} label. Labels that match no
-coin are left out with a message, and \code{NULL} is returned when no label
-matches or nothing could be downloaded.
+data frame with one row per coin and day, sorted by coin and date, with the
+\code{open}, \code{high}, \code{low}, \code{close} and \code{volume} columns, \code{timestamp} as a Date and the
+\code{name_symbol} label; labels that match no coin are left out with a message, and \code{NULL}
+is returned when no label matches or nothing could be downloaded
 }
 \description{
-Returns the daily USD prices of one or more coins from
-'CoinMarketCap'. Each coin's history is kept on disk between R sessions, and
-once it is more than an hour old only the days since its last day are
-downloaded, so calls are fast and stay below the request limit of
-'CoinMarketCap'. When that limit is hit, crypto2 waits a minute and tries
-again.
+Returns the daily USD prices of one or more coins from 'CoinMarketCap'.
+}
+\details{
+Each coin's history is kept on disk between R sessions, and once it is more than
+an hour old only the days since its last day are downloaded, so calls are fast and stay
+below the request limit of 'CoinMarketCap'. When that limit is hit, crypto2 waits a
+minute and tries again.
 }
 \examples{
-\dontrun{
-btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2020-01-01"))
-plot_timeseries(history = btc)
+# the downloads need an internet connection, and can take a minute
+btc <- try(get_history(labels = "Bitcoin (BTC)", start_date = Sys.Date() - 30))
+if (is.data.frame(btc)) plot_timeseries(history = btc)
 
-history <- get_history(labels = c("Bitcoin (BTC)", "Ethereum (ETH)"))
-plot_compare(prices = normalize_prices(history = history))
-}
+history <- try(get_history(
+  labels = c("Bitcoin (BTC)", "Ethereum (ETH)"),
+  start_date = Sys.Date() - 30
+))
+if (is.data.frame(history)) plot_compare(prices = normalize_prices(history = history))
 }

@@ -2,28 +2,31 @@
 % Please edit documentation in R/fct_volatility.R
 \name{volatility_csv}
 \alias{volatility_csv}
-\title{The daily data of a volatility analysis, as one table}
+\title{Combine the daily data of a volatility analysis into one table}
 \usage{
 volatility_csv(analysis)
 }
 \arguments{
-\item{analysis}{The result of \code{\link[=volatility_analysis]{volatility_analysis()}}.}
+\item{analysis}{result of \code{\link[=volatility_analysis]{volatility_analysis()}}}
 }
 \value{
-A data frame with a row per day, sorted by date: the columns of
-\code{series}, and the forecast columns \code{forecast_sigma}, \code{forecast_low},
-\code{forecast_low_50}, \code{forecast_median}, \code{forecast_high_50} and
-\code{forecast_high}, which are filled on the days ahead only. Without a
-forecast, \code{series} alone.
+data frame with a row per day, sorted by date: the columns of \code{series}, and the
+forecast columns \code{forecast_sigma}, \code{forecast_low}, \code{forecast_low_50},
+\code{forecast_median}, \code{forecast_high_50} and \code{forecast_high}, which are filled on the days
+ahead only; without a forecast, \code{series} alone
 }
 \description{
-The \code{series} of \code{\link[=volatility_analysis]{volatility_analysis()}}, followed by the days
-of its forecast, for the CSV button of the Volatility tab.
+Combines the \code{series} of \code{\link[=volatility_analysis]{volatility_analysis()}} with the days of its
+forecast, for the CSV button of the Volatility tab.
 }
 \examples{
-\dontrun{
-btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
-utils::tail(golemcrypto:::volatility_csv(analysis = volatility_analysis(history = btc)), 10)
-}
+set.seed(1)
+history <- data.frame(
+  name_symbol = "Alpha (A)",
+  timestamp = as.Date("2020-01-01") + 0:1499,
+  close = 100 * exp(cumsum(rnorm(1500, sd = 0.03)))
+)
+analysis <- volatility_analysis(history = history)
+utils::tail(golemcrypto:::volatility_csv(analysis = analysis), 10)
 }
 \keyword{internal}

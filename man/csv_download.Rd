@@ -2,30 +2,30 @@
 % Please edit documentation in R/utils_download.R
 \name{csv_download}
 \alias{csv_download}
-\title{Download handler that saves a data frame as CSV}
+\title{Build a download handler that saves a data frame as CSV}
 \usage{
 csv_download(data, stem)
 }
 \arguments{
-\item{data}{Function or reactive returning the data frame to save.}
+\item{data}{function or reactive returning the data frame to save}
 
-\item{stem}{Start of the file name: a character string, or a function or
-reactive returning one.}
+\item{stem}{start of the file name: a character string, or a function or reactive
+returning one}
 }
 \value{
-A \code{\link[shiny:downloadHandler]{shiny::downloadHandler()}}, to assign to an output.
+\code{\link[shiny:downloadHandler]{shiny::downloadHandler()}}, to assign to an output
 }
 \description{
-Builds the \code{downloadHandler()} behind the CSV buttons of the
-app. The file is named after \code{stem} and today's date, such as
-\verb{top100-2026-10-24.csv}, and written with \code{\link[utils:write.csv]{utils::write.csv()}} without row
-names. When \code{data} or \code{stem} stop with \code{\link[shiny:req]{shiny::req()}} or \code{\link[shiny:validate]{shiny::validate()}},
-the download fails and the app keeps running.
+Builds the \code{downloadHandler()} behind the CSV buttons of the app.
+}
+\details{
+The file is named after \code{stem} and today's date, such as \verb{top100-2026-10-24.csv},
+and written with \code{\link[utils:write.csv]{utils::write.csv()}} without row names. When \code{data} or \code{stem} stop with
+\code{\link[shiny:req]{shiny::req()}} or \code{\link[shiny:validate]{shiny::validate()}}, the download fails and the app keeps running.
 }
 \examples{
-\dontrun{
-# inside a module server, with downloadButton(ns("csv"), "CSV") in its UI:
-output$csv <- golemcrypto:::csv_download(data = reactive(head(mtcars)), stem = "cars")
-}
+# in a module server, assign it to an output with a downloadButton(ns("csv"), "CSV") in
+# its UI: output$csv <- handler
+handler <- golemcrypto:::csv_download(data = function() head(mtcars), stem = "cars")
 }
 \keyword{internal}

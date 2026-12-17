@@ -7,16 +7,20 @@
 shift(x, days)
 }
 \arguments{
-\item{x}{A vector.}
+\item{x}{vector}
 
-\item{days}{Number of days.}
+\item{days}{number of days}
 }
 \value{
-\code{x} without its last \code{days} values, after \code{days} \code{NA}s, so that
-day t holds the value of day t - days.
+\code{x} without its last \code{days} values, after \code{days} \code{NA}s, so that day t holds the
+value of day t - days
 }
 \description{
-Shift a vector later by some days
+Shifts a vector later by some days, filling the start with \code{NA}.
+}
+\details{
+Day \eqn{t} holds the value of day \eqn{t - d}, where \eqn{d} is \code{days}:
+\deqn{y_t = x_{t - d}}
 }
 \examples{
 golemcrypto:::shift(x = 1:5, days = 2)

@@ -1,7 +1,9 @@
 ##########################################################################################
-#
+# RANGE BUTTONS
 ##########################################################################################
 #' @title Date range buttons of the timeseries chart
+#' @description Lists the range buttons of the rangeselector of the timeseries chart.
+#' @return list of the buttons, each a list for a plotly \code{rangeselector}
 #' @noRd
 #' @examples
 #' \dontrun{
@@ -17,11 +19,13 @@ range_buttons <- list(
   list(step = "all")
 )
 ##########################################################################################
-#
+# AVERAGE COLORS
 ##########################################################################################
-#' @title Colors of the moving average lines, in the order of the averages
-#' @description Blue and purple first, which stand out from the orange close
+#' @title Colors of the moving average lines
+#' @description Lists the colors of the moving average lines, in the order of the averages.
+#' @details Blue and purple come first, which stand out from the orange close
 #' line, the green and red candles and the green volume, in light and dark mode.
+#' @return character vector of four hex colors
 #' @noRd
 #' @examples
 #' \dontrun{
@@ -29,46 +33,50 @@ range_buttons <- list(
 #' }
 average_colors <- c("#3b82f6", "#a855f7", "#14b8a6", "#eab308")
 ##########################################################################################
-#
+# TIMESERIES CHART
 ##########################################################################################
-#' @title Candlestick chart of a coin's prices
-#' @description Plots the daily open, high, low and close prices, with a line
-#' through the close, its moving averages, date range buttons and a range
-#' slider. Underneath, smaller charts show the trading volume and the
-#' drawdown: how far the price is below its all-time high so far. A click on
-#' a legend entry hides or shows that line. On request, the Bollinger bands
-#' are drawn around the prices, and a panel of the relative strength index,
-#' whose axis always runs from 0 to 100, right under them.
+#' @title Plot the candlestick chart of a coin
+#' @description Plots the daily open, high, low and close prices, with a line through the close, its moving averages, date range buttons and a range slider.
+#' @details Underneath, smaller charts show the trading volume and the
+#' drawdown: how far the price is below its all-time high so far, in percent,
+#' \deqn{d_t = \left(\frac{P_t}{\max_{s \le t} P_s} - 1\right) \times 100}
+#' where \eqn{P_t} is the close of day \eqn{t}. A click on a legend entry hides or shows that line.
+#' On request, the Bollinger bands are drawn around the prices, and a panel of the
+#' relative strength index, whose axis always runs from 0 to 100, right under them.
 #'
 #' The vertical axes follow the days in view: zoomed in, each runs from the
 #' lowest to the highest value of those days, so a week's candles fill the
 #' chart instead of lying flat on an axis that reaches up to the all-time
 #' high. The Linear and Log buttons switch the axis of the prices; on the log
 #' axis equal distances are equal percentages, which suits the whole history.
-#' @param history Price history of one coin from [get_history()]. The
-#'   averages and the drawdown use the whole history, so pass all of it and
-#'   zoom with the range buttons.
-#' @param mode `"light"` (the default) or `"dark"`, to suit a light or dark
-#'   page.
-#' @param averages Days of the moving averages to draw (see
-#'   [moving_average()]), or `NULL` for none.
-#' @param show_drawdown `TRUE` to add the drawdown chart (see [drawdown()]).
-#' @param bollinger `TRUE` to add the 20-day Bollinger bands to the prices
-#'   (see [bollinger_bands()]).
-#' @param show_rsi `TRUE` to add a chart of the 14-day relative strength
-#'   index under the prices (see [rsi()]), with dashed lines at 30 and 70.
-#' @return A plotly object.
+#' @param history price history of one coin from [get_history()]; the averages and the drawdown use the whole history, so pass all of it and zoom with the range buttons
+#' @param mode `"light"` (the default) or `"dark"`, to suit a light or dark page
+#' @param averages days of the moving averages to draw (see [moving_average()]), or `NULL` for none
+#' @param show_drawdown `TRUE` to add the drawdown chart (see [drawdown()])
+#' @param bollinger `TRUE` to add the 20-day Bollinger bands to the prices (see [bollinger_bands()])
+#' @param show_rsi `TRUE` to add a chart of the 14-day relative strength index under the prices (see [rsi()]), with dashed lines at 30 and 70
+#' @return plotly object
 #' @export
 #' @examples
-#' btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
-#' plot_timeseries(history = btc)
+#' set.seed(1)
+#' prices <- data.frame(
+#'   name = "Alpha",
+#'   name_symbol = "Alpha (A)",
+#'   timestamp = as.Date("2024-01-01") + 0:299,
+#'   close = 100 * exp(cumsum(rnorm(300, mean = 0.001, sd = 0.02)))
+#' )
+#' prices$open <- prices$close * 0.99
+#' prices$high <- prices$close * 1.02
+#' prices$low <- prices$close * 0.97
+#' prices$volume <- 1e6
+#' plot_timeseries(history = prices)
 #' # shorter averages, and no drawdown chart
-#' plot_timeseries(history = btc, averages = c(20, 100), show_drawdown = FALSE)
+#' plot_timeseries(history = prices, averages = c(20, 100), show_drawdown = FALSE)
 #' # with the Bollinger bands and the RSI
-#' plot_timeseries(history = btc, bollinger = TRUE, show_rsi = TRUE)
+#' plot_timeseries(history = prices, bollinger = TRUE, show_rsi = TRUE)
 plot_timeseries <- function(history, mode = "light", averages = c(50, 200), show_drawdown = TRUE,
                             bollinger = FALSE, show_rsi = FALSE) {
-  check_one_coin(history)
+  check_one_coin(history = history)
   hover_text <- paste0(
     "\nDate=", history$timestamp,
     "\nClose=", history$close,
@@ -98,7 +106,7 @@ plot_timeseries <- function(history, mode = "light", averages = c(50, 200), show
   for (i in seq_along(averages)) {
     price <- plotly::add_lines(price,
       x = history$timestamp,
-      y = moving_average(history$close, averages[i]),
+      y = moving_average(close = history$close, days = averages[i]),
       line = list(width = 1.5, color = average_colors[(i - 1) %% length(average_colors) + 1]),
       inherit = FALSE,
       name = paste0(averages[i], "-day average"),
@@ -106,7 +114,7 @@ plot_timeseries <- function(history, mode = "light", averages = c(50, 200), show
     )
   }
   if (bollinger) {
-    bands <- bollinger_bands(history$close)
+    bands <- bollinger_bands(close = history$close)
     band_line <- list(width = 1, color = "#64748b")
     # one legend entry for the three lines, which hide and show together; the lower band fills up
     # to the upper one
@@ -137,7 +145,7 @@ plot_timeseries <- function(history, mode = "light", averages = c(50, 200), show
       xaxis = list(
         title = "Date",
         rangeslider = list(type = "date", visible = TRUE),
-        rangeselector = c(button_colors(mode), list(buttons = range_buttons))
+        rangeselector = c(button_colors(mode = mode), list(buttons = range_buttons))
       )
     )
   volume <- plotly::plot_ly(
@@ -155,12 +163,12 @@ plot_timeseries <- function(history, mode = "light", averages = c(50, 200), show
   if (show_drawdown) {
     from_high <- plotly::plot_ly(
       x = history$timestamp,
-      y = drawdown(history$close),
+      y = drawdown(close = history$close),
       type = "scatter",
       mode = "lines",
       fill = "tozeroy",
-      line = list(width = 1, color = change_color(1, gain = FALSE)),
-      fillcolor = change_color(0.2, gain = FALSE),
+      line = list(width = 1, color = change_color(strength = 1, gain = FALSE)),
+      fillcolor = change_color(strength = 0.2, gain = FALSE),
       name = "From high",
       hovertemplate = "%{x}<br>From high: %{y:.1f}%<extra></extra>"
     ) %>%
@@ -171,7 +179,7 @@ plot_timeseries <- function(history, mode = "light", averages = c(50, 200), show
   if (show_rsi) {
     strength <- plotly::plot_ly(
       x = history$timestamp,
-      y = round(rsi(history$close), 1),
+      y = round(rsi(close = history$close), 1),
       type = "scatter",
       mode = "lines",
       line = list(width = 1, color = average_colors[3]),
@@ -191,11 +199,11 @@ plot_timeseries <- function(history, mode = "light", averages = c(50, 200), show
     chart$x$layout$shapes <- lapply(c(30, 70), function(level) {
       list(
         type = "line", xref = "paper", x0 = 0, x1 = 1, yref = "y2", y0 = level, y1 = level,
-        line = list(width = 1, dash = "dash", color = text_color(mode))
+        line = list(width = 1, dash = "dash", color = text_color(mode = mode))
       )
     })
   }
-  chart %>%
+  result <- chart %>%
     plotly::layout(updatemenus = list(list(
       type = "buttons",
       direction = "right",
@@ -206,30 +214,33 @@ plot_timeseries <- function(history, mode = "light", averages = c(50, 200), show
       yanchor = "bottom",
       # the colors of the range buttons; the text takes the mode's from plot_theme(). plotly
       # paints the active button its own light color, which styles.css darkens in dark mode
-      bgcolor = button_colors(mode)$bgcolor,
+      bgcolor = button_colors(mode = mode)$bgcolor,
       buttons = list(
         list(label = "Linear", method = "relayout", args = list("yaxis.type", "linear")),
         list(label = "Log", method = "relayout", args = list("yaxis.type", "log"))
       )
     ))) %>%
-    plot_theme(mode) %>%
+    plot_theme(mode = mode) %>%
     htmlwidgets::onRender(paste(readLines(app_sys("js/fit_y_axes.js"), warn = FALSE), collapse = "\n"))
+  return(result)
 }
 ##########################################################################################
-#
+# COMPARE CHART
 ##########################################################################################
-#' @title Line chart of normalized close prices
-#' @description One line per coin, with buttons that switch the y axis between
-#' a linear and a log scale.
-#' @param prices Prices from [normalize_prices()].
-#' @param base `NULL` for the normalized prices, or the `name_symbol` of the
-#'   coin that `prices`, from [relative_prices()], are relative to, for the
-#'   title and a dashed line at 100, where a coin did as well as the base.
+#' @title Plot normalized close prices
+#' @description Plots one line per coin, with buttons that switch the y axis between a linear and a log scale.
+#' @param prices prices from [normalize_prices()]
+#' @param base `NULL` for the normalized prices, or the `name_symbol` of the coin that `prices`, from [relative_prices()], are relative to, for the title and a dashed line at 100, where a coin did as well as the base
 #' @inheritParams plot_timeseries
-#' @return A plotly object.
+#' @return plotly object
 #' @export
 #' @examples
-#' history <- get_history(labels = c("Bitcoin (BTC)", "Ethereum (ETH)", "Solana (SOL)"))
+#' set.seed(1)
+#' history <- data.frame(
+#'   name_symbol = rep(c("Bitcoin (BTC)", "Ethereum (ETH)", "Solana (SOL)"), each = 100),
+#'   timestamp = rep(as.Date("2024-01-01") + 0:99, 3),
+#'   close = 100 * exp(as.vector(replicate(3, cumsum(rnorm(100, mean = 0.001, sd = 0.02)))))
+#' )
 #' plot_compare(prices = normalize_prices(history = history))
 #' # against Bitcoin
 #' plot_compare(
@@ -269,7 +280,7 @@ plot_compare <- function(prices, mode = "light", base = NULL) {
         # the colors of the range buttons of Timeseries; the text takes the mode's from
         # plot_theme(). plotly paints the active button its own light color, which styles.css
         # darkens in dark mode
-        bgcolor = button_colors(mode)$bgcolor,
+        bgcolor = button_colors(mode = mode)$bgcolor,
         buttons = list(
           list(label = "Linear", method = "relayout", args = list("yaxis.type", "linear")),
           list(label = "Log", method = "relayout", args = list("yaxis.type", "log"))
@@ -280,21 +291,21 @@ plot_compare <- function(prices, mode = "light", base = NULL) {
     # set directly: layout() merges with modifyList(), which drops a list of shapes without names
     chart$x$layout$shapes <- list(list(
       type = "line", xref = "paper", x0 = 0, x1 = 1, y0 = 100, y1 = 100,
-      line = list(width = 1, dash = "dash", color = text_color(mode))
+      line = list(width = 1, dash = "dash", color = text_color(mode = mode))
     ))
   }
-  plot_theme(chart, mode)
+  result <- plot_theme(p = chart, mode = mode)
+  return(result)
 }
 ##########################################################################################
-#
+# SCALES CHART
 ##########################################################################################
-#' @title Linear and log axes side by side
-#' @description An example for the About tab: two made-up coins that grow at
-#' steady rates, one doubling every year and one by 25% a year, on a linear axis
-#' and on a log axis. On the log axis both are straight lines, and the steeper
-#' line is the faster growth.
+#' @title Plot linear and log axes side by side
+#' @description Plots an example for the About tab: two made-up coins that grow at steady rates, on a linear axis and on a log axis.
+#' @details One coin doubles every year and the other grows by 25% a year. On the
+#' log axis both are straight lines, and the steeper line is the faster growth.
 #' @inheritParams plot_timeseries
-#' @return A plotly object.
+#' @return plotly object
 #' @keywords internal
 #' @examples
 #' golemcrypto:::plot_scales()
@@ -323,7 +334,7 @@ plot_scales <- function(mode = "light") {
   title <- function(text, x) {
     list(text = text, x = x, y = 1, xref = "paper", yref = "paper", xanchor = "center", yanchor = "bottom", showarrow = FALSE)
   }
-  plotly::subplot(panel("linear"), panel("log"), titleX = TRUE, titleY = TRUE, margin = 0.07) %>%
+  result <- plotly::subplot(panel("linear"), panel("log"), titleX = TRUE, titleY = TRUE, margin = 0.07) %>%
     plotly::layout(
       # above the panel titles, clear of the axis titles under the panels
       legend = list(orientation = "h", x = 0.5, xanchor = "center", y = 1.12, yanchor = "bottom"),
@@ -332,22 +343,35 @@ plot_scales <- function(mode = "light") {
     ) %>%
     # an illustration: no zoom or download buttons, which would cover the panel titles
     plotly::config(displayModeBar = FALSE) %>%
-    plot_theme(mode)
+    plot_theme(mode = mode)
+  return(result)
 }
 ##########################################################################################
-#
+# TREEMAP
 ##########################################################################################
-#' @title Treemap of the top 100 coins
-#' @description Each box is sized by market cap and colored from red to green
-#' by the 24h price change. The color limits are the 5th and 95th percentiles
+#' @title Plot the treemap of the top 100 coins
+#' @description Plots each coin as a box sized by market cap and colored from red to green by the 24h price change.
+#' @details The color limits are the 5th and 95th percentiles
 #' of the changes, so a few outliers do not wash out the rest. Coins without
 #' 24h change are labeled n/a and colored white.
-#' @param listings The `data` of [get_listings()].
+#' @param listings the `data` of [get_listings()]
 #' @inheritParams plot_timeseries
-#' @return A plotly object.
+#' @return plotly object
 #' @export
-#' @examplesIf nzchar(Sys.getenv("COINMARKETCAP_APIKEY"))
-#' plot_treemap(listings = get_listings()$data)
+#' @examples
+#' listings <- data.frame(
+#'   name_symbol = c("Alpha (A)", "Beta (B)", "Gamma (C)"),
+#'   USD_price = c(121, 25, 0.5),
+#'   USD_volume_24h = c(1e9, 5e8, 1e6),
+#'   USD_percent_change_24h = c(2.5, -4, 0.3),
+#'   USD_percent_change_7d = c(10, -1, 3),
+#'   USD_percent_change_30d = c(-5, 20, 0),
+#'   USD_percent_change_60d = c(7, -12, 1),
+#'   USD_percent_change_90d = c(30, -40, 2),
+#'   USD_market_cap = c(2e12, 3e11, 1e9),
+#'   USD_fully_diluted_market_cap = c(2.1e12, 3e11, 1e9)
+#' )
+#' plot_treemap(listings = listings)
 plot_treemap <- function(listings, mode = "light") {
   top <- utils::head(listings, 100)
   market_cap <- top$USD_market_cap
@@ -358,7 +382,7 @@ plot_treemap <- function(listings, mode = "light") {
   change_text <- ifelse(is.na(change), "n/a", sprintf("%.2f%%", change))
   change[is.na(change)] <- 0
   n <- nrow(top)
-  plotly::plot_ly(
+  result <- plotly::plot_ly(
     type = "treemap",
     ids = c("root", as.character(seq_len(n))),
     labels = c("Top 100", top$name_symbol),
@@ -375,30 +399,40 @@ plot_treemap <- function(listings, mode = "light") {
     text = c("", change_text),
     texttemplate = "%{label}<br>%{text}",
     # plotly picks label colors as if the page were white, which hides them in dark mode
-    textfont = list(color = text_color(mode)),
+    textfont = list(color = text_color(mode = mode)),
     hovertemplate = "%{label}<br>Market cap: $%{value:,.0f}<br>24h: %{text}<extra></extra>"
   ) %>%
     plotly::layout(title = "Top 100 by market cap, colored by 24h change") %>%
-    plot_theme(mode)
+    plot_theme(mode = mode)
+  return(result)
 }
 ##########################################################################################
-#
+# RETURNS CALENDAR
 ##########################################################################################
-#' @title Heatmap of monthly returns by year
-#' @description Months are colored from red to green by their return. The color
-#' limit is the 95th percentile of the absolute returns, so a few extreme
+#' @title Plot the heat map of monthly returns by year
+#' @description Plots the months of each year, colored from red to green by their return.
+#' @details The color limit is the 95th percentile of the absolute returns, so a few extreme
 #' months do not wash out the rest.
-#' @param calendar Matrix from [monthly_returns()].
-#' @param label Label of the coin for the title, or `NULL` for none.
+#' @param calendar matrix from [monthly_returns()]
+#' @param label label of the coin for the title, or `NULL` for none
 #' @inheritParams plot_timeseries
-#' @return A plotly object.
+#' @return plotly object
 #' @export
 #' @examples
-#' btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
-#' plot_returns_calendar(calendar = monthly_returns(history = btc), label = "Bitcoin (BTC)")
+#' set.seed(1)
+#' prices <- data.frame(
+#'   name = "Alpha",
+#'   name_symbol = "Alpha (A)",
+#'   timestamp = as.Date("2024-01-01") + 0:799,
+#'   close = 100 * exp(cumsum(rnorm(800, mean = 0.001, sd = 0.02)))
+#' )
+#' plot_returns_calendar(
+#'   calendar = monthly_returns(history = prices),
+#'   label = "Alpha (A)"
+#' )
 plot_returns_calendar <- function(calendar, label = NULL, mode = "light") {
   limit <- unname(stats::quantile(abs(calendar), .95, na.rm = TRUE))
-  plotly::plot_ly(
+  result <- plotly::plot_ly(
     x = colnames(calendar),
     y = rownames(calendar),
     z = calendar,
@@ -414,31 +448,42 @@ plot_returns_calendar <- function(calendar, label = NULL, mode = "light") {
       xaxis = list(title = "", showgrid = FALSE),
       yaxis = list(title = "", type = "category", showgrid = FALSE)
     ) %>%
-    plot_theme(mode)
+    plot_theme(mode = mode)
+  return(result)
 }
 ##########################################################################################
-#
+# VOLATILITY CHART
 ##########################################################################################
-#' @title Volatility chart of a coin
-#' @description Three panels. The upper one is the volatility of every
+#' @title Plot the volatility of a coin
+#' @description Plots three panels: the volatility over the whole history, the last days in standard deviations, and the forecast of the next days.
+#' @details The upper panel is the volatility of every
 #' `month_days`-day period over the whole history, annualized, with its
 #' median and 95th percentile: where the line is now shows how rough the
-#' last month was. The middle one shows each of the last `days` days as a bar
+#' last month was. With the log returns \eqn{r_t}, it is
+#' \deqn{\sigma_t = 100 \cdot \sqrt{365} \cdot \mathrm{sd}(r_{t-m+1}, \dots, r_t)}
+#' for \eqn{m} days. The middle panel shows each of the last `days` days as a bar
 #' of its move in the standard deviations the GARCH model expected for it,
-#' red for falls and green for rises, with lines at 2 and 4 standard
-#' deviations. The lower one shows the last `context_days` closes and the
+#' \eqn{z_t = e_t / \sigma_t}, with \eqn{e_t} the residual and \eqn{\sigma_t} the
+#' model's standard deviation of the day, red for falls and green for rises, with lines at 2 and 4 standard
+#' deviations. The lower panel shows the last `context_days` closes and the
 #' forecast of the next days: the median close, and the ranges of the middle
 #' half and of probability `level` (see [volatility_analysis()]). Without a
 #' GARCH model only the upper panel is drawn.
-#' @param analysis The result of [volatility_analysis()].
-#' @param days Days of the middle panel.
-#' @param context_days Closes before the forecast in the lower panel.
+#' @param analysis the result of [volatility_analysis()]
+#' @param days days of the middle panel
+#' @param context_days closes before the forecast in the lower panel
 #' @inheritParams plot_timeseries
-#' @return A plotly object.
+#' @return plotly object
 #' @export
 #' @examples
-#' btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
-#' plot_volatility(analysis = volatility_analysis(history = btc))
+#' set.seed(1)
+#' prices <- data.frame(
+#'   name = "Alpha",
+#'   name_symbol = "Alpha (A)",
+#'   timestamp = as.Date("2024-01-01") + 0:999,
+#'   close = 100 * exp(cumsum(rnorm(1000, mean = 0.001, sd = 0.02)))
+#' )
+#' plot_volatility(analysis = volatility_analysis(history = prices))
 plot_volatility <- function(analysis, mode = "light", days = 90, context_days = 30) {
   series <- analysis$series
   month <- analysis$settings$month_days
@@ -466,15 +511,16 @@ plot_volatility <- function(analysis, mode = "light", days = 90, context_days = 
   upper <- plotly::layout(upper, yaxis = list(title = "% a year", ticksuffix = "%"), xaxis = list(title = ""))
   title <- paste0(analysis$coin, ": volatility")
   if (is.null(analysis$garch)) {
-    return(plotly::layout(upper, title = list(text = title, x = 0.01, xanchor = "left"), legend = list(orientation = "h", x = 0.5, xanchor = "center")) %>%
-      plot_theme(mode))
+    result <- plotly::layout(upper, title = list(text = title, x = 0.01, xanchor = "left"), legend = list(orientation = "h", x = 0.5, xanchor = "center")) %>%
+      plot_theme(mode = mode)
+    return(result)
   }
   recent <- utils::tail(series[!is.na(series$garch_z), ], days)
   lower <- plotly::plot_ly(
     x = recent$date,
     y = recent$garch_z,
     type = "bar",
-    marker = list(color = ifelse(recent$garch_z < 0, change_color(1, gain = FALSE), change_color(1, gain = TRUE))),
+    marker = list(color = ifelse(recent$garch_z < 0, change_color(strength = 1, gain = FALSE), change_color(strength = 1, gain = TRUE))),
     customdata = recent$return_pct,
     name = "Daily move in GARCH standard deviations",
     hovertemplate = "%{x}<br>%{customdata:+.2f}%, %{y:+.1f} standard deviations<extra></extra>"
@@ -482,12 +528,12 @@ plot_volatility <- function(analysis, mode = "light", days = 90, context_days = 
   for (z in c(-4, -2, 2, 4)) {
     lower <- plotly::add_lines(lower,
       x = range(recent$date), y = c(z, z), inherit = FALSE, showlegend = FALSE, hoverinfo = "skip",
-      line = list(width = 1, dash = if (abs(z) == 2) "dash" else "dot", color = text_color(mode))
+      line = list(width = 1, dash = if (abs(z) == 2) "dash" else "dot", color = text_color(mode = mode))
     )
   }
   lower <- plotly::layout(lower, yaxis = list(title = paste("Last", days, "days, sd")), xaxis = list(title = ""))
-  ahead <- plot_forecast(analysis, mode, context_days)
-  plotly::subplot(upper, lower, ahead, nrows = 3, heights = c(0.38, 0.31, 0.31), titleY = TRUE, margin = 0.05) %>%
+  ahead <- plot_forecast(analysis = analysis, mode = mode, context_days = context_days)
+  result <- plotly::subplot(upper, lower, ahead, nrows = 3, heights = c(0.38, 0.31, 0.31), titleY = TRUE, margin = 0.05) %>%
     plotly::layout(
       title = list(text = title, x = 0.01, xanchor = "left"),
       # below the dates of the lower panel, which plotly would otherwise draw it over
@@ -495,29 +541,36 @@ plot_volatility <- function(analysis, mode = "light", days = 90, context_days = 
       margin = list(b = 90),
       bargap = 0.2
     ) %>%
-    plot_theme(mode)
+    plot_theme(mode = mode)
+  return(result)
 }
 ##########################################################################################
-#
+# FORECAST CHART
 ##########################################################################################
-#' @title Forecast chart of a coin
-#' @description The last closes of a coin and the forecast of its next days
-#' from the GARCH model of [volatility_analysis()]: the median close, and the
+#' @title Plot the forecast of a coin
+#' @description Plots the last closes of a coin and the forecast of its next days from the GARCH model of [volatility_analysis()].
+#' @details The forecast is the median close, and the
 #' ranges of the middle half and of probability `level`, which start from the
 #' last close. Hover over the median line for the ranges of a day. It is the
 #' lower panel of [plot_volatility()], on its own.
-#' @param analysis The result of [volatility_analysis()], with a forecast:
-#'   there is none when the GARCH model could not be fitted.
-#' @param context_days Closes before the forecast.
+#' @param analysis the result of [volatility_analysis()], with a forecast: there is none when the GARCH model could not be fitted
+#' @param context_days closes before the forecast
 #' @inheritParams plot_timeseries
-#' @return A plotly object.
+#' @return plotly object
 #' @export
 #' @examples
-#' btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
-#' plot_forecast(analysis = volatility_analysis(history = btc))
+#' set.seed(1)
+#' prices <- data.frame(
+#'   name = "Alpha",
+#'   name_symbol = "Alpha (A)",
+#'   timestamp = as.Date("2024-01-01") + 0:999,
+#'   close = 100 * exp(cumsum(rnorm(1000, mean = 0.001, sd = 0.02)))
+#' )
+#' analysis <- volatility_analysis(history = prices)
+#' plot_forecast(analysis = analysis)
 #' # the next 14 days after the last 60 closes
 #' plot_forecast(
-#'   analysis = volatility_analysis(history = btc, forecast_days = 14),
+#'   analysis = volatility_analysis(history = prices, forecast_days = 14),
 #'   context_days = 60
 #' )
 plot_forecast <- function(analysis, mode = "light", context_days = 30) {
@@ -533,7 +586,7 @@ plot_forecast <- function(analysis, mode = "light", context_days = 30) {
   cone <- rbind(start, analysis$forecast$days[c("date", columns)])
   color <- average_colors[1]
   band <- function(alpha) sprintf("rgba(59,130,246,%s)", alpha)
-  plotly::plot_ly(
+  result <- plotly::plot_ly(
     x = closes$date,
     y = closes$close,
     type = "scatter",
@@ -560,26 +613,33 @@ plot_forecast <- function(analysis, mode = "light", context_days = 30) {
       )
     ) %>%
     plotly::layout(yaxis = list(title = "Next days, USD"), xaxis = list(title = "")) %>%
-    plot_theme(mode)
+    plot_theme(mode = mode)
+  return(result)
 }
 ##########################################################################################
-#
+# DRAWDOWNS CHART
 ##########################################################################################
-#' @title Drawdown chart of a coin
-#' @description Two panels over the whole history. The upper one is the
-#' close on a log scale with the all-time high so far; the lower one is the
+#' @title Plot the falls of a coin from its high
+#' @description Plots the close on a log scale with the all-time high so far, and under it the drawdown over the whole history.
+#' @details The lower panel is the
 #' drawdown, how far each close is below that high (see [drawdown()]), with
 #' a dashed line at `min_depth` percent. The falls of the analysis are shaded
 #' from their peak to their recovery, the current one in amber, and their
 #' troughs carry their rank, as in [drawdown_table()]; hover over a trough
 #' for its dates.
-#' @param analysis The result of [drawdown_analysis()].
+#' @param analysis the result of [drawdown_analysis()]
 #' @inheritParams plot_timeseries
-#' @return A plotly object.
+#' @return plotly object
 #' @export
 #' @examples
-#' btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
-#' plot_drawdowns(analysis = drawdown_analysis(history = btc))
+#' set.seed(1)
+#' prices <- data.frame(
+#'   name = "Alpha",
+#'   name_symbol = "Alpha (A)",
+#'   timestamp = as.Date("2024-01-01") + 0:999,
+#'   close = 100 * exp(cumsum(rnorm(1000, mean = 0.001, sd = 0.02)))
+#' )
+#' plot_drawdowns(analysis = drawdown_analysis(history = prices))
 plot_drawdowns <- function(analysis, mode = "light") {
   series <- analysis$series
   episodes <- analysis$episodes
@@ -597,7 +657,7 @@ plot_drawdowns <- function(analysis, mode = "light") {
       x = series$date,
       y = series$high,
       inherit = FALSE,
-      line = list(width = 1, dash = "dot", color = text_color(mode)),
+      line = list(width = 1, dash = "dot", color = text_color(mode = mode)),
       name = "All-time high so far",
       hovertemplate = "%{x}<br>All-time high so far: $%{y:,.6~g}<extra></extra>"
     ) %>%
@@ -608,22 +668,22 @@ plot_drawdowns <- function(analysis, mode = "light") {
     type = "scatter",
     mode = "lines",
     fill = "tozeroy",
-    line = list(width = 1, color = change_color(1, gain = FALSE)),
-    fillcolor = change_color(0.2, gain = FALSE),
+    line = list(width = 1, color = change_color(strength = 1, gain = FALSE)),
+    fillcolor = change_color(strength = 0.2, gain = FALSE),
     name = "From high",
     hovertemplate = "%{x}<br>From high: %{y:.1f}%<extra></extra>"
   ) %>%
     plotly::add_lines(
       x = range(series$date), y = rep(-analysis$min_depth, 2), inherit = FALSE, showlegend = FALSE, hoverinfo = "skip",
-      line = list(width = 1, dash = "dash", color = text_color(mode))
+      line = list(width = 1, dash = "dash", color = text_color(mode = mode))
     )
   shapes <- list()
   if (nrow(episodes) > 0) {
     end <- ifelse(episodes$ongoing, as.character(analysis$last_date), as.character(episodes$recovery_date))
     back <- ifelse(
       episodes$ongoing,
-      paste0("not back at the high yet, ", fmt(episodes$days_total, 0), " days so far"),
-      paste0("back at the high ", episodes$recovery_date, ", ", fmt(episodes$days_total, 0), " days after the peak")
+      paste0("not back at the high yet, ", fmt(x = episodes$days_total, digits = 0), " days so far"),
+      paste0("back at the high ", episodes$recovery_date, ", ", fmt(x = episodes$days_total, digits = 0), " days after the peak")
     )
     under <- plotly::add_trace(under,
       x = episodes$trough_date,
@@ -633,8 +693,8 @@ plot_drawdowns <- function(analysis, mode = "light") {
       inherit = FALSE,
       text = episodes$rank,
       textposition = "bottom center",
-      textfont = list(color = text_color(mode), size = 11),
-      marker = list(size = 7, color = ifelse(episodes$ongoing, sprintf(current, 1), change_color(1, gain = FALSE))),
+      textfont = list(color = text_color(mode = mode), size = 11),
+      marker = list(size = 7, color = ifelse(episodes$ongoing, sprintf(current, 1), change_color(strength = 1, gain = FALSE))),
       name = paste0("Falls of ", analysis$min_depth, "% or more"),
       customdata = paste0(
         "#", episodes$rank, ": ", sprintf("%.1f", episodes$depth_pct), "%<br>",
@@ -645,7 +705,7 @@ plot_drawdowns <- function(analysis, mode = "light") {
     shapes <- lapply(seq_len(nrow(episodes)), function(i) {
       list(
         type = "rect", xref = "x", yref = "paper", x0 = as.character(episodes$peak_date[i]), x1 = end[i], y0 = 0, y1 = 1,
-        fillcolor = if (episodes$ongoing[i]) sprintf(current, 0.15) else change_color(0.12, gain = FALSE),
+        fillcolor = if (episodes$ongoing[i]) sprintf(current, 0.15) else change_color(strength = 0.12, gain = FALSE),
         line = list(width = 0), layer = "below"
       )
     })
@@ -654,29 +714,35 @@ plot_drawdowns <- function(analysis, mode = "light") {
   chart <- plotly::subplot(price, under, nrows = 2, heights = c(0.55, 0.45), shareX = TRUE, titleY = TRUE, margin = 0.03)
   # set directly: layout() merges with modifyList(), which drops a list of shapes without names
   chart$x$layout$shapes <- shapes
-  chart %>%
+  result <- chart %>%
     plotly::layout(
       title = list(text = paste0(analysis$coin, ": falls from the all-time high"), x = 0.01, xanchor = "left"),
       legend = list(orientation = "h", x = 0.5, xanchor = "center", y = 0, yanchor = "bottom", yref = "container"),
       margin = list(b = 60),
       xaxis = list(title = "")
     ) %>%
-    plot_theme(mode)
+    plot_theme(mode = mode)
+  return(result)
 }
 ##########################################################################################
-#
+# DRAWDOWNS TABLE
 ##########################################################################################
-#' @title Table of the falls of a coin
-#' @description A sortable table of the falls of [drawdown_analysis()], the
-#' deepest first, with the numbers of the chart of [plot_drawdowns()]. The
-#' fall is shaded red, more strongly the deeper it is, and the current fall,
-#' which has not got back to its high, is in bold.
-#' @param analysis The result of [drawdown_analysis()].
-#' @return A DT datatable.
+#' @title Tabulate the falls of a coin
+#' @description Builds a sortable table of the falls of [drawdown_analysis()], the deepest first, with the numbers of the chart of [plot_drawdowns()].
+#' @details The fall is shaded red, more strongly the deeper it is, and the current fall,
+#' which has not gotten back to its high, is in bold.
+#' @param analysis the result of [drawdown_analysis()]
+#' @return DT datatable
 #' @export
 #' @examples
-#' btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
-#' drawdown_table(analysis = drawdown_analysis(history = btc))
+#' set.seed(1)
+#' prices <- data.frame(
+#'   name = "Alpha",
+#'   name_symbol = "Alpha (A)",
+#'   timestamp = as.Date("2024-01-01") + 0:999,
+#'   close = 100 * exp(cumsum(rnorm(1000, mean = 0.001, sd = 0.02)))
+#' )
+#' drawdown_table(analysis = drawdown_analysis(history = prices))
 drawdown_table <- function(analysis) {
   episodes <- analysis$episodes
   table <- data.frame(
@@ -705,7 +771,7 @@ drawdown_table <- function(analysis) {
     "  return data === null ? '\\u2013' : Number(data).toLocaleString('en-US');",
     "}"
   )
-  DT::datatable(table,
+  result <- DT::datatable(table,
     rownames = FALSE,
     selection = "none",
     options = list(
@@ -722,31 +788,39 @@ drawdown_table <- function(analysis) {
   ) %>%
     DT::formatCurrency("Fall", currency = "%", before = FALSE, digits = 1) %>%
     DT::formatStyle("Fall", backgroundColor = DT::styleInterval(
-      seq(-90, -10, by = 10), change_color(seq(1, 0.1, length.out = 10), gain = FALSE)
+      seq(-90, -10, by = 10), change_color(strength = seq(1, 0.1, length.out = 10), gain = FALSE)
     )) %>%
     DT::formatStyle(names(table), valueColumns = "ongoing", fontWeight = DT::styleEqual(TRUE, "bold"))
+  return(result)
 }
 ##########################################################################################
-#
+# SEASONALITY CHART
 ##########################################################################################
-#' @title Seasonality chart of a coin
-#' @description Two panels with a bar per group of [seasonality_analysis()].
-#' The upper one shows the mean return, green above 0 and red below, with the
+#' @title Plot the seasonality of a coin
+#' @description Plots two panels with a bar per group of [seasonality_analysis()]: the mean return and the share of returns above 0.
+#' @details The upper panel shows the mean return, green above 0 and red below, with the
 #' median as a diamond; the lower one shows the share of the returns above 0,
 #' with a dashed line at 50%. Hover over a bar for all the numbers of its
 #' group.
-#' @param analysis The result of [seasonality_analysis()].
+#' @param analysis the result of [seasonality_analysis()]
 #' @inheritParams plot_timeseries
-#' @return A plotly object.
+#' @return plotly object
 #' @export
 #' @examples
-#' btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
-#' plot_seasonality(analysis = seasonality_analysis(history = btc, period = "month"))
-#' plot_seasonality(analysis = seasonality_analysis(history = btc, period = "day"), mode = "dark")
+#' set.seed(1)
+#' prices <- data.frame(
+#'   name = "Alpha",
+#'   name_symbol = "Alpha (A)",
+#'   timestamp = as.Date("2024-01-01") + 0:799,
+#'   close = 100 * exp(cumsum(rnorm(800, mean = 0.001, sd = 0.02)))
+#' )
+#' analysis <- seasonality_analysis(history = prices, period = "month")
+#' plot_seasonality(analysis = analysis)
+#' plot_seasonality(analysis = seasonality_analysis(history = prices, period = "day"), mode = "dark")
 plot_seasonality <- function(analysis, mode = "light") {
   groups <- analysis$groups
   words <- seasonality_periods[[analysis$period]]
-  digits <- return_digits(analysis$period)
+  digits <- return_digits(period = analysis$period)
   # plotly reads week numbers as numbers, so the groups are text on a category axis
   x <- as.character(groups$group)
   number <- function(value) sprintf(paste0("%+.", digits, "f%%"), value)
@@ -761,7 +835,7 @@ plot_seasonality <- function(analysis, mode = "light") {
     x = x,
     y = groups$mean_pct,
     type = "bar",
-    marker = list(color = ifelse(groups$mean_pct >= 0, change_color(1, gain = TRUE), change_color(1, gain = FALSE))),
+    marker = list(color = ifelse(groups$mean_pct >= 0, change_color(strength = 1, gain = TRUE), change_color(strength = 1, gain = FALSE))),
     name = "Mean",
     customdata = hover,
     hovertemplate = "%{customdata}<extra></extra>"
@@ -772,7 +846,7 @@ plot_seasonality <- function(analysis, mode = "light") {
       type = "scatter",
       mode = "markers",
       inherit = FALSE,
-      marker = list(symbol = "diamond", size = 8, color = text_color(mode)),
+      marker = list(symbol = "diamond", size = 8, color = text_color(mode = mode)),
       name = "Median",
       customdata = hover,
       hovertemplate = "%{customdata}<extra></extra>"
@@ -782,7 +856,7 @@ plot_seasonality <- function(analysis, mode = "light") {
     x = x,
     y = groups$up_pct,
     type = "bar",
-    marker = list(color = ifelse(groups$up_pct >= 50, change_color(0.5, gain = TRUE), change_color(0.5, gain = FALSE))),
+    marker = list(color = ifelse(groups$up_pct >= 50, change_color(strength = 0.5, gain = TRUE), change_color(strength = 0.5, gain = FALSE))),
     name = "Share up",
     customdata = hover,
     hovertemplate = "%{customdata}<extra></extra>"
@@ -792,35 +866,41 @@ plot_seasonality <- function(analysis, mode = "light") {
   # set directly: layout() merges with modifyList(), which drops a list of shapes without names
   chart$x$layout$shapes <- list(list(
     type = "line", xref = "paper", x0 = 0, x1 = 1, yref = "y2", y0 = 50, y1 = 50,
-    line = list(width = 1, dash = "dash", color = text_color(mode))
+    line = list(width = 1, dash = "dash", color = text_color(mode = mode))
   ))
-  chart %>%
+  result <- chart %>%
     plotly::layout(
       title = list(text = paste0(analysis$coin, ": ", words$title), x = 0.01, xanchor = "left"),
       legend = list(orientation = "h", x = 0.5, xanchor = "center", y = 0, yanchor = "bottom", yref = "container"),
       margin = list(b = 60),
       xaxis = list(title = "", type = "category", categoryorder = "array", categoryarray = x)
     ) %>%
-    plot_theme(mode)
+    plot_theme(mode = mode)
+  return(result)
 }
 ##########################################################################################
-#
+# SEASONALITY TABLE
 ##########################################################################################
-#' @title Table of the seasonality of a coin
-#' @description A table with a row per group of [seasonality_analysis()], in
-#' their natural order, with the numbers of the chart of
-#' [plot_seasonality()]. The mean and the median are shaded red below 0 and
+#' @title Tabulate the seasonality of a coin
+#' @description Builds a table with a row per group of [seasonality_analysis()], in their natural order, with the numbers of the chart of [plot_seasonality()].
+#' @details The mean and the median are shaded red below 0 and
 #' green above it, and the share up red below 50% and green above it, more
 #' strongly the further they are from the middle.
-#' @param analysis The result of [seasonality_analysis()].
-#' @return A DT datatable.
+#' @param analysis the result of [seasonality_analysis()]
+#' @return DT datatable
 #' @export
 #' @examples
-#' btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
-#' seasonality_table(analysis = seasonality_analysis(history = btc, period = "month"))
+#' set.seed(1)
+#' prices <- data.frame(
+#'   name = "Alpha",
+#'   name_symbol = "Alpha (A)",
+#'   timestamp = as.Date("2024-01-01") + 0:799,
+#'   close = 100 * exp(cumsum(rnorm(800, mean = 0.001, sd = 0.02)))
+#' )
+#' seasonality_table(analysis = seasonality_analysis(history = prices, period = "month"))
 seasonality_table <- function(analysis) {
   groups <- analysis$groups
-  digits <- return_digits(analysis$period)
+  digits <- return_digits(period = analysis$period)
   # week numbers sort as numbers when a header is clicked
   group <- if (analysis$period == "week") as.integer(as.character(groups$group)) else as.character(groups$group)
   table <- data.frame(group, groups$returns, groups$mean_pct, groups$median_pct, groups$up_pct, groups$best_pct, groups$worst_pct)
@@ -831,10 +911,10 @@ seasonality_table <- function(analysis) {
     steps <- c(1, 0.8, 0.6, 0.4, 0.2)
     DT::styleInterval(
       middle + limit * seq(-0.9, 0.9, by = 0.2),
-      c(change_color(steps, gain = FALSE), change_color(0, gain = TRUE), change_color(rev(steps), gain = TRUE))
+      c(change_color(strength = steps, gain = FALSE), change_color(strength = 0, gain = TRUE), change_color(strength = rev(steps), gain = TRUE))
     )
   }
-  DT::datatable(table,
+  result <- DT::datatable(table,
     rownames = FALSE,
     selection = "none",
     options = list(
@@ -849,22 +929,34 @@ seasonality_table <- function(analysis) {
     DT::formatCurrency("Up", currency = "%", before = FALSE, digits = 0) %>%
     DT::formatStyle(c("Mean", "Median"), backgroundColor = shade(c(groups$mean_pct, groups$median_pct), 0)) %>%
     DT::formatStyle("Up", backgroundColor = shade(groups$up_pct, 50))
+  return(result)
 }
 ##########################################################################################
-#
+# LISTINGS TABLE
 ##########################################################################################
-#' @title Table of the market listings
-#' @description A sortable table with 100 rows per page and numbers rounded
-#' to 2 decimals, showing the price in dollars and the price changes in
-#' percent. Losses are shaded red and gains green, more strongly the larger the
+#' @title Tabulate the market listings
+#' @description Builds a sortable table of the market listings with 100 rows per page, the price in dollars and the price changes in percent.
+#' @details Numbers are rounded to 2 decimals. Losses are shaded red and gains green, more strongly the larger the
 #' change, in steps of 0.1 percentile from the 5th to the 95th. Changes near
 #' zero keep the table's own background, so the table suits the light and the
 #' dark mode.
-#' @param listings The `data` of [get_listings()].
-#' @return A DT datatable.
+#' @param listings the `data` of [get_listings()]
+#' @return DT datatable
 #' @export
-#' @examplesIf nzchar(Sys.getenv("COINMARKETCAP_APIKEY"))
-#' listings_table(listings = get_listings()$data)
+#' @examples
+#' listings <- data.frame(
+#'   name_symbol = c("Alpha (A)", "Beta (B)", "Gamma (C)"),
+#'   USD_price = c(121, 25, 0.5),
+#'   USD_volume_24h = c(1e9, 5e8, 1e6),
+#'   USD_percent_change_24h = c(2.5, -4, 0.3),
+#'   USD_percent_change_7d = c(10, -1, 3),
+#'   USD_percent_change_30d = c(-5, 20, 0),
+#'   USD_percent_change_60d = c(7, -12, 1),
+#'   USD_percent_change_90d = c(30, -40, 2),
+#'   USD_market_cap = c(2e12, 3e11, 1e9),
+#'   USD_fully_diluted_market_cap = c(2.1e12, 3e11, 1e9)
+#' )
+#' listings_table(listings = listings)
 listings_table <- function(listings) {
   names(listings) <- gsub("USD_|percent_", "", names(listings))
   listings <- data.frame(listings, check.names = FALSE)
@@ -874,8 +966,8 @@ listings_table <- function(listings) {
   change_columns <- c("change_24h", "change_7d", "change_30d", "change_60d", "change_90d")
   breaks <- stats::quantile(unlist(listings[change_columns]), probs = seq(.05, .95, .001), na.rm = TRUE)
   colors <- c(
-    change_color(seq(1, 0, length.out = sum(breaks < 0)), gain = FALSE),
-    change_color(seq(0, 1, length.out = sum(breaks >= 0) + 1), gain = TRUE)
+    change_color(strength = seq(1, 0, length.out = sum(breaks < 0)), gain = FALSE),
+    change_color(strength = seq(0, 1, length.out = sum(breaks >= 0) + 1), gain = TRUE)
   )
 
   # volumes and market caps as $1.30T, $31.52B, $718.19M; sorting and search keep the full number
@@ -892,7 +984,7 @@ listings_table <- function(listings) {
   # DT counts the columns from 0, and the row names are column 0
   big_columns <- match(c("volume_24h", "market_cap", "fully_diluted_market_cap"), names(listings))
 
-  DT::datatable(listings, options = list(
+  result <- DT::datatable(listings, options = list(
     stateSave = TRUE,
     pageLength = 100,
     lengthMenu = list(c(20, 50, 100, -1), c("20", "50", "100", "All")),
@@ -901,4 +993,5 @@ listings_table <- function(listings) {
     DT::formatStyle(change_columns, backgroundColor = DT::styleInterval(breaks, colors)) %>%
     DT::formatCurrency("price", currency = "$", digits = 4) %>%
     DT::formatCurrency(change_columns, currency = "%", before = FALSE, digits = 2)
+  return(result)
 }

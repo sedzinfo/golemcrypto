@@ -2,39 +2,47 @@
 % Please edit documentation in R/mod_volatility.R
 \name{mod_volatility_server}
 \alias{mod_volatility_server}
-\title{Volatility module - server}
+\title{Run the Volatility tab}
 \usage{
 mod_volatility_server(id, history, dark_mode)
 }
 \arguments{
-\item{id}{Character. Module namespace id, must match the id used in
-\code{\link[=mod_volatility_ui]{mod_volatility_ui()}}.}
+\item{id}{module namespace id, a string, must match the id used in \code{\link[=mod_volatility_ui]{mod_volatility_ui()}}}
 
-\item{history}{Reactive returning the price history of the selected coin,
-from \code{\link[=mod_timeseries_server]{mod_timeseries_server()}}.}
+\item{history}{reactive returning the price history of the selected coin, from
+\code{\link[=mod_timeseries_server]{mod_timeseries_server()}}}
 
-\item{dark_mode}{Reactive returning \code{"light"} or \code{"dark"}, the mode of the
-app.}
+\item{dark_mode}{reactive returning \code{"light"} or \code{"dark"}, the mode of the app}
 }
 \value{
-None. Called for its side effect of registering the module server.
+none; called for its side effect of registering the module server
 }
 \description{
-Analyzes the price history of the coin selected in the
-Timeseries tab with \code{\link[=volatility_analysis]{volatility_analysis()}}, with the days of the
-volatility window and of the recent move chosen above the chart, and
-shows it in words and as a chart. The CSV file, named like
-\verb{bitcoin-btc-volatility-2026-11-06.csv}, holds \code{\link[=volatility_csv]{volatility_csv()}}: a row
-per day, the days of the forecast included.
+Analyzes the price history of the coin selected in the Timeseries tab with
+\code{\link[=volatility_analysis]{volatility_analysis()}}, and shows it in words and as a chart.
+}
+\details{
+The days of the volatility window and of the recent move are chosen above the
+chart. The CSV file, named like \verb{bitcoin-btc-volatility-2026-11-06.csv}, holds
+\code{\link[=volatility_csv]{volatility_csv()}}: a row per day, the days of the forecast included.
 }
 \examples{
-\dontrun{
-# inside app_server():
-function(input, output, session) {
-  dark_mode <- reactive(input$dark_mode)
-  history <- mod_timeseries_server(id = "timeseries", coins = coins, dark_mode = dark_mode)
-  mod_volatility_server(id = "volatility", history = history, dark_mode = dark_mode)
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
+# the module on a page of its own, without the styles of the app
+history <- data.frame(
+  name_symbol = "Alpha (A)",
+  timestamp = as.Date("2022-01-01") + 0:899,
+  close = 100 * exp(cumsum(c(0, stats::rnorm(n = 899, sd = 0.03))))
+)
+ui <- shiny::fluidPage(golemcrypto:::mod_volatility_ui(id = "volatility"))
+server <- function(input, output, session) {
+  golemcrypto:::mod_volatility_server(
+    id = "volatility",
+    history = shiny::reactive(history),
+    dark_mode = shiny::reactive("light")
+  )
 }
-}
+shiny::shinyApp(ui = ui, server = server)
+\dontshow{\}) # examplesIf}
 }
 \keyword{internal}

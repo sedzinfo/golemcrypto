@@ -2,23 +2,21 @@
 % Please edit documentation in R/mod_treemap.R
 \name{mod_treemap_ui}
 \alias{mod_treemap_ui}
-\title{Treemap module - UI}
+\title{Build the Treemap tab}
 \usage{
 mod_treemap_ui(id)
 }
 \arguments{
-\item{id}{Character. Module namespace id.}
+\item{id}{module namespace id, a string}
 }
 \value{
-A \code{tagList} of Shiny UI elements.
+\code{tagList} of Shiny UI elements
 }
 \description{
-The source and time of the last listings download with a button
-that downloads the treemap's data as CSV, and a treemap of the top 100 coins.
+Builds the source and time of the last listings download with a button that
+downloads the treemap's data as CSV, and a treemap of the top 100 coins.
 }
 \examples{
-\dontrun{
 shiny::fluidPage(golemcrypto:::mod_treemap_ui(id = "treemap"))
-}
 }
 \keyword{internal}

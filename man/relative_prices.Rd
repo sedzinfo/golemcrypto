@@ -2,27 +2,31 @@
 % Please edit documentation in R/fct_calc.R
 \name{relative_prices}
 \alias{relative_prices}
-\title{Normalized prices relative to one of the coins}
+\title{Compute normalized prices relative to one of the coins}
 \usage{
 relative_prices(prices, base)
 }
 \arguments{
-\item{prices}{Prices from \code{\link[=normalize_prices]{normalize_prices()}}.}
+\item{prices}{prices from \code{\link[=normalize_prices]{normalize_prices()}}}
 
-\item{base}{The \code{name_symbol} of the coin to divide by, one of those of
-\code{prices}.}
+\item{base}{the \code{name_symbol} of the coin to divide by, one of those of \code{prices}}
 }
 \value{
-The rows of \code{prices} of the other coins, with \code{index} the ratio to
-the base times 100, the base's own \code{index} in \code{base_index}, and \code{base}.
+the rows of \code{prices} of the other coins, with \code{index} the ratio to the base times
+100, the base's own \code{index} in \code{base_index}, and \code{base}
 }
 \description{
-The relative strength of each coin against a base coin: the
-ratio of their normalized prices, so 100 on the first common date, as in
-\code{\link[=normalize_prices]{normalize_prices()}}. A line that rises did better than the base, one
-that falls did worse, and 120 means 20\% better since the start: Ethereum
-against Bitcoin is the ETH/BTC ratio, normalized to 100. On a day the base
-has no close, its last close before stands in.
+Computes the relative strength of each coin against a base coin: the ratio of
+their normalized prices, so 100 on the first common date, as in \code{\link[=normalize_prices]{normalize_prices()}}.
+}
+\details{
+A line that rises did better than the base, one that falls did worse, and 120
+means 20\% better since the start: Ethereum against Bitcoin is the ETH/BTC ratio,
+normalized to 100. With \eqn{I_{c,t}} the normalized price of coin \eqn{c} and
+\eqn{I_{b,s(t)}} that of the base coin on day \eqn{s(t)}, the last day on or before
+\eqn{t} on which the base has a close, the relative price is
+\deqn{R_{c,t} = 100 \cdot \frac{I_{c,t}}{I_{b,s(t)}}}
+so on a day the base has no close, its last close before stands in.
 }
 \examples{
 history <- data.frame(

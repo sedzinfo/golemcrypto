@@ -2,21 +2,28 @@
 % Please edit documentation in R/fct_drawdown.R
 \name{drawdown_history_text}
 \alias{drawdown_history_text}
-\title{The falls of the history in words}
+\title{Write the falls of the history in words}
 \usage{
 drawdown_history_text(analysis)
 }
 \arguments{
-\item{analysis}{The result of \code{\link[=drawdown_analysis]{drawdown_analysis()}}.}
+\item{analysis}{result of \code{\link[=drawdown_analysis]{drawdown_analysis()}}}
 }
 \value{
-A list with a \code{headline} and \code{points}.
+list with a \code{headline} and \code{points}
 }
 \description{
-The falls of the history in words
+Builds the sentences about the deepest fall, the typical fall and the days
+under the high of a coin's history.
 }
 \examples{
-btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
-golemcrypto:::drawdown_history_text(analysis = drawdown_analysis(history = btc))
+# a coin of 3 years, with random daily returns
+set.seed(1)
+history <- data.frame(
+  name_symbol = "Alpha (A)",
+  timestamp = as.Date("2023-01-01") + 0:1095,
+  close = 100 * exp(cumsum(stats::rnorm(1096, sd = 0.03)))
+)
+golemcrypto:::drawdown_history_text(analysis = drawdown_analysis(history = history))
 }
 \keyword{internal}

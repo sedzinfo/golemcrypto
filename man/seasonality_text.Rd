@@ -2,24 +2,29 @@
 % Please edit documentation in R/fct_seasonality.R
 \name{seasonality_text}
 \alias{seasonality_text}
-\title{The seasonality analysis in words}
+\title{Write the seasonality analysis in words}
 \usage{
 seasonality_text(analysis)
 }
 \arguments{
-\item{analysis}{The result of \code{\link[=seasonality_analysis]{seasonality_analysis()}}.}
+\item{analysis}{result of \code{\link[=seasonality_analysis]{seasonality_analysis()}}}
 }
 \value{
-A list with \code{groups} and \code{chance}, each with a \code{headline} and
-\code{points}, a character vector of sentences.
+list with \code{groups} and \code{chance}, each with a \code{headline} and \code{points}, a character
+vector of sentences
 }
 \description{
-Sentences built from the numbers of \code{\link[=seasonality_analysis]{seasonality_analysis()}},
-for the Seasonality tab: the best and the worst group, or for a calendar
-effect its two groups, and whether the differences between the groups
-could be chance.
+Builds sentences from the numbers of \code{\link[=seasonality_analysis]{seasonality_analysis()}}, for the
+Seasonality tab: the best and the worst group, or for a calendar effect its two groups,
+and whether the differences between the groups could be chance.
 }
 \examples{
-btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
-seasonality_text(analysis = seasonality_analysis(history = btc, period = "day"))
+# a coin of 3 years, with random daily returns
+set.seed(1)
+history <- data.frame(
+  name_symbol = "Alpha (A)",
+  timestamp = as.Date("2023-01-01") + 0:1095,
+  close = 100 * exp(cumsum(stats::rnorm(1096, sd = 0.03)))
+)
+seasonality_text(analysis = seasonality_analysis(history = history, period = "day"))
 }

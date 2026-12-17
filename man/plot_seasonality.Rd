@@ -2,28 +2,36 @@
 % Please edit documentation in R/fct_plots.R
 \name{plot_seasonality}
 \alias{plot_seasonality}
-\title{Seasonality chart of a coin}
+\title{Plot the seasonality of a coin}
 \usage{
 plot_seasonality(analysis, mode = "light")
 }
 \arguments{
-\item{analysis}{The result of \code{\link[=seasonality_analysis]{seasonality_analysis()}}.}
+\item{analysis}{the result of \code{\link[=seasonality_analysis]{seasonality_analysis()}}}
 
-\item{mode}{\code{"light"} (the default) or \code{"dark"}, to suit a light or dark
-page.}
+\item{mode}{\code{"light"} (the default) or \code{"dark"}, to suit a light or dark page}
 }
 \value{
-A plotly object.
+plotly object
 }
 \description{
-Two panels with a bar per group of \code{\link[=seasonality_analysis]{seasonality_analysis()}}.
-The upper one shows the mean return, green above 0 and red below, with the
+Plots two panels with a bar per group of \code{\link[=seasonality_analysis]{seasonality_analysis()}}: the mean return and the share of returns above 0.
+}
+\details{
+The upper panel shows the mean return, green above 0 and red below, with the
 median as a diamond; the lower one shows the share of the returns above 0,
 with a dashed line at 50\%. Hover over a bar for all the numbers of its
 group.
 }
 \examples{
-btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
-plot_seasonality(analysis = seasonality_analysis(history = btc, period = "month"))
-plot_seasonality(analysis = seasonality_analysis(history = btc, period = "day"), mode = "dark")
+set.seed(1)
+prices <- data.frame(
+  name = "Alpha",
+  name_symbol = "Alpha (A)",
+  timestamp = as.Date("2024-01-01") + 0:799,
+  close = 100 * exp(cumsum(rnorm(800, mean = 0.001, sd = 0.02)))
+)
+analysis <- seasonality_analysis(history = prices, period = "month")
+plot_seasonality(analysis = analysis)
+plot_seasonality(analysis = seasonality_analysis(history = prices, period = "day"), mode = "dark")
 }

@@ -2,22 +2,23 @@
 % Please edit documentation in R/fct_plots.R
 \name{plot_drawdowns}
 \alias{plot_drawdowns}
-\title{Drawdown chart of a coin}
+\title{Plot the falls of a coin from its high}
 \usage{
 plot_drawdowns(analysis, mode = "light")
 }
 \arguments{
-\item{analysis}{The result of \code{\link[=drawdown_analysis]{drawdown_analysis()}}.}
+\item{analysis}{the result of \code{\link[=drawdown_analysis]{drawdown_analysis()}}}
 
-\item{mode}{\code{"light"} (the default) or \code{"dark"}, to suit a light or dark
-page.}
+\item{mode}{\code{"light"} (the default) or \code{"dark"}, to suit a light or dark page}
 }
 \value{
-A plotly object.
+plotly object
 }
 \description{
-Two panels over the whole history. The upper one is the
-close on a log scale with the all-time high so far; the lower one is the
+Plots the close on a log scale with the all-time high so far, and under it the drawdown over the whole history.
+}
+\details{
+The lower panel is the
 drawdown, how far each close is below that high (see \code{\link[=drawdown]{drawdown()}}), with
 a dashed line at \code{min_depth} percent. The falls of the analysis are shaded
 from their peak to their recovery, the current one in amber, and their
@@ -25,6 +26,12 @@ troughs carry their rank, as in \code{\link[=drawdown_table]{drawdown_table()}};
 for its dates.
 }
 \examples{
-btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
-plot_drawdowns(analysis = drawdown_analysis(history = btc))
+set.seed(1)
+prices <- data.frame(
+  name = "Alpha",
+  name_symbol = "Alpha (A)",
+  timestamp = as.Date("2024-01-01") + 0:999,
+  close = 100 * exp(cumsum(rnorm(1000, mean = 0.001, sd = 0.02)))
+)
+plot_drawdowns(analysis = drawdown_analysis(history = prices))
 }

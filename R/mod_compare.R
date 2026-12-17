@@ -1,29 +1,32 @@
 ##########################################################################################
-#
+# COMPARE TAB: UI
 ##########################################################################################
-#' @title Compare module - UI
-#' @description A picker for up to 10 coins, a start date, a coin to show
-#' the others relative to, a button that downloads the normalized prices as
-#' CSV, and a chart of the coins' close prices normalized to 100.
-#' @param id Character. Module namespace id.
-#' @param coins Data frame of coins from [get_coins()], whose `name_symbol`
-#'   labels fill the picker.
-#' @param top_coins Coin labels sorted by market cap; the first three that
-#'   are in `coins` are selected at start.
-#' @return A `tagList` of Shiny UI elements.
+#' @title Build the Compare tab
+#' @description Builds a picker for up to 10 coins, a start date, a coin to show the others
+#'   relative to, a button that downloads the normalized prices as CSV, and a chart of the
+#'   coins' close prices normalized to 100.
+#' @param id module namespace id, a string
+#' @param coins data frame of coins from [get_coins()], whose `name_symbol` labels fill the
+#'   picker
+#' @param top_coins coin labels sorted by market cap; the first three that are in `coins`
+#'   are selected at start
+#' @return `tagList` of Shiny UI elements
 #' @keywords internal
 #' @examples
-#' \dontrun{
-#' coins <- golemcrypto:::get_coins()
+#' coins <- data.frame(
+#'   id = 1:3,
+#'   name = c("Bitcoin", "Ethereum", "Tether"),
+#'   symbol = c("BTC", "ETH", "USDT"),
+#'   name_symbol = c("Bitcoin (BTC)", "Ethereum (ETH)", "Tether (USDT)")
+#' )
 #' shiny::fluidPage(golemcrypto:::mod_compare_ui(
 #'   id = "compare",
 #'   coins = coins,
 #'   top_coins = c("Bitcoin (BTC)", "Ethereum (ETH)")
 #' ))
-#' }
 mod_compare_ui <- function(id, coins, top_coins) {
   ns <- NS(id)
-  tagList(
+  result <- tagList(
     div(
       class = "d-flex flex-wrap align-items-end gap-3",
       shinyWidgets::pickerInput(ns("coins"),
@@ -43,43 +46,53 @@ mod_compare_ui <- function(id, coins, top_coins) {
       plotly::plotlyOutput(ns("plot"), width = "100%", height = "calc(100vh - 170px)")
     )
   )
+  return(result)
 }
 ##########################################################################################
-#
+# COMPARE TAB: SERVER
 ##########################################################################################
-#' @title Compare module - server
-#' @description Downloads the price history of the selected coins from the start
-#' date, renders their close prices normalized to 100, and serves them as a CSV
-#' file named like `compare-2026-10-24.csv`, with the columns `date`,
-#' `name_symbol`, `close` and `index`. The download waits until the selection
-#' has not changed for 1.5 seconds, instead of starting on every click in the
-#' picker. With a coin picked under "Relative to", the chart shows the others
-#' relative to it with [relative_prices()], and the CSV file, named like
-#' `compare-vs-bitcoin-btc-2026-10-24.csv`, adds `base` and `relative`.
-#' @param id Character. Module namespace id, must match the id used in
-#'   [mod_compare_ui()].
-#' @param coins Data frame of coins from [get_coins()].
-#' @param dark_mode Reactive returning `"light"` or `"dark"`, the mode of the
-#'   app.
-#' @return None. Called for its side effect of registering the module server.
+#' @title Run the Compare tab
+#' @description Downloads the price history of the selected coins from the start date,
+#'   renders their close prices normalized to 100, and serves them as a CSV file.
+#' @details The CSV file is named like `compare-2026-10-24.csv`, with the columns `date`,
+#'   `name_symbol`, `close` and `index`. The download waits until the selection has not
+#'   changed for 1.5 seconds, instead of starting on every click in the picker. With a coin
+#'   picked under "Relative to", the chart shows the others relative to it with
+#'   [relative_prices()], and the CSV file, named like
+#'   `compare-vs-bitcoin-btc-2026-10-24.csv`, adds `base` and `relative`.
+#' @param id module namespace id, a string, must match the id used in [mod_compare_ui()]
+#' @param coins data frame of coins from [get_coins()]
+#' @param dark_mode reactive returning `"light"` or `"dark"`, the mode of the app
+#' @return none; called for its side effect of registering the module server
 #' @keywords internal
-#' @examples
-#' \dontrun{
-#' # inside app_server():
-#' function(input, output, session) {
-#'   mod_compare_server(id = "compare", coins = coins, dark_mode = reactive(input$dark_mode))
+#' @examplesIf interactive()
+#' # the module on a page of its own, without the styles of the app; picking coins
+#' # downloads their prices, so it needs an internet connection and an API key
+#' coins <- data.frame(
+#'   id = 1:3,
+#'   name = c("Bitcoin", "Ethereum", "Tether"),
+#'   symbol = c("BTC", "ETH", "USDT"),
+#'   name_symbol = c("Bitcoin (BTC)", "Ethereum (ETH)", "Tether (USDT)")
+#' )
+#' ui <- shiny::fluidPage(golemcrypto:::mod_compare_ui(
+#'   id = "compare",
+#'   coins = coins,
+#'   top_coins = c("Bitcoin (BTC)", "Ethereum (ETH)")
+#' ))
+#' server <- function(input, output, session) {
+#'   golemcrypto:::mod_compare_server(id = "compare", coins = coins, dark_mode = shiny::reactive("light"))
 #' }
-#' }
+#' shiny::shinyApp(ui = ui, server = server)
 mod_compare_server <- function(id, coins, dark_mode) {
-  moduleServer(id, function(input, output, session) {
+  result <- moduleServer(id, function(input, output, session) {
     selected <- debounce(reactive(input$coins), 1500)
     history <- reactive({
       req(selected(), input$start)
-      get_history(selected(), input$start, coins)
+      get_history(labels = selected(), start_date = input$start, coins = coins)
     })
     prices <- reactive({
       validate(need(history(), "Data not available for the selected coins"))
-      normalize_prices(history())
+      normalize_prices(history = history())
     })
 
     # the base can be any selected coin; it stays picked while it is selected
@@ -95,15 +108,19 @@ mod_compare_server <- function(id, coins, dark_mode) {
       req(base())
       validate(need(base() %in% prices()$name_symbol, paste("No prices of", base(), "to compare with")))
       validate(need(length(unique(prices()$name_symbol)) >= 2, "Select another coin to compare with the base"))
-      relative_prices(prices(), base())
+      relative_prices(prices = prices(), base = base())
     })
 
     output$plot <- plotly::renderPlotly({
-      if (is.null(base())) plot_compare(prices(), dark_mode()) else plot_compare(relative(), dark_mode(), base = base())
+      if (is.null(base())) {
+        plot_compare(prices = prices(), mode = dark_mode())
+      } else {
+        plot_compare(prices = relative(), mode = dark_mode(), base = base())
+      }
     })
 
     output$csv <- csv_download(
-      reactive({
+      data = reactive({
         rows <- if (is.null(base())) prices() else relative()
         csv <- data.frame(
           date = rows$timestamp,
@@ -117,7 +134,8 @@ mod_compare_server <- function(id, coins, dark_mode) {
         }
         csv
       }),
-      function() paste0("compare", if (!is.null(base())) paste0("-vs-", file_stem(base())))
+      stem = function() paste0("compare", if (!is.null(base())) paste0("-vs-", file_stem(label = base())))
     )
   })
+  return(result)
 }

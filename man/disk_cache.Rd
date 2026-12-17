@@ -2,22 +2,24 @@
 % Please edit documentation in R/fct_data.R
 \name{disk_cache}
 \alias{disk_cache}
-\title{The downloads kept between R sessions}
+\title{Get the downloads kept between R sessions}
 \usage{
 disk_cache()
 }
 \value{
-A \code{\link[cachem:cache_disk]{cachem::cache_disk()}} object.
+\code{\link[cachem:cache_disk]{cachem::cache_disk()}} object
 }
 \description{
-The price histories and the list of coins are kept on disk, so
-they survive R restarts: by default in the cache folder of the package from
-\code{\link[tools:R_user_dir]{tools::R_user_dir()}}, or in the folder set with
+Gets the cache that keeps the price histories and the list of coins on disk.
+}
+\details{
+The downloads survive R restarts: by default they are in the cache folder of the
+package from \code{\link[tools:R_user_dir]{tools::R_user_dir()}}, or in the folder set with
 \code{options(crypto.cache_dir = )}. Delete the folder to start over.
 }
 \examples{
-\dontrun{
+old <- options(crypto.cache_dir = tempfile("crypto-cache-"))
 golemcrypto:::disk_cache()$keys()
-}
+options(old)
 }
 \keyword{internal}

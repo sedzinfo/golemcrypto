@@ -2,24 +2,21 @@
 % Please edit documentation in R/mod_top100.R
 \name{mod_top100_ui}
 \alias{mod_top100_ui}
-\title{Top 100 module - UI}
+\title{Build the Top 100 tab}
 \usage{
 mod_top100_ui(id)
 }
 \arguments{
-\item{id}{Character. Module namespace id.}
+\item{id}{module namespace id, a string}
 }
 \value{
-A \code{tagList} of Shiny UI elements.
+\code{tagList} of Shiny UI elements
 }
 \description{
-The source and time of the last listings download with a button
-that downloads the listings as CSV, and a sortable table of the top 100
-coins.
+Builds the source and time of the last listings download with a button that
+downloads the listings as CSV, and a sortable table of the top 100 coins.
 }
 \examples{
-\dontrun{
 shiny::fluidPage(golemcrypto:::mod_top100_ui(id = "top100"))
-}
 }
 \keyword{internal}

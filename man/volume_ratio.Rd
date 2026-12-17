@@ -2,26 +2,29 @@
 % Please edit documentation in R/fct_volatility.R
 \name{volume_ratio}
 \alias{volume_ratio}
-\title{Volume of each day against the days before it}
+\title{Compute the volume of each day against the days before it}
 \usage{
 volume_ratio(volume, days = 30)
 }
 \arguments{
-\item{volume}{Numeric vector of daily volumes, sorted by date.}
+\item{volume}{numeric vector of daily volumes, sorted by date}
 
-\item{days}{Number of days before each day to compare with.}
+\item{days}{number of days before each day to compare with}
 }
 \value{
-A numeric vector as long as \code{volume}, \code{NA} where there is no
-ratio.
+numeric vector as long as \code{volume}, \code{NA} where there is no ratio
 }
 \description{
-Each day's volume divided by the median volume of the \code{days}
-days before it: 2 is twice the usual volume of the time, 0.5 half of it.
-The median keeps a single busy day from raising the bar, and the ratio
-follows the coin's volume as it grows over the years. Days without volume
-(0 or missing, as 'CoinMarketCap' has for the earliest days of some coins)
-are left out, and a day needs volume on two thirds of the days before it.
+Computes each day's volume divided by the median volume of the \code{days} days
+before it: 2 is twice the usual volume of the time, 0.5 half of it.
+}
+\details{
+The median keeps a single busy day from raising the bar, and the ratio follows
+the coin's volume as it grows over the years. Days without volume (0 or missing, as
+'CoinMarketCap' has for the earliest days of some coins) are left out, and a day needs
+volume on two thirds of the days before it:
+\deqn{\mathrm{ratio}_t = \frac{v_t}{\mathrm{median}(v_{t-d}, \ldots, v_{t-1})}}
+where \eqn{d} is \code{days}.
 }
 \examples{
 golemcrypto:::volume_ratio(volume = c(rep(100, 30), 300, 50), days = 30)

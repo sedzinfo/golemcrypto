@@ -7,19 +7,30 @@
 garch_fit(r)
 }
 \arguments{
-\item{r}{Numeric vector of daily returns, in percent.}
+\item{r}{numeric vector of daily returns, in percent}
 }
 \value{
-A list with \code{mu}, \code{omega}, \code{alpha}, \code{beta}, \code{nu} and \code{start}, the
-variance of the first day, or \code{NULL} when the fit fails.
+list with \code{mu}, \code{omega}, \code{alpha}, \code{beta}, \code{nu} and \code{start}, the variance of the
+first day, or \code{NULL} when the fit fails
 }
 \description{
-The model of daily volatility most used in finance: a day's
-return is \code{mu + sigma(t) * z(t)}, where \code{z} follows a Student-t distribution
-scaled to a variance of 1 and \code{sigma(t)^2} follows \code{\link[=garch_variance]{garch_variance()}}. The
-parameters are fitted by maximum likelihood with \code{\link[stats:optim]{stats::optim()}}, in a
-form that keeps \code{omega} positive, \code{alpha} and \code{beta} positive with
-\code{alpha + beta} below 1, and \code{nu} above 2.
+Fits the model of daily volatility most used in finance by maximum
+likelihood with \code{\link[stats:optim]{stats::optim()}}.
+}
+\details{
+A day's return is \eqn{\mu + \sigma_t z_t}, where \eqn{z_t} follows a
+Student-t distribution with \eqn{\nu} degrees of freedom, scaled to a variance of 1, and
+\eqn{\sigma_t^2} follows \code{\link[=garch_variance]{garch_variance()}}, started at the sample variance of the
+returns. The parameters maximize the log-likelihood
+\deqn{\ell = \sum_t \left[ \ln\Gamma\left(\frac{\nu + 1}{2}\right) -
+\ln\Gamma\left(\frac{\nu}{2}\right) - \frac{1}{2}\ln\left(\pi (\nu - 2)\right) -
+\frac{1}{2}\ln\sigma_t^2 - \frac{\nu + 1}{2}
+\ln\left(1 + \frac{(r_t - \mu)^2}{\sigma_t^2 (\nu - 2)}\right) \right]}
+in a form that keeps \eqn{\omega} positive, \eqn{\alpha} and \eqn{\beta} positive with
+\eqn{\alpha + \beta} below 1, and \eqn{\nu} above 2: \eqn{\omega = e^{p_2}},
+\eqn{\alpha + \beta = 0.999 / (1 + e^{-p_3})},
+\eqn{\alpha = (\alpha + \beta) / (1 + e^{-p_4})} and \eqn{\nu = 2.05 + e^{p_5}}, with
+\eqn{p_1, \ldots, p_5} free.
 }
 \examples{
 set.seed(1)

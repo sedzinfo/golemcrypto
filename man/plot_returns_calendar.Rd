@@ -2,27 +2,37 @@
 % Please edit documentation in R/fct_plots.R
 \name{plot_returns_calendar}
 \alias{plot_returns_calendar}
-\title{Heatmap of monthly returns by year}
+\title{Plot the heat map of monthly returns by year}
 \usage{
 plot_returns_calendar(calendar, label = NULL, mode = "light")
 }
 \arguments{
-\item{calendar}{Matrix from \code{\link[=monthly_returns]{monthly_returns()}}.}
+\item{calendar}{matrix from \code{\link[=monthly_returns]{monthly_returns()}}}
 
-\item{label}{Label of the coin for the title, or \code{NULL} for none.}
+\item{label}{label of the coin for the title, or \code{NULL} for none}
 
-\item{mode}{\code{"light"} (the default) or \code{"dark"}, to suit a light or dark
-page.}
+\item{mode}{\code{"light"} (the default) or \code{"dark"}, to suit a light or dark page}
 }
 \value{
-A plotly object.
+plotly object
 }
 \description{
-Months are colored from red to green by their return. The color
-limit is the 95th percentile of the absolute returns, so a few extreme
+Plots the months of each year, colored from red to green by their return.
+}
+\details{
+The color limit is the 95th percentile of the absolute returns, so a few extreme
 months do not wash out the rest.
 }
 \examples{
-btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
-plot_returns_calendar(calendar = monthly_returns(history = btc), label = "Bitcoin (BTC)")
+set.seed(1)
+prices <- data.frame(
+  name = "Alpha",
+  name_symbol = "Alpha (A)",
+  timestamp = as.Date("2024-01-01") + 0:799,
+  close = 100 * exp(cumsum(rnorm(800, mean = 0.001, sd = 0.02)))
+)
+plot_returns_calendar(
+  calendar = monthly_returns(history = prices),
+  label = "Alpha (A)"
+)
 }

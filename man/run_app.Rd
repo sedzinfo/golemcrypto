@@ -12,31 +12,30 @@ run_app(
 )
 }
 \arguments{
-\item{api_key}{A 'CoinMarketCap' API key, needed for the market listings.
-By default it is read from the \code{COINMARKETCAP_APIKEY} environment
-variable, which can be set in \code{.Renviron}.}
+\item{api_key}{'CoinMarketCap' API key, needed for the market listings: by default it is
+read from the \code{COINMARKETCAP_APIKEY} environment variable, which can be set in
+\code{.Renviron}}
 
-\item{analytics}{\code{TRUE} to add Google Analytics, through the cookie banner
-shared with the sites of sedzinfo.github.io, which loads it only after the
-visitor accepts. Meant for the public deployment (see \code{app.R}); off by
-default, so that running the app yourself sends nothing.}
+\item{analytics}{\code{TRUE} to add Google Analytics, through the cookie banner shared with the
+sites of sedzinfo.github.io, which loads it only after the visitor accepts; meant for
+the public deployment (see \code{app.R}), off by default, so that running the app yourself
+sends nothing}
 
-\item{keep_alive}{\code{TRUE} (the default) to ping the server every 15 seconds
-while the page is open, so that proxies do not close idle connections.
-\code{FALSE} lets the app go to sleep when nobody uses it, as \code{app.R} does on
-shinyapps.io, where an app that stays awake uses up the active hours of
-the plan.}
+\item{keep_alive}{\code{TRUE} (the default) to ping the server every 15 seconds while the page
+is open, so that proxies do not close idle connections; \code{FALSE} lets the app go to sleep
+when nobody uses it, as \code{app.R} does on shinyapps.io, where an app that stays awake uses
+up the active hours of the plan}
 
-\item{...}{Further arguments passed to \code{\link[shiny:shinyApp]{shiny::shinyApp()}}, for example
-\code{options = list(port = 8080)}.}
+\item{...}{further arguments passed to \code{\link[shiny:shinyApp]{shiny::shinyApp()}}, for example
+\code{options = list(port = 8080)}}
 }
 \value{
-A \code{\link[shiny:shinyApp]{shiny::shinyApp()}} object. Printing it, or calling \code{run_app()} at
-the console, opens the app in the browser.
+\code{\link[shiny:shinyApp]{shiny::shinyApp()}} object, which opens the app in the browser when printed, or
+when \code{run_app()} is called at the console
 }
 \description{
-Starts an interactive 'shiny' application for exploring
-cryptocurrency exchange rates and market data from 'CoinMarketCap'.
+Starts an interactive 'shiny' application for exploring cryptocurrency
+exchange rates and market data from 'CoinMarketCap'.
 }
 \details{
 The application has the following tabs:
@@ -71,8 +70,8 @@ calculated.}
 Market listings are downloaded when the app starts and refreshed every 10
 minutes. When they cannot be downloaded, for example because the API key
 has used up its credits, the app still starts, and the Top 100 and
-Treemap tabs tell the visitors why and when the limit resets. Historical prices are downloaded on demand with
-\code{\link[crypto2:crypto_history]{crypto2::crypto_history()}} and kept on disk between R sessions, so
+Treemap tabs tell the visitors why and when the limit resets. Historical prices are
+downloaded on demand with \code{\link[crypto2:crypto_history]{crypto2::crypto_history()}} and kept on disk between R sessions, so
 after the first download only the days since the last one are fetched.
 An internet connection is required. When 'CoinMarketCap' limits the requests,
 crypto2 prints "Retrying in 60 seconds" and the chart appears about a

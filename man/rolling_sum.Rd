@@ -3,24 +3,32 @@
 \name{rolling_sum}
 \alias{rolling_sum}
 \alias{rolling_sd}
-\title{Rolling sum and standard deviation}
+\title{Compute rolling sums and standard deviations}
 \usage{
 rolling_sum(x, width)
 
 rolling_sd(x, width)
 }
 \arguments{
-\item{x}{Numeric vector without \code{NA}.}
+\item{x}{numeric vector without \code{NA}}
 
-\item{width}{Number of days in each window.}
+\item{width}{number of days in each window}
 }
 \value{
-A numeric vector as long as \code{x}.
+numeric vector as long as \code{x}
 }
 \description{
-Right-aligned windows: the value of day t covers days
-t - width + 1 to t, and the first \code{width - 1} days are \code{NA}. Computed from
-cumulative sums, so a long history takes no time.
+Computes the sum and the standard deviation of right-aligned windows of a
+vector.
+}
+\details{
+The value of day \eqn{t} covers days \eqn{t - w + 1} to \eqn{t}, where \eqn{w}
+is \code{width}, and the first \code{width - 1} days are \code{NA}. The sum is
+\deqn{S_t = \sum_{i = t - w + 1}^{t} x_i}
+and the standard deviation is the sample standard deviation of the window,
+\deqn{s_t = \sqrt{\frac{1}{w - 1} \sum_{i = t - w + 1}^{t} (x_i - \bar{x}_t)^2}}
+where \eqn{\bar{x}_t = S_t / w}. Both are computed from cumulative sums, so a long
+history takes no time.
 }
 \examples{
 golemcrypto:::rolling_sum(x = 1:5, width = 2)

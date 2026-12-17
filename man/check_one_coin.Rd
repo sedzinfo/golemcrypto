@@ -7,14 +7,14 @@
 check_one_coin(history)
 }
 \arguments{
-\item{history}{Price history from \code{\link[=get_history]{get_history()}}.}
+\item{history}{price history from \code{\link[=get_history]{get_history()}}}
 }
 \value{
-\code{history}, invisibly, when it holds at most one coin.
+\code{history}, invisibly, when it holds at most one coin
 }
 \description{
-For the functions that work on one coin at a time, so that a
-history of several coins gives a clear error instead of a wrong result.
+Stops with a clear error when a price history holds several coins, for the
+functions that work on one coin at a time, instead of giving a wrong result.
 }
 \examples{
 history <- data.frame(name_symbol = c("Alpha (A)", "Beta (B)"))

@@ -2,22 +2,28 @@
 % Please edit documentation in R/fct_volatility.R
 \name{volatility_text}
 \alias{volatility_text}
-\title{The volatility analysis in words}
+\title{Describe a volatility analysis in words}
 \usage{
 volatility_text(analysis)
 }
 \arguments{
-\item{analysis}{The result of \code{\link[=volatility_analysis]{volatility_analysis()}}.}
+\item{analysis}{result of \code{\link[=volatility_analysis]{volatility_analysis()}}}
 }
 \value{
-A list with \code{month}, \code{recent} and \code{forecast}, each with a \code{headline} and
-\code{points}, a character vector of sentences.
+list with \code{month}, \code{recent} and \code{forecast}, each with a \code{headline} and \code{points},
+a character vector of sentences
 }
 \description{
-Sentences built from the numbers of \code{\link[=volatility_analysis]{volatility_analysis()}},
-for the Volatility tab.
+Builds sentences from the numbers of \code{\link[=volatility_analysis]{volatility_analysis()}}, for the
+Volatility tab.
 }
 \examples{
-btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
-volatility_text(analysis = volatility_analysis(history = btc))
+set.seed(1)
+history <- data.frame(
+  name_symbol = "Alpha (A)",
+  timestamp = as.Date("2020-01-01") + 0:1499,
+  close = 100 * exp(cumsum(rnorm(1500, sd = 0.03)))
+)
+analysis <- volatility_analysis(history = history)
+volatility_text(analysis = analysis)
 }

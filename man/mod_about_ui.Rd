@@ -2,24 +2,22 @@
 % Please edit documentation in R/mod_about.R
 \name{mod_about_ui}
 \alias{mod_about_ui}
-\title{About module - UI}
+\title{Build the About tab}
 \usage{
 mod_about_ui(id)
 }
 \arguments{
-\item{id}{Character. Module namespace id.}
+\item{id}{module namespace id, a string}
 }
 \value{
-A \code{div} of Shiny UI elements.
+\code{div} of Shiny UI elements
 }
 \description{
-What each tab shows and how its numbers are calculated, from
-\code{\link[=about_text]{about_text()}}, with an example of the linear and log axes of the Compare
-tab where the text marks its place.
+Builds what each tab shows and how its numbers are calculated, from
+\code{\link[=about_text]{about_text()}}, with an example of the linear and log axes of the Compare tab where
+the text marks its place.
 }
 \examples{
-\dontrun{
 shiny::fluidPage(golemcrypto:::mod_about_ui(id = "about"))
-}
 }
 \keyword{internal}

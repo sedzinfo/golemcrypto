@@ -2,26 +2,29 @@
 % Please edit documentation in R/fct_volatility.R
 \name{forecast_text}
 \alias{forecast_text}
-\title{The forecast and the value at risk in words}
+\title{Describe the forecast and the value at risk in words}
 \usage{
 forecast_text(analysis, p_text)
 }
 \arguments{
-\item{analysis}{The result of \code{\link[=volatility_analysis]{volatility_analysis()}}.}
+\item{analysis}{result of \code{\link[=volatility_analysis]{volatility_analysis()}}}
 
-\item{p_text}{Function that formats a p-value.}
+\item{p_text}{function that formats a p-value}
 }
 \value{
-A list with a \code{headline} and \code{points}, a character vector of
-sentences.
+list with a \code{headline} and \code{points}, a character vector of sentences
 }
 \description{
-The third card of the Volatility tab, see \code{\link[=volatility_text]{volatility_text()}}.
+Builds the third card of the Volatility tab, see \code{\link[=volatility_text]{volatility_text()}}.
 }
 \examples{
-\dontrun{
-btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
-golemcrypto:::forecast_text(analysis = volatility_analysis(history = btc), p_text = format)
-}
+set.seed(1)
+history <- data.frame(
+  name_symbol = "Alpha (A)",
+  timestamp = as.Date("2020-01-01") + 0:1499,
+  close = 100 * exp(cumsum(rnorm(1500, sd = 0.03)))
+)
+analysis <- volatility_analysis(history = history)
+golemcrypto:::forecast_text(analysis = analysis, p_text = format)
 }
 \keyword{internal}

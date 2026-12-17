@@ -108,7 +108,7 @@ test_that("get_coins() uses the kept list when the download fails", {
 })
 
 test_that("get_history() names the labels that match no coin", {
-  expect_message(result <- get_history("Unknown (X)", coins = coins), "No coin is labelled \"Unknown \\(X\\)\"")
+  expect_message(result <- get_history("Unknown (X)", coins = coins), "No coin is labeled \"Unknown \\(X\\)\"")
   expect_null(result)
 })
 

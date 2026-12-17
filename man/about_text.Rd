@@ -2,17 +2,17 @@
 % Please edit documentation in R/mod_about.R
 \name{about_text}
 \alias{about_text}
-\title{The text of the About tab}
+\title{Read the text of the About tab}
 \usage{
 about_text()
 }
 \value{
-The Markdown text, as one string.
+Markdown text, as one string
 }
 \description{
-Reads \code{inst/app/about.md} and fills in how often the data are
-downloaded again, so that the text follows \code{refresh_minutes},
-\code{history_minutes} and \code{coins_minutes}.
+Reads \code{inst/app/about.md} and fills in how often the data are downloaded
+again, so that the text follows \code{refresh_minutes}, \code{history_minutes} and
+\code{coins_minutes}.
 }
 \examples{
 cat(substr(golemcrypto:::about_text(), 1, 300))

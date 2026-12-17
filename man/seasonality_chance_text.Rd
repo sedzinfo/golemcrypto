@@ -2,22 +2,29 @@
 % Please edit documentation in R/fct_seasonality.R
 \name{seasonality_chance_text}
 \alias{seasonality_chance_text}
-\title{Whether the differences could be chance, in words}
+\title{Write whether the differences could be chance}
 \usage{
 seasonality_chance_text(analysis)
 }
 \arguments{
-\item{analysis}{The result of \code{\link[=seasonality_analysis]{seasonality_analysis()}}.}
+\item{analysis}{result of \code{\link[=seasonality_analysis]{seasonality_analysis()}}}
 }
 \value{
-A list with a \code{headline} and \code{points}.
+list with a \code{headline} and \code{points}
 }
 \description{
-Whether the differences could be chance, in words
+Builds the sentences about the Kruskal-Wallis test of the differences between
+the groups.
 }
 \examples{
-btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
-analysis <- seasonality_analysis(history = btc, period = "month")
+# a coin of 3 years, with random daily returns
+set.seed(1)
+history <- data.frame(
+  name_symbol = "Alpha (A)",
+  timestamp = as.Date("2023-01-01") + 0:1095,
+  close = 100 * exp(cumsum(stats::rnorm(1096, sd = 0.03)))
+)
+analysis <- seasonality_analysis(history = history, period = "month")
 golemcrypto:::seasonality_chance_text(analysis = analysis)
 }
 \keyword{internal}

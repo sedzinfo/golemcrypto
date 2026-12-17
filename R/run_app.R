@@ -1,9 +1,9 @@
 ##########################################################################################
-#
+# RUN THE APP
 ##########################################################################################
 #' @title Launch the Crypto Time Series Analyzer
-#' @description Starts an interactive 'shiny' application for exploring
-#'   cryptocurrency exchange rates and market data from 'CoinMarketCap'.
+#' @description Starts an interactive 'shiny' application for exploring cryptocurrency
+#'   exchange rates and market data from 'CoinMarketCap'.
 #' @details The application has the following tabs:
 #'   \describe{
 #'     \item{Timeseries}{Candlestick chart of daily open, high, low and close
@@ -36,28 +36,27 @@
 #'   Market listings are downloaded when the app starts and refreshed every 10
 #'   minutes. When they cannot be downloaded, for example because the API key
 #'   has used up its credits, the app still starts, and the Top 100 and
-#'   Treemap tabs tell the visitors why and when the limit resets. Historical prices are downloaded on demand with
-#'   [crypto2::crypto_history()] and kept on disk between R sessions, so
+#'   Treemap tabs tell the visitors why and when the limit resets. Historical prices are
+#'   downloaded on demand with [crypto2::crypto_history()] and kept on disk between R sessions, so
 #'   after the first download only the days since the last one are fetched.
 #'   An internet connection is required. When 'CoinMarketCap' limits the requests,
 #'   crypto2 prints "Retrying in 60 seconds" and the chart appears about a
 #'   minute later.
-#' @param api_key A 'CoinMarketCap' API key, needed for the market listings.
-#'   By default it is read from the `COINMARKETCAP_APIKEY` environment
-#'   variable, which can be set in `.Renviron`.
-#' @param analytics `TRUE` to add Google Analytics, through the cookie banner
-#'   shared with the sites of sedzinfo.github.io, which loads it only after the
-#'   visitor accepts. Meant for the public deployment (see `app.R`); off by
-#'   default, so that running the app yourself sends nothing.
-#' @param keep_alive `TRUE` (the default) to ping the server every 15 seconds
-#'   while the page is open, so that proxies do not close idle connections.
-#'   `FALSE` lets the app go to sleep when nobody uses it, as `app.R` does on
-#'   shinyapps.io, where an app that stays awake uses up the active hours of
-#'   the plan.
-#' @param ... Further arguments passed to [shiny::shinyApp()], for example
-#'   `options = list(port = 8080)`.
-#' @return A [shiny::shinyApp()] object. Printing it, or calling `run_app()` at
-#'   the console, opens the app in the browser.
+#' @param api_key 'CoinMarketCap' API key, needed for the market listings: by default it is
+#'   read from the `COINMARKETCAP_APIKEY` environment variable, which can be set in
+#'   `.Renviron`
+#' @param analytics `TRUE` to add Google Analytics, through the cookie banner shared with the
+#'   sites of sedzinfo.github.io, which loads it only after the visitor accepts; meant for
+#'   the public deployment (see `app.R`), off by default, so that running the app yourself
+#'   sends nothing
+#' @param keep_alive `TRUE` (the default) to ping the server every 15 seconds while the page
+#'   is open, so that proxies do not close idle connections; `FALSE` lets the app go to sleep
+#'   when nobody uses it, as `app.R` does on shinyapps.io, where an app that stays awake uses
+#'   up the active hours of the plan
+#' @param ... further arguments passed to [shiny::shinyApp()], for example
+#'   `options = list(port = 8080)`
+#' @return [shiny::shinyApp()] object, which opens the app in the browser when printed, or
+#'   when `run_app()` is called at the console
 #' @import shiny
 #' @importFrom plotly %>%
 #' @keywords crypto timeseries
@@ -76,9 +75,9 @@ run_app <- function(api_key = Sys.getenv("COINMARKETCAP_APIKEY"), analytics = FA
     top_coins <- c("Bitcoin (BTC)", "Ethereum (ETH)")
   }
 
-  shinyApp(
-    ui = app_ui(coins, top_coins, analytics, keep_alive),
-    server = app_server(coins),
+  result <- shinyApp(
+    ui = app_ui(coins = coins, top_coins = top_coins, analytics = analytics, keep_alive = keep_alive),
+    server = app_server(coins = coins),
     onStart = function() {
       # show small prices in full rather than as 1e-05, for this app run only
       old <- options(scipen = 999)
@@ -86,4 +85,5 @@ run_app <- function(api_key = Sys.getenv("COINMARKETCAP_APIKEY"), analytics = FA
     },
     ...
   )
+  return(result)
 }

@@ -2,22 +2,25 @@
 % Please edit documentation in R/utils_helpers.R
 \name{change_color}
 \alias{change_color}
-\title{Color of a price change}
+\title{Compute the color of a price change}
 \usage{
 change_color(strength, gain)
 }
 \arguments{
-\item{strength}{Numbers from 0, no change, to 1, the largest change.}
+\item{strength}{numbers from 0, no change, to 1, the largest change}
 
-\item{gain}{\code{TRUE} for gains, \code{FALSE} for losses.}
+\item{gain}{\code{TRUE} for gains, \code{FALSE} for losses}
 }
 \value{
-CSS \code{rgba()} colors, one per \code{strength}.
+CSS \code{rgba()} colors, one per \code{strength}
 }
 \description{
-Losses are red and gains green, more opaque the larger the
-change, so that changes near zero take the color of the page in light and
-dark mode. At most 75\% opaque, so the text on top stays readable in both
+Computes the colors of price changes: losses are red and gains green, more
+opaque the larger the change, so that changes near zero take the color of the page in
+light and dark mode.
+}
+\details{
+The colors are at most 75\% opaque, so the text on top stays readable in both
 modes.
 }
 \examples{

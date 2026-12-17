@@ -2,26 +2,24 @@
 % Please edit documentation in R/mod_volatility.R
 \name{mod_volatility_ui}
 \alias{mod_volatility_ui}
-\title{Volatility module - UI}
+\title{Build the Volatility tab}
 \usage{
 mod_volatility_ui(id)
 }
 \arguments{
-\item{id}{Character. Module namespace id.}
+\item{id}{module namespace id, a string}
 }
 \value{
-A \code{tagList} of Shiny UI elements.
+\code{tagList} of Shiny UI elements
 }
 \description{
-For the coin selected in the Timeseries tab: a choice of the
-days of the volatility window and of the recent move, a button that
-downloads the daily data behind them as CSV, the volatility chart, and
-under it three cards that say in words whether the volatility of the
-window and the recent move are normal, and what the next days may bring.
+Builds, for the coin selected in the Timeseries tab, a choice of the days of
+the volatility window and of the recent move, a button that downloads the daily data
+behind them as CSV, the volatility chart, and under it three cards that say in words
+whether the volatility of the window and the recent move are normal, and what the next
+days may bring.
 }
 \examples{
-\dontrun{
 shiny::fluidPage(golemcrypto:::mod_volatility_ui(id = "volatility"))
-}
 }
 \keyword{internal}

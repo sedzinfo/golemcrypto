@@ -2,20 +2,20 @@
 % Please edit documentation in R/utils_helpers.R
 \name{summary_card}
 \alias{summary_card}
-\title{One card of a summary in words}
+\title{Build one card of a summary in words}
 \usage{
 summary_card(part)
 }
 \arguments{
-\item{part}{A list with a \code{headline} and \code{points}, as in the results of
-\code{\link[=volatility_text]{volatility_text()}} and \code{\link[=drawdown_text]{drawdown_text()}}.}
+\item{part}{list with a \code{headline} and \code{points}, as in the results of \code{\link[=volatility_text]{volatility_text()}}
+and \code{\link[=drawdown_text]{drawdown_text()}}}
 }
 \value{
-A \code{bslib::card()}.
+\code{bslib::card()}
 }
 \description{
-A card of the Volatility and Drawdowns tabs: a headline and
-a list of sentences.
+Builds a card of the Volatility and Drawdowns tabs: a headline and a list of
+sentences.
 }
 \examples{
 golemcrypto:::summary_card(part = list(

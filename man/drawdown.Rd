@@ -2,19 +2,23 @@
 % Please edit documentation in R/fct_calc.R
 \name{drawdown}
 \alias{drawdown}
-\title{Drawdown of prices}
+\title{Compute the drawdown of prices}
 \usage{
 drawdown(close)
 }
 \arguments{
-\item{close}{Numeric vector of close prices, sorted by date.}
+\item{close}{numeric vector of close prices, sorted by date}
 }
 \value{
-A numeric vector as long as \code{close}, from -100 to 0.
+numeric vector as long as \code{close}, from -100 to 0
 }
 \description{
-How far each close is below the highest close up to that day,
-the all-time high so far, in percent: 0 on a new high and -50 at half of it.
+Computes how far each close is below the highest close up to that day, the
+all-time high so far, in percent.
+}
+\details{
+The value is 0 on a new high and -50 at half of it:
+\deqn{D_t = 100 \cdot \left( \frac{P_t}{\max_{s \le t} P_s} - 1 \right)}
 }
 \examples{
 drawdown(close = c(100, 120, 90, 130, 65))

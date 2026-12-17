@@ -2,21 +2,23 @@
 % Please edit documentation in R/fct_seasonality.R
 \name{effect_days}
 \alias{effect_days}
-\title{The group of each day in a calendar effect}
+\title{Group the days of a calendar effect}
 \usage{
 effect_days(date, period = c("turn", "santa"))
 }
 \arguments{
-\item{date}{Dates.}
+\item{date}{dates}
 
-\item{period}{\code{"turn"} or \code{"santa"}.}
+\item{period}{\code{"turn"} or \code{"santa"}}
 }
 \value{
-A factor as long as \code{date}, the days in the effect first.
+factor as long as \code{date}, the days in the effect first
 }
 \description{
-Puts each day in or out of a calendar effect. Coins trade
-every day, so the days are those of the calendar:
+Puts each day in or out of a calendar effect.
+}
+\details{
+Coins trade every day, so the days are those of the calendar:
 \describe{
 \item{turn}{The turn of the month: the last day of a month and the
 first 3 of the next.}

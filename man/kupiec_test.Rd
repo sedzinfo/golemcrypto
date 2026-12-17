@@ -2,24 +2,32 @@
 % Please edit documentation in R/fct_volatility.R
 \name{kupiec_test}
 \alias{kupiec_test}
-\title{Kupiec test of a value at risk}
+\title{Test a value at risk with Kupiec's test}
 \usage{
 kupiec_test(exceedances, days, p)
 }
 \arguments{
-\item{exceedances}{Number of days with a loss beyond the value at risk.}
+\item{exceedances}{number of days with a loss beyond the value at risk}
 
-\item{days}{Number of days tested.}
+\item{days}{number of days tested}
 
-\item{p}{The share of days it should be exceeded on, such as 0.05.}
+\item{p}{share of days it should be exceeded on, such as 0.05}
 }
 \value{
-The p-value of the test.
+p-value of the test
 }
 \description{
-Is the value at risk exceeded as often as it should be? The
-likelihood ratio test of Kupiec (1995) compares the share of days with a
-loss beyond it with the share it promises, such as 5\%.
+Tests whether the value at risk is exceeded as often as it should be, with
+the likelihood ratio test of Kupiec (1995).
+}
+\details{
+The test compares the share of days with a loss beyond the value at risk,
+\eqn{\hat{p} = x / n}, with the share it promises, \eqn{p}, such as 5\%. With
+\eqn{x} exceedances in \eqn{n} days and
+\eqn{\ln L(q) = (n - x) \ln(1 - q) + x \ln q}, the statistic is
+\deqn{LR = 2 \left[ \ln L(\hat{p}) - \ln L(p) \right]}
+which follows a chi-squared distribution with 1 degree of freedom when the value at
+risk is right. The result is its upper tail probability.
 }
 \examples{
 golemcrypto:::kupiec_test(exceedances = c(18, 40), days = 365, p = 0.05)
