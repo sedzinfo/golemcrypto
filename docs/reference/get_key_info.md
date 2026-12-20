@@ -21,10 +21,5 @@ when 'CoinMarketCap' cannot be reached
 ``` r
 # needs an internet connection; without a valid key the answer has no data
 try(golemcrypto:::get_key_info()$data$usage$current_month)
-#> $credits_used
-#> [1] 98
-#> 
-#> $credits_left
-#> [1] 14902
-#> 
+#> NULL
 ```

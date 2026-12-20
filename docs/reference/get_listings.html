@@ -73,25 +73,11 @@ why, see <code><a href="generate_listings_problem.html">generate_listings_proble
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># without a working key the listings stay empty and `problem` says why</span></span></span>
 <span class="r-in"><span><span class="va">listings</span> <span class="op">&lt;-</span> <span class="fu">get_listings</span><span class="op">(</span><span class="op">)</span></span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> get_crypto_listings failed: A CoinMarketCap API key is needed. Set COINMARKETCAP_APIKEY in your .Renviron or pass it as api_key, see the README.</span>
 <span class="r-in"><span><span class="va">listings</span><span class="op">$</span><span class="va">time</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "2026-12-17 15:07:23 EET"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> NULL</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">listings</span><span class="op">$</span><span class="va">data</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           name_symbol    USD_price USD_volume_24h USD_volume_change_24h USD_percent_change_24h USD_percent_change_7d USD_percent_change_30d USD_percent_change_60d USD_percent_change_90d</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                &lt;char&gt;        &lt;num&gt;          &lt;num&gt;                 &lt;num&gt;                  &lt;num&gt;                 &lt;num&gt;                  &lt;num&gt;                  &lt;num&gt;                  &lt;num&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1:      Bitcoin (BTC) 4.555251e+04    32150361956              9.045043            3.659035882           -5.69647957          -29.981323669          -44.351428998          -41.602209798</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2:     Ethereum (ETH) 1.443807e+03    11855107799             27.285517            5.226072472           -2.29944846          -20.872936628          -40.160782707          -42.186050642</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3: Tether USDt (USDT) 9.990244e-01    56041743057              5.891856            0.013933151           -0.05819809            0.005476923            0.029207097           -0.012911873</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4:        USDC (USDC) 9.998333e-01    15003516079              9.139612           -0.007402514           -0.01141775            0.015232563           -0.009933256           -0.005222878</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5:          BNB (BNB) 4.361576e+02      833307160              4.361200            2.114170390           -2.82862597          -26.566644629          -39.598590489          -41.591948809</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6:          XRP (XRP) 7.669116e-01     1332102860              2.987016            4.727378623           -4.53427697          -21.240532670          -40.749617468          -41.987507248</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    USD_market_cap USD_market_cap_dominance USD_fully_diluted_market_cap    USD_last_updated</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>             &lt;num&gt;                    &lt;num&gt;                        &lt;num&gt;              &lt;POSc&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1:   916513182461                  54.5377                 956602811973 2026-12-17 13:07:33</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2:   176594002385                  10.5110                 176594002385                &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3:   171557153503                  10.2084                 180041886641 2026-12-17 13:07:53</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4:    69202417134                   4.1171                  69202417134                &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5:    57358361521                   3.4131                  57358361521                &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6:    48888017761                   2.9085                  76691159140                &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> NULL</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

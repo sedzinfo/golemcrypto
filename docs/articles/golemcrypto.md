@@ -17,14 +17,12 @@ the market treemap and table.
 ## Install and load the package
 
 ``` r
-
 install.packages("golemcrypto",
   repos = c("https://sedzinfo.r-universe.dev", "https://cloud.r-project.org")
 )
 ```
 
 ``` r
-
 library(golemcrypto)
 ```
 
@@ -38,7 +36,6 @@ Coins are picked by their label, such as `"Bitcoin (BTC)"`.
 lists all active coins, and its `name_symbol` column holds the labels:
 
 ``` r
-
 coins <- get_coins()
 head(coins$name_symbol)
 #> [1] "Bitcoin (BTC)"   "Litecoin (LTC)"  "Namecoin (NMC)"  "Terracoin (TRC)" "Peercoin (PPC)"  "Novacoin (NVC)"
@@ -53,16 +50,15 @@ downloads the daily prices of one or more coins from a start date on, a
 year ago by default. CoinMarketCap’s data starts on 29 April 2013:
 
 ``` r
-
 btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
 tail(btc[, c("timestamp", "open", "high", "low", "close", "volume")])
 #>       timestamp     open     high      low    close      volume
-#> 4975 2026-12-11 46876.63 47395.78 45646.02 46930.44 25486876649
-#> 4976 2026-12-12 46930.44 48234.84 46915.12 47602.06 16254288523
-#> 4977 2026-12-13 47602.06 48661.10 47433.18 47585.77 15309304138
 #> 4978 2026-12-14 47585.77 47986.39 45074.22 45696.64 23520812036
 #> 4979 2026-12-15 45696.64 46050.72 43646.75 44234.40 35786480502
 #> 4980 2026-12-16 44234.40 45168.18 42477.92 43988.54 30463607148
+#> 4981 2026-12-17 43988.54 46440.79 43819.28 44772.53 28522569278
+#> 4982 2026-12-18 44772.53 46154.25 43817.82 45702.83 25807616962
+#> 4983 2026-12-19 45702.83 47420.43 45678.36 47046.84 18411575860
 ```
 
 Each coin’s prices are kept on disk between R sessions. Later calls
@@ -77,7 +73,6 @@ The smaller charts underneath show the trading volume and the drawdown:
 how far the price is below its all-time high so far.
 
 ``` r
-
 plot_timeseries(history = btc)
 ```
 
@@ -95,7 +90,6 @@ Choose other moving averages with `averages`, or none with
 one is not drawn here, to keep the page light:
 
 ``` r
-
 plot_timeseries(history = btc, averages = c(20, 100), show_drawdown = FALSE)
 ```
 
@@ -106,7 +100,6 @@ and below it. `show_rsi = TRUE` adds a panel under the prices with the
 and 70:
 
 ``` r
-
 plot_timeseries(history = btc, bollinger = TRUE, show_rsi = TRUE)
 ```
 
@@ -132,16 +125,15 @@ and
 calculate them, for your own charts or tables:
 
 ``` r
-
 indicators <- data.frame(
   date = btc$timestamp, close = btc$close,
   compute_bollinger_bands(close = btc$close), rsi = compute_rsi(close = btc$close)
 )
 tail(indicators, 3)
 #>            date    close   middle    upper    lower      rsi
-#> 4978 2026-12-14 45696.64 52270.23 65034.57 39505.88 29.55886
-#> 4979 2026-12-15 44234.40 51463.04 64115.68 38810.39 27.64872
-#> 4980 2026-12-16 43988.54 50637.73 62975.64 38299.81 27.32895
+#> 4981 2026-12-17 44772.53 49883.04 61706.42 38059.65 30.10503
+#> 4982 2026-12-18 45702.83 49202.11 60320.38 38083.83 33.35821
+#> 4983 2026-12-19 47046.84 48556.47 58543.14 38569.81 37.85822
 ```
 
 ## Compare coins
@@ -155,17 +147,16 @@ the close of coin c on day t and t_0 that first date:
 I\_{c,t} = 100 \cdot \frac{P\_{c,t}}{P\_{c,t_0}}
 
 ``` r
-
 history <- get_history(labels = c("Bitcoin (BTC)", "Ethereum (ETH)", "Solana (SOL)"))
 prices <- compute_normalized_prices(history = history)
 tail(prices[, c("name_symbol", "timestamp", "close", "index")])
 #>       name_symbol  timestamp    close    index
-#> 1090 Solana (SOL) 2026-12-11 57.27343 46.51845
-#> 1091 Solana (SOL) 2026-12-12 57.08926 46.36887
-#> 1092 Solana (SOL) 2026-12-13 57.47430 46.68160
-#> 1093 Solana (SOL) 2026-12-14 55.79365 45.31655
-#> 1094 Solana (SOL) 2026-12-15 54.86845 44.56509
-#> 1095 Solana (SOL) 2026-12-16 54.15407 43.98486
+#> 1090 Solana (SOL) 2026-12-14 55.79365 44.34788
+#> 1091 Solana (SOL) 2026-12-15 54.86845 43.61249
+#> 1092 Solana (SOL) 2026-12-16 54.15407 43.04466
+#> 1093 Solana (SOL) 2026-12-17 55.98769 44.50212
+#> 1094 Solana (SOL) 2026-12-18 57.69362 45.85809
+#> 1095 Solana (SOL) 2026-12-19 60.28198 47.91546
 plot_compare(prices = prices)
 ```
 
@@ -181,7 +172,6 @@ ratio. Tell
 the base, for the title and a dashed line at 100:
 
 ``` r
-
 plot_compare(
   prices = compute_relative_prices(prices = prices, base = "Bitcoin (BTC)"),
   base = "Bitcoin (BTC)"
@@ -201,13 +191,12 @@ r_m = 100 \cdot \left( \frac{C_m}{C\_{m-1}} - 1 \right)
 draws it as a heatmap, from red for falls to green for rises:
 
 ``` r
-
 returns <- compute_monthly_returns(history = btc)
 tail(returns, 3)
 #>         Jan    Feb   Mar    Apr   May    Jun  Jul   Aug  Sep   Oct    Nov    Dec
 #> 2024   0.75  43.72 16.56 -15.00 11.30  -7.13 3.10 -8.74 7.39 10.87  37.36  -3.13
 #> 2025   9.61 -17.61 -2.16  14.12 11.07   2.39 8.05 -6.50 5.38 -3.95 -17.49  -3.19
-#> 2026 -10.16 -14.79  1.85  11.83 -3.57 -20.41 7.27 25.05 6.37 -7.32 -23.12 -26.11
+#> 2026 -10.16 -14.79  1.85  11.83 -3.57 -20.41 7.27 25.05 6.37 -7.32 -23.12 -20.98
 plot_returns_calendar(calendar = returns, label = "Bitcoin (BTC)")
 ```
 
@@ -219,7 +208,6 @@ background. On this page, which is light, its text would not show, so
 the code is not run here:
 
 ``` r
-
 plot_timeseries(history = btc, mode = "dark")
 ```
 
@@ -230,7 +218,6 @@ htmlwidgets packages work on them. To save a chart as a web page that
 opens in any browser:
 
 ``` r
-
 chart <- plot_compare(prices = prices)
 htmlwidgets::saveWidget(chart, "compare.html")
 ```
@@ -238,6 +225,5 @@ htmlwidgets::saveWidget(chart, "compare.html")
 To change the layout, for example to add a title:
 
 ``` r
-
 plotly::layout(chart, title = "Bitcoin, Ethereum and Solana over the last year")
 ```

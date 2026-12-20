@@ -55,7 +55,7 @@ shiny::fluidPage(golemcrypto:::mod_compare_ui(
 #>     </div>
 #>     <div id="compare-start" class="shiny-date-input form-group shiny-input-container">
 #>       <label class="control-label" id="compare-start-label" for="compare-start">Start date</label>
-#>       <input type="text" class="form-control" aria-labelledby="compare-start-label" title="Date format: yyyy-mm-dd" data-date-language="en" data-date-week-start="0" data-date-format="yyyy-mm-dd" data-date-start-view="month" data-max-date="2026-12-16" data-initial-date="2025-12-17" data-date-autoclose="true" data-date-days-of-week-disabled="null"/>
+#>       <input type="text" class="form-control" aria-labelledby="compare-start-label" title="Date format: yyyy-mm-dd" data-date-language="en" data-date-week-start="0" data-date-format="yyyy-mm-dd" data-date-start-view="month" data-max-date="2026-12-19" data-initial-date="2025-12-20" data-date-autoclose="true" data-date-days-of-week-disabled="null"/>
 #>     </div>
 #>     <div class="form-group shiny-input-container" style="width:14rem;">
 #>       <label class="control-label" id="compare-base-label" for="compare-base">Relative to</label>

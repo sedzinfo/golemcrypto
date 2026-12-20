@@ -25,4 +25,5 @@ the key, invisibly
 ``` r
 # stops with a message when there is no key
 try(golemcrypto:::set_api_key())
+#> Error : A CoinMarketCap API key is needed. Set COINMARKETCAP_APIKEY in your .Renviron or pass it as api_key, see the README.
 ```

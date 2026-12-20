@@ -16,7 +16,6 @@ R](https://sedzinfo.github.io/golemcrypto/articles/golemcrypto.md) shows
 how to find coins and download their prices.
 
 ``` r
-
 library(golemcrypto)
 btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
 ```
@@ -49,17 +48,16 @@ risk, come from the same variance. The help page of
 has the details.
 
 ``` r
-
 analysis <- compute_volatility_analysis(history = btc)
 volatility_text(analysis = analysis)$month
 #> $headline
 #> [1] "Volatility of the last 30 days: elevated"
 #> 
 #> $points
-#> [1] "84.7% a year, against 44.6% in the year before and a median of 55.7% for all 30-day periods since 2013: the 81st percentile."               
-#> [2] "Its variance is 3.6 times that of the year before, significant in both tests: the whole month was rougher."                                 
+#> [1] "86.8% a year, against 44.6% in the year before and a median of 55.7% for all 30-day periods since 2013: the 83rd percentile."               
+#> [2] "Its variance is 3.8 times that of the year before, significant in both tests: the whole month was rougher."                                 
 #> [3] "The largest day, 4 Dec (−14.03%), was 6.5 standard deviations of the year before: rare, as days that large come about once every 4.2 years."
-#> [4] "The return of the 30 days, −32.2%, is in the 3rd percentile of all 30-day periods: one of the most extreme months."
+#> [4] "The return of the 30 days, −24.0%, is in the 6th percentile of all 30-day periods: a weak month."
 ```
 
 [`volatility_text()`](https://sedzinfo.github.io/golemcrypto/reference/volatility_text.md)
@@ -68,16 +66,15 @@ the next 7. The numbers behind the sentences are in the analysis, such
 as the forecast ranges of the next closes:
 
 ``` r
-
 analysis$forecast$days
 #>         date    sigma      low   low_50   median  high_50     high
-#> 1 2026-12-17 4.662256 40406.25 43115.45 44005.24 44913.39 47924.79
-#> 2 2026-12-18 4.670915 39039.09 42661.52 44003.25 45409.34 49654.68
-#> 3 2026-12-19 4.679490 37886.01 42302.34 44021.88 45828.94 51091.08
-#> 4 2026-12-20 4.687982 37036.97 42047.39 44063.03 46156.48 52371.47
-#> 5 2026-12-21 4.696392 36266.60 41801.49 44077.62 46471.01 53561.47
-#> 6 2026-12-22 4.704722 35664.78 41588.44 44095.30 46743.84 54444.16
-#> 7 2026-12-23 4.712971 35001.56 41385.21 44101.05 46984.97 55511.76
+#> 1 2026-12-20 4.266501 43547.11 46201.93 47065.10 47944.40 50867.30
+#> 2 2026-12-21 4.282182 42127.29 45755.78 47060.43 48436.16 52555.55
+#> 3 2026-12-22 4.297692 41072.56 45407.88 47085.20 48825.11 53878.61
+#> 4 2026-12-23 4.313034 40293.25 45149.65 47117.47 49188.22 55094.52
+#> 5 2026-12-24 4.328212 39497.80 44911.59 47134.02 49448.05 56314.55
+#> 6 2026-12-25 4.343227 38875.33 44698.75 47157.69 49712.84 57255.87
+#> 7 2026-12-26 4.358083 38231.58 44513.07 47192.97 49972.01 58301.43
 ```
 
 [`plot_volatility()`](https://sedzinfo.github.io/golemcrypto/reference/plot_volatility.md)
@@ -90,7 +87,6 @@ draws three panels:
 - the last 30 closes, followed by the forecast.
 
 ``` r
-
 plot_volatility(analysis = analysis)
 ```
 
@@ -100,7 +96,6 @@ close of the next 7 days, with the ranges of the middle half and of 95%
 around it. Hover over the median line for the ranges of a day:
 
 ``` r
-
 plot_forecast(analysis = analysis)
 ```
 
@@ -110,12 +105,11 @@ change the periods. For example, `month_days = 7` and `recent_days = 1`
 ask about the last week and the last day:
 
 ``` r
-
 week <- compute_volatility_analysis(history = btc, month_days = 7, recent_days = 1)
 volatility_text(analysis = week)$month$headline
-#> [1] "Volatility of the last 7 days: elevated"
+#> [1] "Volatility of the last 7 days: normal"
 volatility_text(analysis = week)$recent$headline
-#> [1] "Last day, 16 Dec: −0.6%, a normal fall"
+#> [1] "Last day, 19 Dec: +2.9%, a normal rise"
 ```
 
 [`plot_volatility()`](https://sedzinfo.github.io/golemcrypto/reference/plot_volatility.md)
@@ -128,7 +122,6 @@ with `forecast_days` and `level`. For example, the next 14 days with 90%
 ranges, after the last 60 closes:
 
 ``` r
-
 two_weeks <- compute_volatility_analysis(history = btc, forecast_days = 14, level = 0.9)
 plot_forecast(analysis = two_weeks, context_days = 60)
 ```
@@ -140,16 +133,15 @@ measures how far the coin is below its all-time high, and lists its
 earlier falls of 20% or more with how long they took to recover:
 
 ``` r
-
 falls <- compute_drawdown_analysis(history = btc)
 drawdown_text(analysis = falls)$now
 #> $headline
-#> [1] "Now: −64.7% from the all-time high, in its 4th deepest fall"
+#> [1] "Now: −62.3% from the all-time high, in its 4th deepest fall"
 #> 
 #> $points
-#> [1] "The all-time high: $124,753 on 6 Oct 2025, 436 days ago. The lowest close since: $43,018 on 5 Dec 2026, −65.5%."                                                                                                    
-#> [2] "Back to the high takes a rise of +183.6% from the last close of $43,989."                                                                                                                                           
-#> [3] "Earlier falls as deep as −65.5% or deeper: 3. They got back to their high 847 to 1,127 days (median 1,080) after the peak, and 469 to 721 days (median 716) after the trough. This fall has lasted 436 days so far."
+#> [1] "The all-time high: $124,753 on 6 Oct 2025, 439 days ago. The lowest close since: $43,018 on 5 Dec 2026, −65.5%."                                                                                                    
+#> [2] "Back to the high takes a rise of +165.2% from the last close of $47,047."                                                                                                                                           
+#> [3] "Earlier falls as deep as −65.5% or deeper: 3. They got back to their high 847 to 1,127 days (median 1,080) after the peak, and 469 to 721 days (median 716) after the trough. This fall has lasted 439 days so far."
 ```
 
 The falls are in `falls$episodes`, the deepest first. A fall that has
@@ -161,14 +153,13 @@ D_t = \left( \frac{P_t}{H_t} - 1 \right) \times 100
 and the depth of a fall is the same ratio at its trough:
 
 ``` r
-
 columns <- c("peak_date", "trough_date", "depth_pct", "recovery_date", "days_total", "ongoing")
 head(falls$episodes[, columns])
 #>    peak_date trough_date depth_pct recovery_date days_total ongoing
 #> 1 2013-12-04  2015-01-14 -84.52852    2017-01-04       1127   FALSE
 #> 2 2017-12-16  2018-12-15 -83.39901    2020-11-30       1080   FALSE
 #> 3 2021-11-08  2022-11-21 -76.63456    2024-03-04        847   FALSE
-#> 4 2025-10-06  2026-12-05 -65.51706          <NA>        436    TRUE
+#> 4 2025-10-06  2026-12-05 -65.51706          <NA>        439    TRUE
 #> 5 2021-04-13  2021-07-20 -53.06185    2021-10-19        189   FALSE
 #> 6 2013-04-29  2013-07-05 -52.65601    2013-10-15        169   FALSE
 ```
@@ -179,7 +170,6 @@ it the drawdown. The falls are shaded from their peak to their recovery,
 and their troughs are numbered by depth:
 
 ``` r
-
 plot_drawdowns(analysis = falls)
 ```
 
@@ -187,7 +177,6 @@ plot_drawdowns(analysis = falls)
 shows the same falls as a sortable table:
 
 ``` r
-
 drawdown_table(analysis = falls)
 ```
 
@@ -225,7 +214,6 @@ and its p-value comes from a chi-squared distribution with k - 1 degrees
 of freedom.
 
 ``` r
-
 months <- compute_seasonality_analysis(history = btc, period = "month")
 text <- seasonality_text(analysis = months)
 text$groups$headline
@@ -243,7 +231,6 @@ under it the share of returns above 0. Hover over a bar for all the
 numbers of its group:
 
 ``` r
-
 plot_seasonality(analysis = months)
 ```
 
@@ -251,14 +238,12 @@ plot_seasonality(analysis = months)
 shows the numbers as a table:
 
 ``` r
-
 seasonality_table(analysis = months)
 ```
 
 The other periods work the same way, for example the days of the week:
 
 ``` r
-
 plot_seasonality(analysis = compute_seasonality_analysis(history = btc, period = "day"))
 ```
 
@@ -266,12 +251,11 @@ and the calendar effects, for example the turn of the month, whose two
 groups are the days of the turn and the rest of the month:
 
 ``` r
-
 turn <- compute_seasonality_analysis(history = btc, period = "turn")
 seasonality_text(analysis = turn)$groups$headline
 #> [1] "Turn of the month: mean +0.26% a day; rest of the month: +0.17%"
 seasonality_text(analysis = turn)$chance$headline
-#> [1] "The differences between the turn of the month and the rest of the month could well be chance (p = 0.17)"
+#> [1] "The differences between the turn of the month and the rest of the month could well be chance (p = 0.18)"
 ```
 
 ## Dark mode and saving
@@ -283,7 +267,6 @@ tables, so
 saves any of them as a web page:
 
 ``` r
-
 htmlwidgets::saveWidget(plot_drawdowns(analysis = falls), "drawdowns.html")
 htmlwidgets::saveWidget(drawdown_table(analysis = falls), "drawdowns_table.html")
 ```

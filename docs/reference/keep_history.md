@@ -56,7 +56,7 @@ golemcrypto:::keep_history(key = "history_1", history = history, from = as.Date(
 #> [1] "2024-01-01"
 #> 
 #> $time
-#> [1] "2026-12-17 15:07:23 EET"
+#> [1] "2026-12-20 21:10:12 EET"
 #> 
 options(old)
 ```

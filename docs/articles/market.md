@@ -1,5 +1,8 @@
 # The top 100 coins
 
+> This page was built without a CoinMarketCap API key, so the code is
+> shown without its results.
+
 The Top 100 and Treemap tabs of the [golemcrypto
 app](https://sedzinfo-golemcrypto.share.connect.posit.cloud/) show the
 coins with the largest market cap. In R,
@@ -33,7 +36,6 @@ To use a key for the current R session only, set it with
 [`Sys.setenv()`](https://rdrr.io/r/base/Sys.setenv.html):
 
 ``` r
-
 Sys.setenv(COINMARKETCAP_APIKEY = "your-api-key")
 ```
 
@@ -43,18 +45,11 @@ use your API credits.
 ## Download the listings
 
 ``` r
-
 library(golemcrypto)
 listings <- get_listings()
 listings$time
-#> [1] "2026-12-17 15:07:47 EET"
 head(listings$data$name_symbol, 10)
-#>  [1] "Bitcoin (BTC)"      "Ethereum (ETH)"     "Tether USDt (USDT)" "USDC (USDC)"        "BNB (BNB)"          "XRP (XRP)"          "Solana (SOL)"       "TRON (TRX)"         "Hyperliquid (HYPE)"
-#> [10] "Zcash (ZEC)"
 names(listings$data)
-#>  [1] "name_symbol"                  "USD_price"                    "USD_volume_24h"               "USD_volume_change_24h"        "USD_percent_change_24h"       "USD_percent_change_7d"       
-#>  [7] "USD_percent_change_30d"       "USD_percent_change_60d"       "USD_percent_change_90d"       "USD_market_cap"               "USD_market_cap_dominance"     "USD_fully_diluted_market_cap"
-#> [13] "USD_last_updated"
 ```
 
 `listings$data` has a row per coin, sorted by market cap, with the
@@ -75,7 +70,6 @@ draws a box per coin, sized by its market cap and colored from red to
 green by its price change over 24 hours:
 
 ``` r
-
 plot_treemap(listings = listings$data)
 ```
 
@@ -86,7 +80,6 @@ shows the listings as a sortable table. Losses are shaded red and gains
 green, more strongly the larger the change:
 
 ``` r
-
 listings_table(listings = listings$data)
 ```
 

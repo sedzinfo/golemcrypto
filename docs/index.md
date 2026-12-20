@@ -79,7 +79,6 @@ installs the packages golemcrypto needs.
 #### From R-universe (recommended)
 
 ``` r
-
 install.packages(
   "golemcrypto",
   repos = c("https://sedzinfo.r-universe.dev", "https://cloud.r-project.org")
@@ -93,7 +92,6 @@ Windows, macOS and Linux, and CRAN provides the packages it needs.
 #### From GitHub
 
 ``` r
-
 install.packages("pak")   # once
 pak::pak("sedzinfo/golemcrypto")
 ```
@@ -106,7 +104,6 @@ has the source tarball and the PDF manual, rebuilt from `main` on every
 change:
 
 ``` r
-
 install.packages("pak")   # once
 pak::pak("url::https://github.com/sedzinfo/golemcrypto/releases/download/latest/golemcrypto_0.1.0.tar.gz")
 ```
@@ -121,7 +118,6 @@ git clone https://github.com/sedzinfo/golemcrypto.git
 ```
 
 ``` r
-
 install.packages("pak")   # once
 pak::local_install("path/to/golemcrypto")
 ```
@@ -137,7 +133,6 @@ key.
 2.  Open your `.Renviron` file:
 
     ``` r
-
     usethis::edit_r_environ()
     ```
 
@@ -160,7 +155,6 @@ tabs work as usual.
 Launch the Shiny app with just two lines of code:
 
 ``` r
-
 library(golemcrypto)
 run_app()
 ```
@@ -176,7 +170,6 @@ The data, calculations and charts of the app are also available as
 functions, for scripts and R Markdown reports:
 
 ``` r
-
 library(golemcrypto)
 
 # one coin since 2020: candlestick chart and monthly returns
@@ -448,20 +441,20 @@ The package follows the layout of a
 [golem](https://thinkr-open.github.io/golem/) app, without depending on
 golem:
 
-| File | Contents |
-|----|----|
-| `R/run_app.R` | [`run_app()`](https://sedzinfo.github.io/golemcrypto/reference/run_app.md), which starts the app |
-| `R/app_ui.R`, `R/app_server.R` | The page layout and the server, which connect the modules |
-| `R/mod_*.R` | One Shiny module per tab |
-| `R/fct_data.R` | Downloads, and the cache of the market listings |
-| `R/fct_calc.R` | Calculations: normalized prices and monthly returns |
-| `R/fct_volatility.R` | The volatility analysis, with its GARCH model, forecast and value at risk, and its text |
-| `R/fct_drawdown.R` | The falls from the all-time high and their text |
-| `R/fct_plots.R` | The plotly charts and the tables of the Top 100 and of the falls |
-| `R/utils_helpers.R` | Color scales and light/dark mode helpers |
-| `inst/app/www/` | Favicon and the keep-alive script |
-| `inst/app/about.md` | The text of the About tab |
-| `tests/testthat/` | Tests, which run offline on small sample data |
+| File                           | Contents                                                                                         |
+|--------------------------------|--------------------------------------------------------------------------------------------------|
+| `R/run_app.R`                  | [`run_app()`](https://sedzinfo.github.io/golemcrypto/reference/run_app.md), which starts the app |
+| `R/app_ui.R`, `R/app_server.R` | The page layout and the server, which connect the modules                                        |
+| `R/mod_*.R`                    | One Shiny module per tab                                                                         |
+| `R/fct_data.R`                 | Downloads, and the cache of the market listings                                                  |
+| `R/fct_calc.R`                 | Calculations: normalized prices and monthly returns                                              |
+| `R/fct_volatility.R`           | The volatility analysis, with its GARCH model, forecast and value at risk, and its text          |
+| `R/fct_drawdown.R`             | The falls from the all-time high and their text                                                  |
+| `R/fct_plots.R`                | The plotly charts and the tables of the Top 100 and of the falls                                 |
+| `R/utils_helpers.R`            | Color scales and light/dark mode helpers                                                         |
+| `inst/app/www/`                | Favicon and the keep-alive script                                                                |
+| `inst/app/about.md`            | The text of the About tab                                                                        |
+| `tests/testthat/`              | Tests, which run offline on small sample data                                                    |
 
 Run the tests with
 [`devtools::test()`](https://devtools.r-lib.org/reference/test.html),
