@@ -30,8 +30,9 @@ picked under "Relative to", the chart shows the others relative to it with
 }
 \examples{
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
-# the module on a page of its own, without the styles of the app; picking coins
-# downloads their prices, so it needs an internet connection and an API key
+# the module on a page of its own, without the styles of the app;
+# picking coins downloads their prices, so it needs an internet connection
+# and an API key
 coins <- data.frame(
   id = 1:3,
   name = c("Bitcoin", "Ethereum", "Tether"),
@@ -44,7 +45,11 @@ ui <- shiny::fluidPage(golemcrypto:::mod_compare_ui(
   top_coins = c("Bitcoin (BTC)", "Ethereum (ETH)")
 ))
 server <- function(input, output, session) {
-  golemcrypto:::mod_compare_server(id = "compare", coins = coins, dark_mode = shiny::reactive("light"))
+  golemcrypto:::mod_compare_server(
+    id = "compare",
+    coins = coins,
+    dark_mode = shiny::reactive("light")
+  )
 }
 shiny::shinyApp(ui = ui, server = server)
 \dontshow{\}) # examplesIf}

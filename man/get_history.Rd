@@ -31,12 +31,17 @@ minute and tries again.
 }
 \examples{
 # the downloads need an internet connection, and can take a minute
-btc <- try(get_history(labels = "Bitcoin (BTC)", start_date = Sys.Date() - 30))
+btc <- try(get_history(
+  labels = "Bitcoin (BTC)",
+  start_date = Sys.Date() - 30
+))
 if (is.data.frame(btc)) plot_timeseries(history = btc)
 
 history <- try(get_history(
   labels = c("Bitcoin (BTC)", "Ethereum (ETH)"),
   start_date = Sys.Date() - 30
 ))
-if (is.data.frame(history)) plot_compare(prices = compute_normalized_prices(history = history))
+if (is.data.frame(history)) {
+  plot_compare(prices = compute_normalized_prices(history = history))
+}
 }

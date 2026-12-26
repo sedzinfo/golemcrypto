@@ -37,7 +37,10 @@ analysis <- compute_volatility_analysis(history = prices)
 plot_forecast(analysis = analysis)
 # the next 14 days after the last 60 closes
 plot_forecast(
-  analysis = compute_volatility_analysis(history = prices, forecast_days = 14),
+  analysis = compute_volatility_analysis(
+    history = prices,
+    forecast_days = 14
+  ),
   context_days = 60
 )
 }

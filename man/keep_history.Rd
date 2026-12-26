@@ -33,7 +33,11 @@ history <- data.frame(
   timestamp = as.Date("2024-01-01") + 0:2,
   close = c(10, 11, 12)
 )
-golemcrypto:::keep_history(key = "history_1", history = history, from = as.Date("2024-01-01"))
+golemcrypto:::keep_history(
+  key = "history_1",
+  history = history,
+  from = as.Date("2024-01-01")
+)
 options(old)
 }
 \keyword{internal}

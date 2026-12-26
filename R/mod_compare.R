@@ -66,8 +66,9 @@ mod_compare_ui <- function(id, coins, top_coins) {
 #' @return none; called for its side effect of registering the module server
 #' @keywords internal
 #' @examplesIf interactive()
-#' # the module on a page of its own, without the styles of the app; picking coins
-#' # downloads their prices, so it needs an internet connection and an API key
+#' # the module on a page of its own, without the styles of the app;
+#' # picking coins downloads their prices, so it needs an internet connection
+#' # and an API key
 #' coins <- data.frame(
 #'   id = 1:3,
 #'   name = c("Bitcoin", "Ethereum", "Tether"),
@@ -80,7 +81,11 @@ mod_compare_ui <- function(id, coins, top_coins) {
 #'   top_coins = c("Bitcoin (BTC)", "Ethereum (ETH)")
 #' ))
 #' server <- function(input, output, session) {
-#'   golemcrypto:::mod_compare_server(id = "compare", coins = coins, dark_mode = shiny::reactive("light"))
+#'   golemcrypto:::mod_compare_server(
+#'     id = "compare",
+#'     coins = coins,
+#'     dark_mode = shiny::reactive("light")
+#'   )
 #' }
 #' shiny::shinyApp(ui = ui, server = server)
 mod_compare_server <- function(id, coins, dark_mode) {

@@ -34,7 +34,9 @@ history <- data.frame(
   timestamp = as.Date("2022-01-01") + 0:899,
   close = 100 * exp(cumsum(c(0, stats::rnorm(n = 899, sd = 0.03))))
 )
-ui <- shiny::fluidPage(golemcrypto:::mod_returns_calendar_ui(id = "returns_calendar"))
+ui <- shiny::fluidPage(
+  golemcrypto:::mod_returns_calendar_ui(id = "returns_calendar")
+)
 server <- function(input, output, session) {
   golemcrypto:::mod_returns_calendar_server(
     id = "returns_calendar",

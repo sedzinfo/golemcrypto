@@ -29,15 +29,18 @@ columns \code{date}, \code{name_symbol}, \code{open}, \code{high}, \code{low}, \
 }
 \examples{
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
-# the module on a page of its own, without the styles of the app; picking a coin
-# downloads its prices, so it needs an internet connection and an API key
+# the module on a page of its own, without the styles of the app;
+# picking a coin downloads its prices, so it needs an internet connection
+# and an API key
 coins <- data.frame(
   id = 1:3,
   name = c("Bitcoin", "Ethereum", "Tether"),
   symbol = c("BTC", "ETH", "USDT"),
   name_symbol = c("Bitcoin (BTC)", "Ethereum (ETH)", "Tether (USDT)")
 )
-ui <- shiny::fluidPage(golemcrypto:::mod_timeseries_ui(id = "timeseries", coins = coins))
+ui <- shiny::fluidPage(
+  golemcrypto:::mod_timeseries_ui(id = "timeseries", coins = coins)
+)
 server <- function(input, output, session) {
   history <- golemcrypto:::mod_timeseries_server(
     id = "timeseries",

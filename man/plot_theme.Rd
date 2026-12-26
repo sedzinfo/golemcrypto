@@ -23,7 +23,12 @@ plotly ignores the Bootstrap theme, so this is done on every axis of a chart wit
 several panels.
 }
 \examples{
-p <- plotly::plot_ly(x = 1:3, y = c(2, 1, 3), type = "scatter", mode = "lines")
+p <- plotly::plot_ly(
+  x = 1:3,
+  y = c(2, 1, 3),
+  type = "scatter",
+  mode = "lines"
+)
 golemcrypto:::plot_theme(p = p, mode = "dark")
 }
 \keyword{internal}

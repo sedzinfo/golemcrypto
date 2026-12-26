@@ -71,7 +71,10 @@ cycle_names <- c("Halving year", "Halving + 1", "Halving + 2", "Halving + 3")
 #' @return list with the `start` and the `end` of the period of each date
 #' @keywords internal
 #' @examples
-#' golemcrypto:::compute_period_bounds(date = as.Date(c("2024-02-14", "2024-12-31")), period = "week")
+#' golemcrypto:::compute_period_bounds(
+#'   date = as.Date(c("2024-02-14", "2024-12-31")),
+#'   period = "week"
+#' )
 compute_period_bounds <- function(date, period) {
   date <- as.Date(date)
   year <- as.POSIXlt(date)$year + 1900
@@ -109,7 +112,9 @@ compute_period_bounds <- function(date, period) {
 #' @return integer vector from 1 to 53
 #' @keywords internal
 #' @examples
-#' golemcrypto:::compute_iso_week(date = as.Date(c("2021-01-03", "2024-01-01", "2024-12-30")))
+#' golemcrypto:::compute_iso_week(
+#'   date = as.Date(c("2021-01-03", "2024-01-01", "2024-12-30"))
+#' )
 compute_iso_week <- function(date) {
   date <- as.Date(date)
   thursday <- date - (as.POSIXlt(date)$wday + 6) %% 7 + 3
@@ -134,7 +139,10 @@ compute_iso_week <- function(date) {
 #' @keywords internal
 #' @examples
 #' days <- as.Date("2024-12-25") + 0:10
-#' data.frame(days, group = golemcrypto:::compute_effect_days(date = days, period = "santa"))
+#' data.frame(
+#'   days,
+#'   group = golemcrypto:::compute_effect_days(date = days, period = "santa")
+#' )
 compute_effect_days <- function(date, period = c("turn", "santa")) {
   period <- match.arg(period)
   date <- as.Date(date)
@@ -410,7 +418,9 @@ group_line <- function(row, period) {
 #'   timestamp = as.Date("2023-01-01") + 0:1095,
 #'   close = 100 * exp(cumsum(stats::rnorm(1096, sd = 0.03)))
 #' )
-#' seasonality_text(analysis = compute_seasonality_analysis(history = history, period = "day"))
+#' seasonality_text(
+#'   analysis = compute_seasonality_analysis(history = history, period = "day")
+#' )
 seasonality_text <- function(analysis) {
   result <- list(groups = seasonality_groups_text(analysis = analysis), chance = seasonality_chance_text(analysis = analysis))
   return(result)
@@ -569,7 +579,12 @@ seasonality_chance_text <- function(analysis) {
 #'   timestamp = as.Date("2023-01-01") + 0:1095,
 #'   close = 100 * exp(cumsum(stats::rnorm(1096, sd = 0.03)))
 #' )
-#' #' golemcrypto:::compute_seasonality_groups(analysis = compute_seasonality_analysis(history = history, period = "month"))
+#' golemcrypto:::compute_seasonality_groups(
+#'   analysis = compute_seasonality_analysis(
+#'     history = history,
+#'     period = "month"
+#'   )
+#' )
 compute_seasonality_groups <- function(analysis) {
   groups <- analysis$groups
   names(groups)[1] <- gsub(" ", "_", tolower(seasonality_periods[[analysis$period]]$group))

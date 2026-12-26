@@ -33,5 +33,8 @@ prices <- data.frame(
 )
 analysis <- compute_seasonality_analysis(history = prices, period = "month")
 plot_seasonality(analysis = analysis)
-plot_seasonality(analysis = compute_seasonality_analysis(history = prices, period = "day"), mode = "dark")
+plot_seasonality(
+  analysis = compute_seasonality_analysis(history = prices, period = "day"),
+  mode = "dark"
+)
 }

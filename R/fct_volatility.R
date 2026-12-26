@@ -141,7 +141,9 @@ compute_tail_probability <- function(z, nu) {
 #' @keywords internal
 #' @examples
 #' set.seed(1)
-#' golemcrypto:::compute_garch_fit(r = rnorm(1000, sd = 3))[c("alpha", "beta", "nu")]
+#' golemcrypto:::compute_garch_fit(
+#'   r = rnorm(1000, sd = 3)
+#' )[c("alpha", "beta", "nu")]
 compute_garch_fit <- function(r) {
   start <- stats::var(r)
   unpack <- function(p) {
@@ -181,7 +183,10 @@ compute_garch_fit <- function(r) {
 #' @return character string such as "rare fall", or `NA`
 #' @keywords internal
 #' @examples
-#' golemcrypto:::move_verdict(one_in_days = c(12, 400, 5000), up = c(TRUE, FALSE, FALSE))
+#' golemcrypto:::move_verdict(
+#'   one_in_days = c(12, 400, 5000),
+#'   up = c(TRUE, FALSE, FALSE)
+#' )
 move_verdict <- function(one_in_days, up) {
   word <- cut(one_in_days, c(-Inf, 30, year_days, 10 * year_days, Inf), c("normal", "unusual", "rare", "very rare"), right = FALSE)
   result <- ifelse(is.na(one_in_days), NA_character_, paste(word, ifelse(up, "rise", "fall")))
@@ -358,7 +363,11 @@ compute_garch_risk <- function(mu, sigma, nu, level) {
 #' @return p-value of the test
 #' @keywords internal
 #' @examples
-#' golemcrypto:::compute_kupiec_test(exceedances = c(18, 40), days = 365, p = 0.05)
+#' golemcrypto:::compute_kupiec_test(
+#'   exceedances = c(18, 40),
+#'   days = 365,
+#'   p = 0.05
+#' )
 compute_kupiec_test <- function(exceedances, days, p) {
   result <- vapply(exceedances, function(x) {
     rate <- x / days
@@ -384,7 +393,10 @@ compute_kupiec_test <- function(exceedances, days, p) {
 #' @return numeric vector as long as `volume`, `NA` where there is no ratio
 #' @keywords internal
 #' @examples
-#' golemcrypto:::compute_volume_ratio(volume = c(rep(100, 30), 300, 50), days = 30)
+#' golemcrypto:::compute_volume_ratio(
+#'   volume = c(rep(100, 30), 300, 50),
+#'   days = 30
+#' )
 compute_volume_ratio <- function(volume, days = 30) {
   volume[!is.finite(volume) | volume <= 0] <- NA
   n <- length(volume)
@@ -505,7 +517,8 @@ volume_verdict <- function(one_in_days) {
 #'     `volume_days`
 #' @export
 #' @examples
-#' # a coin of 1,500 days; get_history() returns the history of a real coin in this form
+#' # a coin of 1,500 days;
+#' # get_history() returns the history of a real coin in this form
 #' set.seed(1)
 #' history <- data.frame(
 #'   name_symbol = "Alpha (A)",
@@ -518,7 +531,11 @@ volume_verdict <- function(one_in_days) {
 #' analysis$forecast$days
 #' volatility_text(analysis = analysis)
 #' # the volatility of the last week, and the move of the last day
-#' week <- compute_volatility_analysis(history = history, month_days = 7, recent_days = 1)
+#' week <- compute_volatility_analysis(
+#'   history = history,
+#'   month_days = 7,
+#'   recent_days = 1
+#' )
 #' volatility_text(analysis = week)$month$headline
 compute_volatility_analysis <- function(history, month_days = 30, recent_days = 2, garch_years = 4,
                                 forecast_days = 7, level = 0.95, volume_days = 30) {

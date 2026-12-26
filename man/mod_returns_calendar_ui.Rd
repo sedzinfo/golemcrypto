@@ -17,6 +17,8 @@ Builds a button that downloads the monthly returns as CSV, and a heatmap of
 the monthly returns of the coin selected in the Timeseries tab.
 }
 \examples{
-shiny::fluidPage(golemcrypto:::mod_returns_calendar_ui(id = "returns_calendar"))
+shiny::fluidPage(
+  golemcrypto:::mod_returns_calendar_ui(id = "returns_calendar")
+)
 }
 \keyword{internal}

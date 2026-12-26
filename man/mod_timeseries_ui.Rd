@@ -27,6 +27,8 @@ coins <- data.frame(
   symbol = c("BTC", "ETH", "USDT"),
   name_symbol = c("Bitcoin (BTC)", "Ethereum (ETH)", "Tether (USDT)")
 )
-shiny::fluidPage(golemcrypto:::mod_timeseries_ui(id = "timeseries", coins = coins))
+shiny::fluidPage(
+  golemcrypto:::mod_timeseries_ui(id = "timeseries", coins = coins)
+)
 }
 \keyword{internal}

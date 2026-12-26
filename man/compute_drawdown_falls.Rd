@@ -23,6 +23,8 @@ history <- data.frame(
   timestamp = as.Date("2023-01-01") + 0:1095,
   close = 100 * exp(cumsum(stats::rnorm(1096, sd = 0.03)))
 )
-head(golemcrypto:::compute_drawdown_falls(analysis = compute_drawdown_analysis(history = history)))
+head(golemcrypto:::compute_drawdown_falls(
+  analysis = compute_drawdown_analysis(history = history)
+))
 }
 \keyword{internal}

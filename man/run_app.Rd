@@ -81,7 +81,9 @@ minute later.
 if (interactive()) run_app()
 
 # with the API key passed directly, on a fixed port
-if (interactive()) run_app(api_key = "your-api-key", options = list(port = 8080))
+if (interactive()) {
+  run_app(api_key = "your-api-key", options = list(port = 8080))
+}
 }
 \keyword{crypto}
 \keyword{timeseries}

@@ -22,9 +22,14 @@ Plots one line per coin, with buttons that switch the y axis between a linear an
 \examples{
 set.seed(1)
 history <- data.frame(
-  name_symbol = rep(c("Bitcoin (BTC)", "Ethereum (ETH)", "Solana (SOL)"), each = 100),
+  name_symbol = rep(
+    c("Bitcoin (BTC)", "Ethereum (ETH)", "Solana (SOL)"),
+    each = 100
+  ),
   timestamp = rep(as.Date("2024-01-01") + 0:99, 3),
-  close = 100 * exp(as.vector(replicate(3, cumsum(rnorm(100, mean = 0.001, sd = 0.02)))))
+  close = 100 * exp(
+    as.vector(replicate(3, cumsum(rnorm(100, mean = 0.001, sd = 0.02))))
+  )
 )
 plot_compare(prices = compute_normalized_prices(history = history))
 # against Bitcoin

@@ -27,9 +27,12 @@ generate_file_stem <- function(label) {
 #' @return [shiny::downloadHandler()], to assign to an output
 #' @keywords internal
 #' @examples
-#' # in a module server, assign it to an output with a downloadButton(ns("csv"), "CSV") in
-#' # its UI: output$csv <- handler
-#' handler <- golemcrypto:::csv_download(data = function() head(mtcars), stem = "cars")
+#' # in a module server, assign it to an output with a
+#' # downloadButton(ns("csv"), "CSV") in its UI: output$csv <- handler
+#' handler <- golemcrypto:::csv_download(
+#'   data = function() head(mtcars),
+#'   stem = "cars"
+#' )
 csv_download <- function(data, stem) {
   result <- downloadHandler(
     filename = function() {

@@ -28,6 +28,9 @@ first 3 of the next.}
 }
 \examples{
 days <- as.Date("2024-12-25") + 0:10
-data.frame(days, group = golemcrypto:::compute_effect_days(date = days, period = "santa"))
+data.frame(
+  days,
+  group = golemcrypto:::compute_effect_days(date = days, period = "santa")
+)
 }
 \keyword{internal}

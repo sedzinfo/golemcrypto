@@ -23,7 +23,9 @@ For any other failure, it says that the download is tried again in 10 minutes.
 info <- list(
   status = list(error_code = 0),
   data = list(
-    plan = list(credit_limit_monthly_reset_timestamp = "2026-11-01T00:00:00.000Z"),
+    plan = list(
+      credit_limit_monthly_reset_timestamp = "2026-11-01T00:00:00.000Z"
+    ),
     usage = list(current_month = list(credits_left = 0))
   )
 )

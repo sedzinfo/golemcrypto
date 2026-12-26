@@ -57,7 +57,10 @@ mod_top100_ui <- function(id) {
 #' )
 #' ui <- shiny::fluidPage(golemcrypto:::mod_top100_ui(id = "top100"))
 #' server <- function(input, output, session) {
-#'   golemcrypto:::mod_top100_server(id = "top100", listings = shiny::reactive(listings))
+#'   golemcrypto:::mod_top100_server(
+#'     id = "top100",
+#'     listings = shiny::reactive(listings)
+#'   )
 #' }
 #' shiny::shinyApp(ui = ui, server = server)
 mod_top100_server <- function(id, listings) {

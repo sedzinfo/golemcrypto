@@ -28,5 +28,7 @@ prices <- data.frame(
   timestamp = as.Date("2024-01-01") + 0:799,
   close = 100 * exp(cumsum(rnorm(800, mean = 0.001, sd = 0.02)))
 )
-seasonality_table(analysis = compute_seasonality_analysis(history = prices, period = "month"))
+seasonality_table(
+  analysis = compute_seasonality_analysis(history = prices, period = "month")
+)
 }

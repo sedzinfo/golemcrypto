@@ -26,5 +26,7 @@ history <- data.frame(
   timestamp = as.Date("2023-01-01") + 0:1095,
   close = 100 * exp(cumsum(stats::rnorm(1096, sd = 0.03)))
 )
-seasonality_text(analysis = compute_seasonality_analysis(history = history, period = "day"))
+seasonality_text(
+  analysis = compute_seasonality_analysis(history = history, period = "day")
+)
 }

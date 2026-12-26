@@ -115,7 +115,8 @@ The model's value at risk for each day of the series is
 \code{\link[=compute_t_quantile]{compute_t_quantile()}}.
 }
 \examples{
-# a coin of 1,500 days; get_history() returns the history of a real coin in this form
+# a coin of 1,500 days;
+# get_history() returns the history of a real coin in this form
 set.seed(1)
 history <- data.frame(
   name_symbol = "Alpha (A)",
@@ -128,6 +129,10 @@ analysis$recent$days
 analysis$forecast$days
 volatility_text(analysis = analysis)
 # the volatility of the last week, and the move of the last day
-week <- compute_volatility_analysis(history = history, month_days = 7, recent_days = 1)
+week <- compute_volatility_analysis(
+  history = history,
+  month_days = 7,
+  recent_days = 1
+)
 volatility_text(analysis = week)$month$headline
 }

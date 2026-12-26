@@ -34,6 +34,8 @@ in a form that keeps \eqn{\omega} positive, \eqn{\alpha} and \eqn{\beta} positiv
 }
 \examples{
 set.seed(1)
-golemcrypto:::compute_garch_fit(r = rnorm(1000, sd = 3))[c("alpha", "beta", "nu")]
+golemcrypto:::compute_garch_fit(
+  r = rnorm(1000, sd = 3)
+)[c("alpha", "beta", "nu")]
 }
 \keyword{internal}

@@ -60,7 +60,11 @@ prices$low <- prices$close * 0.97
 prices$volume <- 1e6
 plot_timeseries(history = prices)
 # shorter averages, and no drawdown chart
-plot_timeseries(history = prices, averages = c(20, 100), show_drawdown = FALSE)
+plot_timeseries(
+  history = prices,
+  averages = c(20, 100),
+  show_drawdown = FALSE
+)
 # with the Bollinger bands and the RSI
 plot_timeseries(history = prices, bollinger = TRUE, show_rsi = TRUE)
 }

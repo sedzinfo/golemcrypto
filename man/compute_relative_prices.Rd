@@ -34,5 +34,8 @@ history <- data.frame(
   timestamp = rep(as.Date("2024-01-01") + 0:2, 2),
   close = c(10, 11, 12, 200, 180, 220)
 )
-compute_relative_prices(prices = compute_normalized_prices(history = history), base = "Beta (B)")
+compute_relative_prices(
+  prices = compute_normalized_prices(history = history),
+  base = "Beta (B)"
+)
 }

@@ -54,7 +54,10 @@ mod_about_ui <- function(id) {
 #' # the module on a page of its own, without the styles of the app
 #' ui <- shiny::fluidPage(golemcrypto:::mod_about_ui(id = "about"))
 #' server <- function(input, output, session) {
-#'   golemcrypto:::mod_about_server(id = "about", dark_mode = shiny::reactive("light"))
+#'   golemcrypto:::mod_about_server(
+#'     id = "about",
+#'     dark_mode = shiny::reactive("light")
+#'   )
 #' }
 #' shiny::shinyApp(ui = ui, server = server)
 mod_about_server <- function(id, dark_mode) {

@@ -43,7 +43,10 @@ and, with the dates of the peak, the trough and the recovery,
 where \eqn{d_{recovery}} is the last date while the fall goes on.
 }
 \examples{
-compute_drawdown_episodes(close = c(100, 120, 90, 130, 65, 70), date = as.Date("2026-01-01") + 0:5)
+compute_drawdown_episodes(
+  close = c(100, 120, 90, 130, 65, 70),
+  date = as.Date("2026-01-01") + 0:5
+)
 # only the falls of at least 40\%
 compute_drawdown_episodes(
   close = c(100, 120, 90, 130, 65, 70), date = as.Date("2026-01-01") + 0:5,

@@ -30,7 +30,10 @@
 #'   date while the fall goes on) and `ongoing`
 #' @export
 #' @examples
-#' compute_drawdown_episodes(close = c(100, 120, 90, 130, 65, 70), date = as.Date("2026-01-01") + 0:5)
+#' compute_drawdown_episodes(
+#'   close = c(100, 120, 90, 130, 65, 70),
+#'   date = as.Date("2026-01-01") + 0:5
+#' )
 #' # only the falls of at least 40%
 #' compute_drawdown_episodes(
 #'   close = c(100, 120, 90, 130, 65, 70), date = as.Date("2026-01-01") + 0:5,
@@ -279,7 +282,9 @@ drawdown_text <- function(analysis) {
 #'   timestamp = as.Date("2023-01-01") + 0:1095,
 #'   close = 100 * exp(cumsum(stats::rnorm(1096, sd = 0.03)))
 #' )
-#' golemcrypto:::drawdown_now_text(analysis = compute_drawdown_analysis(history = history))
+#' golemcrypto:::drawdown_now_text(
+#'   analysis = compute_drawdown_analysis(history = history)
+#' )
 drawdown_now_text <- function(analysis) {
   now <- analysis$now
   depth <- analysis$min_depth
@@ -341,7 +346,9 @@ drawdown_now_text <- function(analysis) {
 #'   timestamp = as.Date("2023-01-01") + 0:1095,
 #'   close = 100 * exp(cumsum(stats::rnorm(1096, sd = 0.03)))
 #' )
-#' golemcrypto:::drawdown_history_text(analysis = compute_drawdown_analysis(history = history))
+#' golemcrypto:::drawdown_history_text(
+#'   analysis = compute_drawdown_analysis(history = history)
+#' )
 drawdown_history_text <- function(analysis) {
   episodes <- analysis$episodes
   depth <- analysis$min_depth
@@ -397,7 +404,9 @@ drawdown_history_text <- function(analysis) {
 #'   timestamp = as.Date("2023-01-01") + 0:1095,
 #'   close = 100 * exp(cumsum(stats::rnorm(1096, sd = 0.03)))
 #' )
-#' head(golemcrypto:::compute_drawdown_falls(analysis = compute_drawdown_analysis(history = history)))
+#' head(golemcrypto:::compute_drawdown_falls(
+#'   analysis = compute_drawdown_analysis(history = history)
+#' ))
 compute_drawdown_falls <- function(analysis) {
   episodes <- analysis$episodes
   names(episodes)[names(episodes) == "depth_pct"] <- "fall_pct"

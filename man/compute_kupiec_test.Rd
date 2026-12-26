@@ -30,6 +30,10 @@ which follows a chi-squared distribution with 1 degree of freedom when the value
 risk is right. The result is its upper tail probability.
 }
 \examples{
-golemcrypto:::compute_kupiec_test(exceedances = c(18, 40), days = 365, p = 0.05)
+golemcrypto:::compute_kupiec_test(
+  exceedances = c(18, 40),
+  days = 365,
+  p = 0.05
+)
 }
 \keyword{internal}

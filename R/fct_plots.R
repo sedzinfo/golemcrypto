@@ -71,7 +71,11 @@ average_colors <- c("#3b82f6", "#a855f7", "#14b8a6", "#eab308")
 #' prices$volume <- 1e6
 #' plot_timeseries(history = prices)
 #' # shorter averages, and no drawdown chart
-#' plot_timeseries(history = prices, averages = c(20, 100), show_drawdown = FALSE)
+#' plot_timeseries(
+#'   history = prices,
+#'   averages = c(20, 100),
+#'   show_drawdown = FALSE
+#' )
 #' # with the Bollinger bands and the RSI
 #' plot_timeseries(history = prices, bollinger = TRUE, show_rsi = TRUE)
 plot_timeseries <- function(history, mode = "light", averages = c(50, 200), show_drawdown = TRUE,
@@ -237,9 +241,14 @@ plot_timeseries <- function(history, mode = "light", averages = c(50, 200), show
 #' @examples
 #' set.seed(1)
 #' history <- data.frame(
-#'   name_symbol = rep(c("Bitcoin (BTC)", "Ethereum (ETH)", "Solana (SOL)"), each = 100),
+#'   name_symbol = rep(
+#'     c("Bitcoin (BTC)", "Ethereum (ETH)", "Solana (SOL)"),
+#'     each = 100
+#'   ),
 #'   timestamp = rep(as.Date("2024-01-01") + 0:99, 3),
-#'   close = 100 * exp(as.vector(replicate(3, cumsum(rnorm(100, mean = 0.001, sd = 0.02)))))
+#'   close = 100 * exp(
+#'     as.vector(replicate(3, cumsum(rnorm(100, mean = 0.001, sd = 0.02))))
+#'   )
 #' )
 #' plot_compare(prices = compute_normalized_prices(history = history))
 #' # against Bitcoin
@@ -570,7 +579,10 @@ plot_volatility <- function(analysis, mode = "light", days = 90, context_days = 
 #' plot_forecast(analysis = analysis)
 #' # the next 14 days after the last 60 closes
 #' plot_forecast(
-#'   analysis = compute_volatility_analysis(history = prices, forecast_days = 14),
+#'   analysis = compute_volatility_analysis(
+#'     history = prices,
+#'     forecast_days = 14
+#'   ),
 #'   context_days = 60
 #' )
 plot_forecast <- function(analysis, mode = "light", context_days = 30) {
@@ -816,7 +828,10 @@ drawdown_table <- function(analysis) {
 #' )
 #' analysis <- compute_seasonality_analysis(history = prices, period = "month")
 #' plot_seasonality(analysis = analysis)
-#' plot_seasonality(analysis = compute_seasonality_analysis(history = prices, period = "day"), mode = "dark")
+#' plot_seasonality(
+#'   analysis = compute_seasonality_analysis(history = prices, period = "day"),
+#'   mode = "dark"
+#' )
 plot_seasonality <- function(analysis, mode = "light") {
   groups <- analysis$groups
   words <- seasonality_periods[[analysis$period]]
@@ -897,7 +912,9 @@ plot_seasonality <- function(analysis, mode = "light") {
 #'   timestamp = as.Date("2024-01-01") + 0:799,
 #'   close = 100 * exp(cumsum(rnorm(800, mean = 0.001, sd = 0.02)))
 #' )
-#' seasonality_table(analysis = compute_seasonality_analysis(history = prices, period = "month"))
+#' seasonality_table(
+#'   analysis = compute_seasonality_analysis(history = prices, period = "month")
+#' )
 seasonality_table <- function(analysis) {
   groups <- analysis$groups
   digits <- compute_return_digits(period = analysis$period)

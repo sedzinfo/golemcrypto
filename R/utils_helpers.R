@@ -62,7 +62,12 @@ generate_text_color <- function(mode) {
 #' @return the plotly object `p`, with its layout changed
 #' @keywords internal
 #' @examples
-#' p <- plotly::plot_ly(x = 1:3, y = c(2, 1, 3), type = "scatter", mode = "lines")
+#' p <- plotly::plot_ly(
+#'   x = 1:3,
+#'   y = c(2, 1, 3),
+#'   type = "scatter",
+#'   mode = "lines"
+#' )
 #' golemcrypto:::plot_theme(p = p, mode = "dark")
 plot_theme <- function(p, mode) {
   grid <- list(gridcolor = if (identical(mode, "dark")) "rgba(255,255,255,0.1)" else "rgba(0,0,0,0.1)")

@@ -24,6 +24,11 @@ history <- data.frame(
   timestamp = as.Date("2023-01-01") + 0:1095,
   close = 100 * exp(cumsum(stats::rnorm(1096, sd = 0.03)))
 )
-#' golemcrypto:::compute_seasonality_groups(analysis = compute_seasonality_analysis(history = history, period = "month"))
+golemcrypto:::compute_seasonality_groups(
+  analysis = compute_seasonality_analysis(
+    history = history,
+    period = "month"
+  )
+)
 }
 \keyword{internal}

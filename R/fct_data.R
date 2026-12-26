@@ -215,7 +215,9 @@ get_key_info <- function() {
 #' info <- list(
 #'   status = list(error_code = 0),
 #'   data = list(
-#'     plan = list(credit_limit_monthly_reset_timestamp = "2026-11-01T00:00:00.000Z"),
+#'     plan = list(
+#'       credit_limit_monthly_reset_timestamp = "2026-11-01T00:00:00.000Z"
+#'     ),
 #'     usage = list(current_month = list(credits_left = 0))
 #'   )
 #' )
@@ -382,7 +384,11 @@ has_gaps <- function(history) {
 #'   timestamp = as.Date("2024-01-01") + 0:2,
 #'   close = c(10, 11, 12)
 #' )
-#' golemcrypto:::keep_history(key = "history_1", history = history, from = as.Date("2024-01-01"))
+#' golemcrypto:::keep_history(
+#'   key = "history_1",
+#'   history = history,
+#'   from = as.Date("2024-01-01")
+#' )
 #' options(old)
 keep_history <- function(key, history, from) {
   if (is.null(history)) {
@@ -462,14 +468,19 @@ get_coin_history <- function(coin, start_date) {
 #' @export
 #' @examples
 #' # the downloads need an internet connection, and can take a minute
-#' btc <- try(get_history(labels = "Bitcoin (BTC)", start_date = Sys.Date() - 30))
+#' btc <- try(get_history(
+#'   labels = "Bitcoin (BTC)",
+#'   start_date = Sys.Date() - 30
+#' ))
 #' if (is.data.frame(btc)) plot_timeseries(history = btc)
 #'
 #' history <- try(get_history(
 #'   labels = c("Bitcoin (BTC)", "Ethereum (ETH)"),
 #'   start_date = Sys.Date() - 30
 #' ))
-#' if (is.data.frame(history)) plot_compare(prices = compute_normalized_prices(history = history))
+#' if (is.data.frame(history)) {
+#'   plot_compare(prices = compute_normalized_prices(history = history))
+#' }
 get_history <- function(labels, start_date = Sys.Date() - 365, coins = get_coins()) {
   unknown <- setdiff(labels, coins$name_symbol)
   if (length(unknown) > 0) {
