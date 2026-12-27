@@ -40,7 +40,6 @@
 - **inst/app/about.md:55** still calls the button *7d* by its old name, *7 days*.
 - **Screenshots of the README** (man/figures/crypto1.png, crypto9.png and crypto3.png): they show
   the old places of the buttons and the long range labels. Take them again.
-- **manifest.json** was made before the changes: make it again before the next deploy.
 - **golemmarkets**: its copies of `range_buttons`, `plot_timeseries()`, `plot_compare()`,
   `plot_drawdowns()`, `plot_volatility()` and `plot_forecast()` now differ from the ones here, and
   `dev/equivalence.R` reports it. Its TODO.md lists the changes to make there.
