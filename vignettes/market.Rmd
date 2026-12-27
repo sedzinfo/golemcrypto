@@ -13,6 +13,10 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>", out.width = "100%", fig.w
 # The listings need a CoinMarketCap API key. Where the article is built without one, or the
 # download fails, the code is shown without its results instead of failing the build.
 # The download is made here first, out of sight, so the chunks below reuse it.
+# R reads the .Renviron of the package folder only when it starts there, so the key is read here.
+if (!nzchar(Sys.getenv("COINMARKETCAP_APIKEY")) && file.exists("../.Renviron")) {
+  readRenviron("../.Renviron")
+}
 online <- nzchar(Sys.getenv("COINMARKETCAP_APIKEY")) &&
   !is.null(tryCatch(golemcrypto::get_listings()$data, error = function(e) NULL))
 knitr::opts_chunk$set(eval = online)

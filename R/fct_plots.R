@@ -3,6 +3,7 @@
 ##########################################################################################
 #' @title Date range buttons of the timeseries chart
 #' @description Lists the range buttons of the rangeselector of the timeseries chart.
+#' @details The labels are short, so that the row fits the width of a phone.
 #' @return list of the buttons, each a list for a plotly \code{rangeselector}
 #' @noRd
 #' @examples
@@ -10,12 +11,12 @@
 #' vapply(range_buttons, function(button) button$step, character(1))
 #' }
 range_buttons <- list(
-  list(count = 1, label = "1 year", step = "year", stepmode = "backward"),
-  list(count = 1, label = "year to date", step = "year", stepmode = "todate"),
-  list(count = 6, label = "6 months", step = "month", stepmode = "backward"),
-  list(count = 3, label = "3 months", step = "month", stepmode = "backward"),
-  list(count = 1, label = "1 month", step = "month", stepmode = "backward"),
-  list(count = 7, label = "7 days", step = "day", stepmode = "backward"),
+  list(count = 1, label = "1y", step = "year", stepmode = "backward"),
+  list(count = 1, label = "YTD", step = "year", stepmode = "todate"),
+  list(count = 6, label = "6m", step = "month", stepmode = "backward"),
+  list(count = 3, label = "3m", step = "month", stepmode = "backward"),
+  list(count = 1, label = "1m", step = "month", stepmode = "backward"),
+  list(count = 7, label = "7d", step = "day", stepmode = "backward"),
   list(step = "all")
 )
 ##########################################################################################
@@ -81,13 +82,10 @@ average_colors <- c("#3b82f6", "#a855f7", "#14b8a6", "#eab308")
 plot_timeseries <- function(history, mode = "light", averages = c(50, 200), show_drawdown = TRUE,
                             bollinger = FALSE, show_rsi = FALSE) {
   check_one_coin(history = history)
-  hover_text <- paste0(
-    "\nDate=", history$timestamp,
-    "\nClose=", history$close,
-    "\nOpen=", history$open,
-    "\nHigh=", history$high,
-    "\nLow=", history$low
-  )
+  # 8 digits are more than the chart can show, and keep the page small
+  prices <- c("open", "high", "low", "close")
+  history[prices] <- lapply(history[prices], signif, digits = 8)
+  # the candles show their open, high, low and close on hover by themselves
   price <- plotly::plot_ly(history,
     x = history$timestamp,
     open = history$open,
@@ -95,7 +93,6 @@ plot_timeseries <- function(history, mode = "light", averages = c(50, 200), show
     low = history$low,
     close = history$close,
     yaxis = "y",
-    text = hover_text,
     name = "Range",
     type = "candlestick"
   ) %>%
@@ -104,21 +101,21 @@ plot_timeseries <- function(history, mode = "light", averages = c(50, 200), show
       y = history$close,
       line = list(width = 1, color = "#ff7f0e"),
       inherit = FALSE,
-      text = hover_text,
-      name = "close"
+      name = "close",
+      hovertemplate = "%{x}<br>Close: $%{y:,.6~g}<extra></extra>"
     )
   for (i in seq_along(averages)) {
     price <- plotly::add_lines(price,
       x = history$timestamp,
-      y = compute_moving_average(close = history$close, days = averages[i]),
+      y = signif(compute_moving_average(close = history$close, days = averages[i]), 8),
       line = list(width = 1.5, color = average_colors[(i - 1) %% length(average_colors) + 1]),
       inherit = FALSE,
       name = paste0(averages[i], "-day average"),
-      hovertemplate = paste0("%{x}<br>", averages[i], "-day average: %{y:,.2f}<extra></extra>")
+      hovertemplate = paste0("%{x}<br>", averages[i], "-day average: $%{y:,.6~g}<extra></extra>")
     )
   }
   if (bollinger) {
-    bands <- compute_bollinger_bands(close = history$close)
+    bands <- signif(compute_bollinger_bands(close = history$close), 8)
     band_line <- list(width = 1, color = "#64748b")
     # one legend entry for the three lines, which hide and show together; the lower band fills up
     # to the upper one
@@ -126,30 +123,31 @@ plot_timeseries <- function(history, mode = "light", averages = c(50, 200), show
       plotly::add_lines(
         x = history$timestamp, y = bands$upper, line = band_line, inherit = FALSE,
         name = "Bollinger bands", legendgroup = "bollinger",
-        hovertemplate = "%{x}<br>Upper band: %{y:,.2f}<extra></extra>"
+        hovertemplate = "%{x}<br>Upper band: $%{y:,.6~g}<extra></extra>"
       ) %>%
       plotly::add_lines(
         x = history$timestamp, y = bands$lower, line = band_line, inherit = FALSE,
         fill = "tonexty", fillcolor = "rgba(100,116,139,0.12)",
         name = "Bollinger bands", legendgroup = "bollinger", showlegend = FALSE,
-        hovertemplate = "%{x}<br>Lower band: %{y:,.2f}<extra></extra>"
+        hovertemplate = "%{x}<br>Lower band: $%{y:,.6~g}<extra></extra>"
       ) %>%
       plotly::add_lines(
         x = history$timestamp, y = bands$middle, line = c(band_line, list(dash = "dot")), inherit = FALSE,
         name = "Bollinger bands", legendgroup = "bollinger", showlegend = FALSE,
-        hovertemplate = "%{x}<br>20-day average: %{y:,.2f}<extra></extra>"
+        hovertemplate = "%{x}<br>20-day average: $%{y:,.6~g}<extra></extra>"
       )
   }
   price <- price %>%
     plotly::layout(
       # on the left, as the legend is centered above the chart
       title = list(text = unique(history$name), x = 0.01, xanchor = "left"),
-      legend = list(orientation = "h", x = 0.5, xanchor = "center"),
+      # high enough for the two rows of buttons under it; fit_y_axes.js sets the exact height
+      legend = list(orientation = "h", x = 0.5, xanchor = "center", y = 1.18, yanchor = "bottom"),
       yaxis = list(title = "USD"),
       xaxis = list(
         title = "Date",
         rangeslider = list(type = "date", visible = TRUE),
-        rangeselector = c(generate_button_colors(mode = mode), list(buttons = range_buttons))
+        rangeselector = c(generate_button_colors(mode = mode), list(buttons = range_buttons, y = 1, yanchor = "bottom"))
       )
     )
   volume <- plotly::plot_ly(
@@ -167,7 +165,7 @@ plot_timeseries <- function(history, mode = "light", averages = c(50, 200), show
   if (show_drawdown) {
     from_high <- plotly::plot_ly(
       x = history$timestamp,
-      y = compute_drawdown(close = history$close),
+      y = round(compute_drawdown(close = history$close), 2),
       type = "scatter",
       mode = "lines",
       fill = "tozeroy",
@@ -211,11 +209,13 @@ plot_timeseries <- function(history, mode = "light", averages = c(50, 200), show
     plotly::layout(updatemenus = list(list(
       type = "buttons",
       direction = "right",
-      # at the right of the row of the range buttons
+      # in a row of their own above the range buttons, which take the width of a phone
       x = 1,
       xanchor = "right",
       y = 1,
       yanchor = "bottom",
+      pad = list(b = 24),
+      font = list(size = 11),
       # the colors of the range buttons; the text takes the mode's from plot_theme(). plotly
       # paints the active button its own light color, which styles.css darkens in dark mode
       bgcolor = generate_button_colors(mode = mode)$bgcolor,
@@ -225,6 +225,7 @@ plot_timeseries <- function(history, mode = "light", averages = c(50, 200), show
       )
     ))) %>%
     plot_theme(mode = mode) %>%
+    compact_traces() %>%
     htmlwidgets::onRender(paste(readLines(app_sys("js/fit_y_axes.js"), warn = FALSE), collapse = "\n"))
   return(result)
 }
@@ -277,15 +278,21 @@ plot_compare <- function(prices, mode = "light", base = NULL) {
     hovertemplate = "%{x}<br>%{y:.2f}"
   ) %>%
     plotly::layout(
-      title = title,
+      # small enough for the width of a phone, at the top of the chart
+      title = list(text = title, font = list(size = 14), y = 1, yref = "container", yanchor = "top", pad = list(t = if (is.null(base)) 12 else 24)),
+      margin = list(t = 85),
       legend = list(orientation = "h", x = 0.5, xanchor = "center"),
       xaxis = list(title = "Date"),
       yaxis = list(title = if (is.null(base)) "Index" else paste("Relative to", base)),
       updatemenus = list(list(
         type = "buttons",
         direction = "right",
+        # in a row of their own under the title
         x = 0,
-        y = 1.08,
+        xanchor = "left",
+        y = 1,
+        yanchor = "bottom",
+        pad = list(b = 4),
         # the colors of the range buttons of Timeseries; the text takes the mode's from
         # plot_theme(). plotly paints the active button its own light color, which styles.css
         # darkens in dark mode
@@ -521,7 +528,8 @@ plot_volatility <- function(analysis, mode = "light", days = 90, context_days = 
   title <- paste0(analysis$coin, ": volatility")
   if (is.null(analysis$garch)) {
     result <- plotly::layout(upper, title = list(text = title, x = 0.01, xanchor = "left"), legend = list(orientation = "h", x = 0.5, xanchor = "center")) %>%
-      plot_theme(mode = mode)
+      plot_theme(mode = mode) %>%
+      compact_traces()
     return(result)
   }
   recent <- utils::tail(series[!is.na(series$garch_z), ], days)
@@ -550,7 +558,8 @@ plot_volatility <- function(analysis, mode = "light", days = 90, context_days = 
       margin = list(b = 90),
       bargap = 0.2
     ) %>%
-    plot_theme(mode = mode)
+    plot_theme(mode = mode) %>%
+    compact_traces()
   return(result)
 }
 ##########################################################################################
@@ -733,7 +742,8 @@ plot_drawdowns <- function(analysis, mode = "light") {
       margin = list(b = 60),
       xaxis = list(title = "")
     ) %>%
-    plot_theme(mode = mode)
+    plot_theme(mode = mode) %>%
+    compact_traces()
   return(result)
 }
 ##########################################################################################

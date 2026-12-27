@@ -51,10 +51,12 @@ where $e_t$ is the return of day $t$ minus its mean, and the model is fitted wit
 
 ```{r volatility}
 analysis <- compute_volatility_analysis(history = btc)
-volatility_text(analysis = analysis)$month
+text <- volatility_text(analysis = analysis)
+text$month$headline
+writeLines(strwrap(paste("-", text$month$points), width = 70, exdent = 2))
 ```
 
-`volatility_text()` has two more parts, `$recent` for the last 2 days and `$forecast` for the next 7. The numbers behind the sentences are in the analysis, such as the forecast ranges of the next closes:
+`volatility_text()` has two more parts, `$recent` for the last 2 days and `$forecast` for the next 7. Each has a `headline` and `points`, a character vector of sentences. The numbers behind the sentences are in the analysis, such as the forecast ranges of the next closes:
 
 ```{r forecast}
 analysis$forecast$days
@@ -97,7 +99,9 @@ plot_forecast(analysis = two_weeks, context_days = 60)
 
 ```{r drawdowns}
 falls <- compute_drawdown_analysis(history = btc)
-drawdown_text(analysis = falls)$now
+now <- drawdown_text(analysis = falls)$now
+now$headline
+writeLines(strwrap(paste("-", now$points), width = 70, exdent = 2))
 ```
 
 The falls are in `falls$episodes`, the deepest first. A fall that has not gotten back to its high yet is marked `ongoing`. With the close $P_t$ of day $t$ and the highest close up to that day $H_t$, the drawdown is
@@ -119,9 +123,12 @@ plot_drawdowns(analysis = falls)
 
 `drawdown_table()` shows the same falls as a sortable table:
 
+<!-- on a phone the tables are wider than the page: they scroll sideways -->
+::: {style="overflow-x: auto;"}
 ```{r drawdown-table}
 drawdown_table(analysis = falls)
 ```
+:::
 
 To list smaller falls as well, lower `min_depth`, for example `compute_drawdown_analysis(history = btc, min_depth = 10)`.
 
@@ -163,9 +170,11 @@ plot_seasonality(analysis = months)
 
 `seasonality_table()` shows the numbers as a table:
 
+::: {style="overflow-x: auto;"}
 ```{r seasonality-table}
 seasonality_table(analysis = months)
 ```
+:::
 
 The other periods work the same way, for example the days of the week:
 

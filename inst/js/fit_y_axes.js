@@ -67,4 +67,11 @@ function(el) {
   if (el._fit) el.removeListener('plotly_relayout', el._fit);
   el._fit = fit;
   el.on('plotly_relayout', fit);
+  // the legend 64 pixels above the prices, which leaves room for the two rows of buttons at any
+  // height of the chart; plotly measures its position in shares of the height. The relayout also
+  // moves the range buttons, which plotly draws before it knows the height of the legend, to
+  // their place right above the prices
+  if (el._fullLayout && el._fullLayout._size) {
+    Plotly.relayout(el, {'legend.y': 1 + 64 / el._fullLayout._size.h});
+  }
 }

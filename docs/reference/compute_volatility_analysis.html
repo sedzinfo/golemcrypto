@@ -173,7 +173,8 @@ The model's value at risk for each day of the series is
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># a coin of 1,500 days; get_history() returns the history of a real coin in this form</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># a coin of 1,500 days;</span></span></span>
+<span class="r-in"><span><span class="co"># get_history() returns the history of a real coin in this form</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">history</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span></span>
 <span class="r-in"><span>  name_symbol <span class="op">=</span> <span class="st">"Alpha (A)"</span>,</span></span>
@@ -191,7 +192,7 @@ The model's value at risk for each day of the series is
 <span class="r-out co"><span class="r-pr">#&gt;</span>         date    sigma      low   low_50   median  high_50     high</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1 2024-02-09 3.112540 63.40967 66.00045 67.39951 68.82824 71.64040</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 2 2024-02-10 3.112541 61.78822 65.41880 67.37824 69.40709 73.48642</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3 2024-02-11 3.112543 60.61476 64.91823 67.37067 69.85874 74.87947</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 2024-02-11 3.112543 60.61476 64.91823 67.37067 69.85874 74.87946</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 4 2024-02-12 3.112545 59.63460 64.57097 67.34877 70.23356 76.06900</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 5 2024-02-13 3.112546 58.76701 64.24266 67.33721 70.57685 77.18007</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 6 2024-02-14 3.112548 57.98800 63.94435 67.33170 70.86484 78.21412</span>
@@ -233,7 +234,11 @@ The model's value at risk for each day of the series is
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span><span class="co"># the volatility of the last week, and the move of the last day</span></span></span>
-<span class="r-in"><span><span class="va">week</span> <span class="op">&lt;-</span> <span class="fu">compute_volatility_analysis</span><span class="op">(</span>history <span class="op">=</span> <span class="va">history</span>, month_days <span class="op">=</span> <span class="fl">7</span>, recent_days <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">week</span> <span class="op">&lt;-</span> <span class="fu">compute_volatility_analysis</span><span class="op">(</span></span></span>
+<span class="r-in"><span>  history <span class="op">=</span> <span class="va">history</span>,</span></span>
+<span class="r-in"><span>  month_days <span class="op">=</span> <span class="fl">7</span>,</span></span>
+<span class="r-in"><span>  recent_days <span class="op">=</span> <span class="fl">1</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="volatility_text.html">volatility_text</a></span><span class="op">(</span>analysis <span class="op">=</span> <span class="va">week</span><span class="op">)</span><span class="op">$</span><span class="va">month</span><span class="op">$</span><span class="va">headline</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Volatility of the last 7 days: elevated"</span>
 </code></pre></div>

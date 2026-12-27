@@ -73,7 +73,7 @@ Each coin's prices are kept on disk between R sessions. Later calls download onl
 plot_timeseries(history = btc)
 ```
 
-Zoom with the range buttons (1 year, 6 months, 7 days, ...) or the slider under the chart. The Linear and Log buttons switch the axis of the prices, and a click on a legend entry hides or shows that line.
+Zoom with the range buttons (`1y` for a year, `YTD` for the year to date, `6m` for 6 months, `7d` for 7 days, ...) or the slider under the chart. The Linear and Log buttons switch the axis of the prices, and a click on a legend entry hides or shows that line.
 
 The averages and the drawdown are calculated over the history you pass. Pass all of it and zoom on the chart, rather than downloading a shorter history.
 

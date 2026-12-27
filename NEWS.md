@@ -16,6 +16,12 @@
   * `seasonality_analysis()` -> `compute_seasonality_analysis()`
   * `volatility_analysis()` -> `compute_volatility_analysis()`
 
+## Bug fixes and smaller changes
+
+* On phones, the Linear and Log buttons no longer cover the title of `plot_compare()` or the range buttons of `plot_timeseries()`: they have a row of their own. The range buttons have short labels, `1y`, `YTD`, `6m`, `3m`, `1m`, `7d` and `all`, so that they fit the screen.
+* `plot_timeseries()`, `plot_drawdowns()` and `plot_volatility()` no longer carry a second copy of their data, so a page with the whole history of Bitcoin is about five times smaller.
+* The hover text of the close, the moving averages and the Bollinger bands shows the prices of cheap coins with enough digits, instead of 0.00 for the averages.
+
 # golemcrypto 0.1.0
 
 ## Breaking changes

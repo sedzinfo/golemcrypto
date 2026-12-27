@@ -137,3 +137,26 @@ test_that("plot_compare() shows the coins relative to a base, with a line at 100
   expect_equal(built$layout$shapes[[1]]$y0, 100)
   expect_null(plotly::plotly_build(plot_compare(compute_normalized_prices(history)))$x$layout$shapes)
 })
+
+test_that("the charts of a whole history carry their data and hover text once", {
+  alpha <- history[history$name_symbol == "Alpha (A)", ]
+  falls <- compute_drawdown_analysis(garch_history(300))
+  chart <- plot_timeseries(alpha)
+  expect_null(chart$x$attrs)
+  expect_null(plot_drawdowns(falls)$x$attrs)
+  close <- Filter(function(trace) identical(trace$name, "close"), chart$x$data)[[1]]
+  expect_length(close$hovertemplate, 1)
+  # a layout added to a compacted chart still shows
+  titled <- plotly::plotly_build(plotly::layout(chart, title = "Another title"))$x$layout$title
+  expect_match(unlist(titled)[1], "Another title")
+})
+
+test_that("the Linear and Log buttons have a row of their own", {
+  alpha <- history[history$name_symbol == "Alpha (A)", ]
+  timeseries <- plotly::plotly_build(plot_timeseries(alpha))$x$layout
+  compare <- plotly::plotly_build(plot_compare(compute_normalized_prices(history)))$x$layout
+  # above the range buttons, and under the title at the top of the chart
+  expect_gt(timeseries$updatemenus[[1]]$pad$b, 20)
+  expect_equal(compare$updatemenus[[1]]$yanchor, "bottom")
+  expect_equal(compare$title$yref, "container")
+})

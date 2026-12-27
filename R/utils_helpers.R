@@ -84,6 +84,42 @@ plot_theme <- function(p, mode) {
   return(result)
 }
 ##########################################################################################
+# PLOTLY SIZE
+##########################################################################################
+#' @title Shrink a long plotly chart for the browser
+#' @description Builds a plotly chart and drops the repeated hover text and the second copy of
+#' its data.
+#' @details plotly repeats a hover template or text that is the same for every point once per
+#' point, and keeps the attributes the chart was built from, a second copy of its data. For the
+#' history of Bitcoin since 2013 that adds megabytes to the page and seconds to the drawing. The
+#' chart is built, each such hover attribute keeps its one value once, and the second copy is
+#' dropped.
+#' @param p plotly object
+#' @return the built plotly object
+#' @keywords internal
+#' @examples
+#' chart <- plotly::plot_ly(
+#'   x = 1:3,
+#'   y = 1:3,
+#'   type = "scatter",
+#'   mode = "lines",
+#'   hovertemplate = "%{y}"
+#' )
+#' golemcrypto:::compact_traces(p = chart)$x$data[[1]]$hovertemplate
+compact_traces <- function(p) {
+  built <- plotly::plotly_build(p)
+  built$x$data <- lapply(built$x$data, function(trace) {
+    for (name in c("hovertemplate", "text", "hovertext")) {
+      value <- trace[[name]]
+      if (length(value) > 1 && length(unique(value)) == 1) trace[[name]] <- value[[1]]
+    }
+    return(trace)
+  })
+  # the attributes the traces were built from, a second copy of all the data
+  built$x$attrs <- NULL
+  return(built)
+}
+##########################################################################################
 # BUTTON COLORS
 ##########################################################################################
 #' @title Generate the button colors of the light or dark mode
