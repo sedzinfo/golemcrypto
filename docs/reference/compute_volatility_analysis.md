@@ -78,7 +78,7 @@ year before the month or the last days, otherwise a list with
   [`compute_garch_forecast()`](https://sedzinfo.github.io/golemcrypto/reference/compute_garch_forecast.md));
   `sigma` and `sigma_long_run`, the daily standard deviation expected
   for the next day and in the long run; `half_life`, the days for the
-  volatility to get half-way back to the long run; `var` and `es`, the
+  volatility to get halfway back to the long run; `var` and `es`, the
   value at risk and expected shortfall of the next day; and `backtest`,
   the `days`, `exceedances` and `p_value` of the Kupiec test;
 

@@ -43,8 +43,6 @@
 <div class="section level2">
 <h2 id="help-pages">Help pages<a class="anchor" aria-label="anchor" href="#help-pages"></a></h2>
 <ul><li>
-<strong>British text shared with golemmarkets and golemstockindices</strong>: “has not got back” in <code><a href="reference/drawdown_text.html">drawdown_text()</a></code> (R/fct_drawdown.R) and “rise towards it” in <code><a href="reference/volatility_text.html">volatility_text()</a></code> (R/fct_volatility.R). American: “has not gotten back” and “rise toward it”. golemmarkets compares these strings with golemcrypto’s (<code>dev/equivalence.R</code>), so change them in all three packages at once, and in the tests that quote them (test-fct_drawdown.R, test-fct_volatility.R). Also “towards” in <code>inst/app/about.md:230</code>, which describes the same sentence.</li>
-<li>
 <strong>Names without a verb, for you to decide</strong>: they were not on the rename sheet of 2026-12-17. A rename also changes the tests, <code>_pkgdown.yml</code>, the vignettes and the copies in golemstockindices and golemmarkets.
 <ul><li>tables: <code><a href="reference/drawdown_table.html">drawdown_table()</a></code>, <code><a href="reference/seasonality_table.html">seasonality_table()</a></code>, <code><a href="reference/listings_table.html">listings_table()</a></code>;</li>
 <li>page text: <code><a href="reference/drawdown_text.html">drawdown_text()</a></code>, <code><a href="reference/seasonality_text.html">seasonality_text()</a></code>, <code><a href="reference/volatility_text.html">volatility_text()</a></code>, <code><a href="reference/forecast_text.html">forecast_text()</a></code>, <code><a href="reference/updated_text.html">updated_text()</a></code> and the smaller helpers (<code>days_text()</code>, <code>money_text()</code>, <code>price_text()</code>, <code>p_text()</code>, <code><a href="reference/how_often.html">how_often()</a></code>, <code><a href="reference/move_verdict.html">move_verdict()</a></code>, <code><a href="reference/volume_verdict.html">volume_verdict()</a></code>, <code><a href="reference/volatility_level.html">volatility_level()</a></code>, <code>group_label()</code>, <code>group_line()</code>). AGENTS.md may count them as page pieces named for what they return. <code><a href="reference/csv_download.html">csv_download()</a></code> returns a download handler;</li>
@@ -56,11 +54,17 @@
 <li>
 <strong>Data of CoinMarketCap on the site</strong>: the help pages and articles of <code>docs/</code> show its prices and listings (for example the Bitcoin history in <code><a href="reference/plot_timeseries.html">plot_timeseries()</a></code>); check that its terms allow publishing them (AGENTS.md: check we have the license to publish data of others).</li>
 <li>
-<strong>docs/TODO.html</strong>: this file is a page of the live site, listed in docs/sitemap.xml. pkgdown renders every Markdown file at the root except README, LICENSE and NEWS, whatever <code>.Rbuildignore</code> says, so each build makes it again. golemstockindices has the same item.</li>
+<strong>docs/TODO.html</strong>: this file is a page of the live site, listed in docs/sitemap.xml. pkgdown renders every Markdown file at the root except README, LICENSE and NEWS, whatever <code>.Rbuildignore</code> says, so each build makes it again. <code>redirects:</code> in <code>_pkgdown.yml</code>, as in golemstockindices, makes the page a link to the home page and keeps it out of the sitemap and the search; delete <code>docs/TODO.md</code> once.</li>
 </ul></div>
 <div class="section level2">
 <h2 id="after-the-chart-changes-of-2026-12-27">After the chart changes of 2026-12-27<a class="anchor" aria-label="anchor" href="#after-the-chart-changes-of-2026-12-27"></a></h2>
 <ul><li>
+<strong>Linear and Log of <code><a href="reference/plot_timeseries.html">plot_timeseries()</a></code></strong> (seen in docs/articles/golemcrypto.html): the first click on one of them moves both down, on a phone onto the range buttons, on a laptop into the chart. golemstockindices has the legend under the chart and a fixed top margin, and there they stay in place.</li>
+<li>
+<strong>plotly’s toolbar in the articles</strong>: phones always show it, as a half-black box over the first lines of the legend. In golemstockindices, <code><a href="reference/plot_timeseries.html">plot_timeseries()</a></code> and <code><a href="reference/plot_compare.html">plot_compare()</a></code> keep a row free for it, and the background of <code><a href="reference/plot_theme.html">plot_theme()</a></code> is a transparent white, not a transparent black, from which plotly takes the color of the box.</li>
+<li>
+<strong>inst/app/about.md:55</strong> still calls the button <em>7d</em> by its old name, <em>7 days</em>.</li>
+<li>
 <strong>Screenshots of the README</strong> (man/figures/crypto1.png, crypto9.png and crypto3.png): they show the old places of the buttons and the long range labels. Take them again.</li>
 <li>
 <strong>manifest.json</strong> was made before the changes: make it again before the next deploy.</li>

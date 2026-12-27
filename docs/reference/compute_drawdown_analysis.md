@@ -120,8 +120,8 @@ drawdown_text(analysis = analysis)
 #> [1] "Since 1 Jan 2023: 2 falls of 20% or more"
 #> 
 #> $history$points
-#> [1] "The deepest: −69.6%, from $182.55 on 22 Dec 2023 to $55.41 on 15 Oct 2025; it has not got back to the high yet."
-#> [2] "Of its 1,096 days, 68% closed 20% or more below the high so far, and 31 days set a new all-time high."          
+#> [1] "The deepest: −69.6%, from $182.55 on 22 Dec 2023 to $55.41 on 15 Oct 2025; it has not gotten back to the high yet."
+#> [2] "Of its 1,096 days, 68% closed 20% or more below the high so far, and 31 days set a new all-time high."             
 #> 
 #> 
 ```

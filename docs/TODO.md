@@ -2,17 +2,6 @@
 
 ## Help pages
 
-- **British text shared with golemmarkets and golemstockindices**: “has
-  not got back” in
-  [`drawdown_text()`](https://sedzinfo.github.io/golemcrypto/reference/drawdown_text.md)
-  (R/fct_drawdown.R) and “rise towards it” in
-  [`volatility_text()`](https://sedzinfo.github.io/golemcrypto/reference/volatility_text.md)
-  (R/fct_volatility.R). American: “has not gotten back” and “rise toward
-  it”. golemmarkets compares these strings with golemcrypto’s
-  (`dev/equivalence.R`), so change them in all three packages at once,
-  and in the tests that quote them (test-fct_drawdown.R,
-  test-fct_volatility.R). Also “towards” in `inst/app/about.md:230`,
-  which describes the same sentence.
 - **Names without a verb, for you to decide**: they were not on the
   rename sheet of 2026-12-17. A rename also changes the tests,
   `_pkgdown.yml`, the vignettes and the copies in golemstockindices and
@@ -62,10 +51,30 @@
 - **docs/TODO.html**: this file is a page of the live site, listed in
   docs/sitemap.xml. pkgdown renders every Markdown file at the root
   except README, LICENSE and NEWS, whatever `.Rbuildignore` says, so
-  each build makes it again. golemstockindices has the same item.
+  each build makes it again. `redirects:` in `_pkgdown.yml`, as in
+  golemstockindices, makes the page a link to the home page and keeps it
+  out of the sitemap and the search; delete `docs/TODO.md` once.
 
 ## After the chart changes of 2026-12-27
 
+- **Linear and Log of
+  [`plot_timeseries()`](https://sedzinfo.github.io/golemcrypto/reference/plot_timeseries.md)**
+  (seen in docs/articles/golemcrypto.html): the first click on one of
+  them moves both down, on a phone onto the range buttons, on a laptop
+  into the chart. golemstockindices has the legend under the chart and a
+  fixed top margin, and there they stay in place.
+- **plotly’s toolbar in the articles**: phones always show it, as a
+  half-black box over the first lines of the legend. In
+  golemstockindices,
+  [`plot_timeseries()`](https://sedzinfo.github.io/golemcrypto/reference/plot_timeseries.md)
+  and
+  [`plot_compare()`](https://sedzinfo.github.io/golemcrypto/reference/plot_compare.md)
+  keep a row free for it, and the background of
+  [`plot_theme()`](https://sedzinfo.github.io/golemcrypto/reference/plot_theme.md)
+  is a transparent white, not a transparent black, from which plotly
+  takes the color of the box.
+- **inst/app/about.md:55** still calls the button *7d* by its old name,
+  *7 days*.
 - **Screenshots of the README** (man/figures/crypto1.png, crypto9.png
   and crypto3.png): they show the old places of the buttons and the long
   range labels. Take them again.
