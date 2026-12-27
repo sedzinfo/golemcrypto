@@ -36,10 +36,12 @@ coins <- data.frame(
   symbol = c("BTC", "ETH", "USDT"),
   name_symbol = c("Bitcoin (BTC)", "Ethereum (ETH)", "Tether (USDT)")
 )
-shiny::fluidPage(golemcrypto:::mod_timeseries_ui(id = "timeseries", coins = coins))
+shiny::fluidPage(
+  golemcrypto:::mod_timeseries_ui(id = "timeseries", coins = coins)
+)
 #> <div class="container-fluid">
 #>   <div class="d-flex flex-wrap align-items-end gap-3">
-#>     <div class="form-group shiny-input-container">
+#>     <div class="form-group shiny-input-container sw-picker-input">
 #>       <label class="control-label" id="timeseries-coin-label" for="timeseries-coin">Live search</label>
 #>       <select data-live-search="true" data-style="border bg-body text-body" data-state-input="true" id="timeseries-coin" class="selectpicker form-control" autocomplete="off"><option value="Bitcoin (BTC)">Bitcoin (BTC)</option>
 #> <option value="Ethereum (ETH)">Ethereum (ETH)</option>

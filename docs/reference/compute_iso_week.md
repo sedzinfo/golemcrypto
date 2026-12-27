@@ -27,6 +27,8 @@ of January in week 52 or 53 of the year before.
 ## Examples
 
 ``` r
-golemcrypto:::compute_iso_week(date = as.Date(c("2021-01-03", "2024-01-01", "2024-12-30")))
+golemcrypto:::compute_iso_week(
+  date = as.Date(c("2021-01-03", "2024-01-01", "2024-12-30"))
+)
 #> [1] 53  1  1
 ```

@@ -2,12 +2,6 @@
 
 ## Help pages
 
-- **Size of the site**: the rebuild of 2026-12-17 brought `docs/` from
-  94 MB to 39 MB: `reference/plot_timeseries.html` from 18.4 MB to 1.1
-  MB, and `search.json` from 22 MB to 2.4 MB. The largest page is now
-  `articles/golemcrypto.html`, 5.5 MB. Further ways to shrink it: drop
-  plotly’s `attrs` (a copy of the data) after `plotly_build()`, round
-  the prices, and use `hovertemplate` in place of `text`.
 - **British text shared with golemmarkets and golemstockindices**: “has
   not got back” in
   [`drawdown_text()`](https://sedzinfo.github.io/golemcrypto/reference/drawdown_text.md)
@@ -65,41 +59,24 @@
   [`plot_timeseries()`](https://sedzinfo.github.io/golemcrypto/reference/plot_timeseries.md));
   check that its terms allow publishing them (AGENTS.md: check we have
   the license to publish data of others).
+- **docs/TODO.html**: this file is a page of the live site, listed in
+  docs/sitemap.xml. pkgdown renders every Markdown file at the root
+  except README, LICENSE and NEWS, whatever `.Rbuildignore` says, so
+  each build makes it again. golemstockindices has the same item.
 
-## Articles
+## After the chart changes of 2026-12-27
 
-- **market.Rmd**: the page, the live one too, was built without the API
-  key. It shows the note of line 21 and the code, but no listings,
-  treemap or table. The key is only in `golemcrypto/.Renviron`, which R
-  reads only when it starts in the package folder, and
-  `r_pkgdown_all.ps1` (shell_scripts, line 144) starts Rscript in the
-  folder it is run from. Rebuild with the key set, for example in
-  `~/.Renviron`. Until then `docs/articles/market_files/` (plotly and
-  DT, from a build of 6 Dec) is unused.
-- **golemcrypto.Rmd:72-74**: the page is 5.7 MB. The candlestick chart
-  of `plot_timeseries(history = btc)` carries 5.6 MB of JSON: 2.4 MB of
-  plotly’s `attrs` and 2.0 MB of hover text, the causes of the size item
-  above. The drawdowns chart of analyses.Rmd:115-117 is 1.7 MB the same
-  way. golemstockindices drops the `attrs` with `compact_traces()`
-  (R/utils_helpers.R) and uses `hovertemplate`: its candlestick chart of
-  nearly twice the days is 2.0 MB.
-- **analyses.Rmd:54, 100**: `volatility_text()$month` and
-  `drawdown_text()$now` are printed as lists, so each sentence is one
-  line of up to 220 characters, read only by scrolling sideways.
-  golemstockindices prints the headline and wraps the points:
-  `writeLines(strwrap(paste("-", text$month$points), width = 70, exdent = 2))`.
-- **analyses.Rmd:123, 167**:
-  [`drawdown_table()`](https://sedzinfo.github.io/golemcrypto/reference/drawdown_table.md)
+- **Screenshots of the README** (man/figures/crypto1.png, crypto9.png
+  and crypto3.png): they show the old places of the buttons and the long
+  range labels. Take them again.
+- **manifest.json** was made before the changes: make it again before
+  the next deploy.
+- **golemmarkets**: its copies of `range_buttons`,
+  [`plot_timeseries()`](https://sedzinfo.github.io/golemcrypto/reference/plot_timeseries.md),
+  [`plot_compare()`](https://sedzinfo.github.io/golemcrypto/reference/plot_compare.md),
+  [`plot_drawdowns()`](https://sedzinfo.github.io/golemcrypto/reference/plot_drawdowns.md),
+  [`plot_volatility()`](https://sedzinfo.github.io/golemcrypto/reference/plot_volatility.md)
   and
-  [`seasonality_table()`](https://sedzinfo.github.io/golemcrypto/reference/seasonality_table.md)
-  are not in a `::: {style="overflow-x: auto;"}` block, so on narrow
-  screens their right-hand columns run off the page: in a print about
-  600 px wide the drawdown table stops at “Days to trough” and the
-  seasonality table at “Worst”. golemstockindices wraps both.
-- **golemcrypto.Rmd:73, 122, 128-131**: on phones, the Linear and Log
-  buttons of
-  [`plot_compare()`](https://sedzinfo.github.io/golemcrypto/reference/plot_compare.md)
-  cover the start of its title (“rmalized close”, “e to Bitcoin (BTC)”),
-  and the range buttons of
-  [`plot_timeseries()`](https://sedzinfo.github.io/golemcrypto/reference/plot_timeseries.md)
-  run under them, so “1 month”, “7 days” and “all” are cut or hidden.
+  [`plot_forecast()`](https://sedzinfo.github.io/golemcrypto/reference/plot_forecast.md)
+  now differ from the ones here, and `dev/equivalence.R` reports it. Its
+  TODO.md lists the changes to make there.

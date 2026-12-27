@@ -31,6 +31,35 @@
   - `volatility_analysis()` -\>
     [`compute_volatility_analysis()`](https://sedzinfo.github.io/golemcrypto/reference/compute_volatility_analysis.md)
 
+### Bug fixes and smaller changes
+
+- On phones, the Linear and Log buttons no longer cover the title of
+  [`plot_compare()`](https://sedzinfo.github.io/golemcrypto/reference/plot_compare.md)
+  or the range buttons of
+  [`plot_timeseries()`](https://sedzinfo.github.io/golemcrypto/reference/plot_timeseries.md):
+  they have a row of their own. The range buttons have short labels,
+  `1y`, `YTD`, `6m`, `3m`, `1m`, `7d` and `all`, so that they fit the
+  screen. The legend of
+  [`plot_compare()`](https://sedzinfo.github.io/golemcrypto/reference/plot_compare.md)
+  no longer runs over the title of the date axis, which is gone.
+- [`plot_timeseries()`](https://sedzinfo.github.io/golemcrypto/reference/plot_timeseries.md),
+  [`plot_drawdowns()`](https://sedzinfo.github.io/golemcrypto/reference/plot_drawdowns.md)
+  and
+  [`plot_volatility()`](https://sedzinfo.github.io/golemcrypto/reference/plot_volatility.md)
+  no longer carry a second copy of their data, so a page with the whole
+  history of Bitcoin is about five times smaller.
+- The hover text of
+  [`plot_timeseries()`](https://sedzinfo.github.io/golemcrypto/reference/plot_timeseries.md),
+  [`plot_compare()`](https://sedzinfo.github.io/golemcrypto/reference/plot_compare.md),
+  [`plot_drawdowns()`](https://sedzinfo.github.io/golemcrypto/reference/plot_drawdowns.md)
+  and
+  [`plot_volatility()`](https://sedzinfo.github.io/golemcrypto/reference/plot_volatility.md)
+  shows the day, not only the month, with the whole history in view. The
+  averages and bands of cheap coins have enough digits, instead of 0.00.
+- [`plot_forecast()`](https://sedzinfo.github.io/golemcrypto/reference/plot_forecast.md)
+  has its legend under the chart, where it leaves the chart the whole
+  width of a phone.
+
 ## golemcrypto 0.1.0
 
 ### Breaking changes

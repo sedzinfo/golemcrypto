@@ -30,7 +30,9 @@ history <- data.frame(
   timestamp = as.Date("2023-01-01") + 0:1095,
   close = 100 * exp(cumsum(stats::rnorm(1096, sd = 0.03)))
 )
-golemcrypto:::drawdown_now_text(analysis = compute_drawdown_analysis(history = history))
+golemcrypto:::drawdown_now_text(
+  analysis = compute_drawdown_analysis(history = history)
+)
 #> $headline
 #> [1] "Now: −65.1% from the all-time high, in its deepest fall ever"
 #> 

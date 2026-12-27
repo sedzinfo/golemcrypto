@@ -56,6 +56,13 @@ footer a {
   }
 }
 
+/* phones: smaller chart titles, as in the app, so that the long ones fit the screen */
+@media (max-width: 767.98px) {
+  .js-plotly-plot .gtitle {
+    font-size: 14px !important;
+  }
+}
+
 /* phones and small tablets (below Bootstrap's lg breakpoint, where the navbar collapses) */
 @media (max-width: 991.98px) {
   /* wide display math scrolls sideways in its own box instead of widening the page

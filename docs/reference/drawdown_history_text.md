@@ -30,7 +30,9 @@ history <- data.frame(
   timestamp = as.Date("2023-01-01") + 0:1095,
   close = 100 * exp(cumsum(stats::rnorm(1096, sd = 0.03)))
 )
-golemcrypto:::drawdown_history_text(analysis = compute_drawdown_analysis(history = history))
+golemcrypto:::drawdown_history_text(
+  analysis = compute_drawdown_analysis(history = history)
+)
 #> $headline
 #> [1] "Since 1 Jan 2023: 2 falls of 20% or more"
 #> 

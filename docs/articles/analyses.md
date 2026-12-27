@@ -49,32 +49,37 @@ has the details.
 
 ``` r
 analysis <- compute_volatility_analysis(history = btc)
-volatility_text(analysis = analysis)$month
-#> $headline
-#> [1] "Volatility of the last 30 days: elevated"
-#> 
-#> $points
-#> [1] "86.8% a year, against 44.6% in the year before and a median of 55.7% for all 30-day periods since 2013: the 83rd percentile."               
-#> [2] "Its variance is 3.8 times that of the year before, significant in both tests: the whole month was rougher."                                 
-#> [3] "The largest day, 4 Dec (−14.03%), was 6.5 standard deviations of the year before: rare, as days that large come about once every 4.2 years."
-#> [4] "The return of the 30 days, −24.0%, is in the 6th percentile of all 30-day periods: a weak month."
+text <- volatility_text(analysis = analysis)
+text$month$headline
+#> [1] "Volatility of the last 30 days: high"
+writeLines(strwrap(paste("-", text$month$points), width = 70, exdent = 2))
+#> - 90.5% a year, against 44.5% in the year before and a median of
+#>   55.8% for all 30-day periods since 2013: the 85th percentile.
+#> - Its variance is 4.1 times that of the year before, significant in
+#>   both tests: the whole month was rougher.
+#> - The largest day, 4 Dec (−14.03%), was 6.5 standard deviations of
+#>   the year before: rare, as days that large come about once every 4.2
+#>   years.
+#> - The return of the 30 days, −18.5%, is in the 11th percentile of all
+#>   30-day periods: a weak month.
 ```
 
 [`volatility_text()`](https://sedzinfo.github.io/golemcrypto/reference/volatility_text.md)
 has two more parts, `$recent` for the last 2 days and `$forecast` for
-the next 7. The numbers behind the sentences are in the analysis, such
-as the forecast ranges of the next closes:
+the next 7. Each has a `headline` and `points`, a character vector of
+sentences. The numbers behind the sentences are in the analysis, such as
+the forecast ranges of the next closes:
 
 ``` r
 analysis$forecast$days
 #>         date    sigma      low   low_50   median  high_50     high
-#> 1 2026-12-20 4.266501 43547.11 46201.93 47065.10 47944.40 50867.30
-#> 2 2026-12-21 4.282182 42127.29 45755.78 47060.43 48436.16 52555.55
-#> 3 2026-12-22 4.297692 41072.56 45407.88 47085.20 48825.11 53878.61
-#> 4 2026-12-23 4.313034 40293.25 45149.65 47117.47 49188.22 55094.52
-#> 5 2026-12-24 4.328212 39497.80 44911.59 47134.02 49448.05 56314.55
-#> 6 2026-12-25 4.343227 38875.33 44698.75 47157.69 49712.84 57255.87
-#> 7 2026-12-26 4.358083 38231.58 44513.07 47192.97 49972.01 58301.43
+#> 1 2026-12-27 4.026232 45828.67 48462.34 49317.63 50188.02 53072.20
+#> 2 2026-12-28 4.045906 44483.86 48023.33 49335.75 50659.58 54792.30
+#> 3 2026-12-29 4.065403 43426.06 47689.79 49335.40 51050.92 56079.94
+#> 4 2026-12-30 4.084728 42623.71 47434.03 49374.75 51420.45 57303.63
+#> 5 2026-12-31 4.103882 41839.38 47201.01 49415.55 51704.99 58389.59
+#> 6 2027-01-01 4.122869 41137.86 46990.25 49442.31 51986.79 59290.69
+#> 7 2027-01-02 4.141691 40572.76 46807.52 49465.23 52225.85 60261.56
 ```
 
 [`plot_volatility()`](https://sedzinfo.github.io/golemcrypto/reference/plot_volatility.md)
@@ -107,9 +112,9 @@ ask about the last week and the last day:
 ``` r
 week <- compute_volatility_analysis(history = btc, month_days = 7, recent_days = 1)
 volatility_text(analysis = week)$month$headline
-#> [1] "Volatility of the last 7 days: normal"
+#> [1] "Volatility of the last 7 days: elevated"
 volatility_text(analysis = week)$recent$headline
-#> [1] "Last day, 19 Dec: +2.9%, a normal rise"
+#> [1] "Last day, 26 Dec: −1.1%, a normal fall"
 ```
 
 [`plot_volatility()`](https://sedzinfo.github.io/golemcrypto/reference/plot_volatility.md)
@@ -134,14 +139,18 @@ earlier falls of 20% or more with how long they took to recover:
 
 ``` r
 falls <- compute_drawdown_analysis(history = btc)
-drawdown_text(analysis = falls)$now
-#> $headline
-#> [1] "Now: −62.3% from the all-time high, in its 4th deepest fall"
-#> 
-#> $points
-#> [1] "The all-time high: $124,753 on 6 Oct 2025, 439 days ago. The lowest close since: $43,018 on 5 Dec 2026, −65.5%."                                                                                                    
-#> [2] "Back to the high takes a rise of +165.2% from the last close of $47,047."                                                                                                                                           
-#> [3] "Earlier falls as deep as −65.5% or deeper: 3. They got back to their high 847 to 1,127 days (median 1,080) after the peak, and 469 to 721 days (median 716) after the trough. This fall has lasted 439 days so far."
+now <- drawdown_text(analysis = falls)$now
+now$headline
+#> [1] "Now: −60.5% from the all-time high, in its 4th deepest fall"
+writeLines(strwrap(paste("-", now$points), width = 70, exdent = 2))
+#> - The all-time high: $124,753 on 6 Oct 2025, 446 days ago. The lowest
+#>   close since: $43,018 on 5 Dec 2026, −65.5%.
+#> - Back to the high takes a rise of +153.1% from the last close of
+#>   $49,298.
+#> - Earlier falls as deep as −65.5% or deeper: 3. They got back to
+#>   their high 847 to 1,127 days (median 1,080) after the peak, and 469
+#>   to 721 days (median 716) after the trough. This fall has lasted 446
+#>   days so far.
 ```
 
 The falls are in `falls$episodes`, the deepest first. A fall that has
@@ -159,7 +168,7 @@ head(falls$episodes[, columns])
 #> 1 2013-12-04  2015-01-14 -84.52852    2017-01-04       1127   FALSE
 #> 2 2017-12-16  2018-12-15 -83.39901    2020-11-30       1080   FALSE
 #> 3 2021-11-08  2022-11-21 -76.63456    2024-03-04        847   FALSE
-#> 4 2025-10-06  2026-12-05 -65.51706          <NA>        439    TRUE
+#> 4 2025-10-06  2026-12-05 -65.51706          <NA>        446    TRUE
 #> 5 2021-04-13  2021-07-20 -53.06185    2021-10-19        189   FALSE
 #> 6 2013-04-29  2013-07-05 -52.65601    2013-10-15        169   FALSE
 ```
@@ -253,7 +262,7 @@ groups are the days of the turn and the rest of the month:
 ``` r
 turn <- compute_seasonality_analysis(history = btc, period = "turn")
 seasonality_text(analysis = turn)$groups$headline
-#> [1] "Turn of the month: mean +0.26% a day; rest of the month: +0.17%"
+#> [1] "Turn of the month: mean +0.26% a day; rest of the month: +0.18%"
 seasonality_text(analysis = turn)$chance$headline
 #> [1] "The differences between the turn of the month and the rest of the month could well be chance (p = 0.18)"
 ```

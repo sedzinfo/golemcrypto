@@ -27,13 +27,15 @@
 - **Data of CoinMarketCap on the site**: the help pages and articles of `docs/` show its prices and
   listings (for example the Bitcoin history in `plot_timeseries()`); check that its terms allow
   publishing them (AGENTS.md: check we have the license to publish data of others).
+- **docs/TODO.html**: this file is a page of the live site, listed in docs/sitemap.xml. pkgdown
+  renders every Markdown file at the root except README, LICENSE and NEWS, whatever
+  `.Rbuildignore` says, so each build makes it again. golemstockindices has the same item.
 
 ## After the chart changes of 2026-12-27
 
 - **Screenshots of the README** (man/figures/crypto1.png, crypto9.png and crypto3.png): they show
-  the old button rows and the long range labels. Take them again.
-- **golemcrypto.pdf, golemcrypto_0.1.0.tar.gz and manifest.json** were made before the changes:
-  make them again before the next release and deploy.
+  the old places of the buttons and the long range labels. Take them again.
+- **manifest.json** was made before the changes: make it again before the next deploy.
 - **golemmarkets**: its copies of `range_buttons`, `plot_timeseries()`, `plot_compare()`,
-  `plot_drawdowns()` and `plot_volatility()` now differ from the ones here, which
-  `dev/equivalence.R` reports. Make the same changes there.
+  `plot_drawdowns()`, `plot_volatility()` and `plot_forecast()` now differ from the ones here, and
+  `dev/equivalence.R` reports it. Its TODO.md lists the changes to make there.

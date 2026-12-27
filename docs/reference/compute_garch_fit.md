@@ -41,7 +41,9 @@ e^{-p_3})\\, \\\alpha = (\alpha + \beta) / (1 + e^{-p_4})\\ and \\\nu =
 
 ``` r
 set.seed(1)
-golemcrypto:::compute_garch_fit(r = rnorm(1000, sd = 3))[c("alpha", "beta", "nu")]
+golemcrypto:::compute_garch_fit(
+  r = rnorm(1000, sd = 3)
+)[c("alpha", "beta", "nu")]
 #> $alpha
 #> [1] 3.165167e-05
 #> 

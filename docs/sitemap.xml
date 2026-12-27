@@ -1,18 +1,18 @@
 <urlset xmlns = 'http://www.sitemaps.org/schemas/sitemap/0.9'>
 <url><loc>https://sedzinfo.github.io/golemcrypto/404.html</loc></url>
-<url><loc>https://sedzinfo.github.io/golemcrypto/LICENSE-text.html</loc></url>
-<url><loc>https://sedzinfo.github.io/golemcrypto/TODO.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemcrypto/articles/analyses.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemcrypto/articles/golemcrypto.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemcrypto/articles/index.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemcrypto/articles/market.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemcrypto/authors.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemcrypto/index.html</loc></url>
+<url><loc>https://sedzinfo.github.io/golemcrypto/LICENSE-text.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemcrypto/news/index.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemcrypto/reference/about_text.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemcrypto/reference/analytics_footer.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemcrypto/reference/analytics_resources.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemcrypto/reference/check_one_coin.html</loc></url>
+<url><loc>https://sedzinfo.github.io/golemcrypto/reference/compact_traces.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemcrypto/reference/compute_bollinger_bands.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemcrypto/reference/compute_drawdown.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemcrypto/reference/compute_drawdown_analysis.html</loc></url>
@@ -34,11 +34,11 @@
 <url><loc>https://sedzinfo.github.io/golemcrypto/reference/compute_relative_prices.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemcrypto/reference/compute_rolling_sum.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemcrypto/reference/compute_rsi.html</loc></url>
-<url><loc>https://sedzinfo.github.io/golemcrypto/reference/compute_seasonal_returns.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemcrypto/reference/compute_seasonality_analysis.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemcrypto/reference/compute_seasonality_groups.html</loc></url>
-<url><loc>https://sedzinfo.github.io/golemcrypto/reference/compute_t_quantile.html</loc></url>
+<url><loc>https://sedzinfo.github.io/golemcrypto/reference/compute_seasonal_returns.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemcrypto/reference/compute_tail_probability.html</loc></url>
+<url><loc>https://sedzinfo.github.io/golemcrypto/reference/compute_t_quantile.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemcrypto/reference/compute_volatility_analysis.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemcrypto/reference/compute_volatility_daily.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemcrypto/reference/compute_volume_ratio.html</loc></url>
@@ -56,8 +56,8 @@
 <url><loc>https://sedzinfo.github.io/golemcrypto/reference/generate_file_stem.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemcrypto/reference/generate_listings_problem.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemcrypto/reference/generate_text_color.html</loc></url>
-<url><loc>https://sedzinfo.github.io/golemcrypto/reference/get_coin_history.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemcrypto/reference/get_coins.html</loc></url>
+<url><loc>https://sedzinfo.github.io/golemcrypto/reference/get_coin_history.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemcrypto/reference/get_disk_cache.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemcrypto/reference/get_history.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemcrypto/reference/get_key_info.html</loc></url>
@@ -108,5 +108,6 @@
 <url><loc>https://sedzinfo.github.io/golemcrypto/reference/volatility_text.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemcrypto/reference/volume_verdict.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemcrypto/reference/with_seed.html</loc></url>
+<url><loc>https://sedzinfo.github.io/golemcrypto/TODO.html</loc></url>
 </urlset>
 

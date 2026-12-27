@@ -156,7 +156,8 @@ day of the series is \\100 (1 - e^{(\mu + \sigma_t q\_{1-\ell}) /
 ## Examples
 
 ``` r
-# a coin of 1,500 days; get_history() returns the history of a real coin in this form
+# a coin of 1,500 days;
+# get_history() returns the history of a real coin in this form
 set.seed(1)
 history <- data.frame(
   name_symbol = "Alpha (A)",
@@ -174,7 +175,7 @@ analysis$forecast$days
 #>         date    sigma      low   low_50   median  high_50     high
 #> 1 2024-02-09 3.112540 63.40967 66.00045 67.39951 68.82824 71.64040
 #> 2 2024-02-10 3.112541 61.78822 65.41880 67.37824 69.40709 73.48642
-#> 3 2024-02-11 3.112543 60.61476 64.91823 67.37067 69.85874 74.87947
+#> 3 2024-02-11 3.112543 60.61476 64.91823 67.37067 69.85874 74.87946
 #> 4 2024-02-12 3.112545 59.63460 64.57097 67.34877 70.23356 76.06900
 #> 5 2024-02-13 3.112546 58.76701 64.24266 67.33721 70.57685 77.18007
 #> 6 2024-02-14 3.112548 57.98800 63.94435 67.33170 70.86484 78.21412
@@ -216,7 +217,11 @@ volatility_text(analysis = analysis)
 #> 
 #> 
 # the volatility of the last week, and the move of the last day
-week <- compute_volatility_analysis(history = history, month_days = 7, recent_days = 1)
+week <- compute_volatility_analysis(
+  history = history,
+  month_days = 7,
+  recent_days = 1
+)
 volatility_text(analysis = week)$month$headline
 #> [1] "Volatility of the last 7 days: elevated"
 ```

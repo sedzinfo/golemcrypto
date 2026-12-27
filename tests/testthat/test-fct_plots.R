@@ -151,6 +151,19 @@ test_that("the charts of a whole history carry their data and hover text once", 
   expect_match(unlist(titled)[1], "Another title")
 })
 
+test_that("the hover text of the charts of a whole history names the day, also with years in view", {
+  alpha <- history[history$name_symbol == "Alpha (A)", ]
+  long <- garch_history(400)
+  charts <- list(
+    plot_timeseries(alpha), plot_compare(compute_normalized_prices(history)),
+    plot_drawdowns(compute_drawdown_analysis(long)), plot_volatility(compute_volatility_analysis(long))
+  )
+  for (chart in charts) {
+    expect_equal(plotly::plotly_build(chart)$x$layout$xaxis$hoverformat, "%Y-%m-%d")
+  }
+  expect_equal(plotly::plotly_build(charts[[1]])$x$layout$yaxis$hoverformat, ",.6~g")
+})
+
 test_that("the Linear and Log buttons have a row of their own", {
   alpha <- history[history$name_symbol == "Alpha (A)", ]
   timeseries <- plotly::plotly_build(plot_timeseries(alpha))$x$layout

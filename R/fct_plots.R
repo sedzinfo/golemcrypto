@@ -143,9 +143,11 @@ plot_timeseries <- function(history, mode = "light", averages = c(50, 200), show
       title = list(text = unique(history$name), x = 0.01, xanchor = "left"),
       # high enough for the two rows of buttons under it; fit_y_axes.js sets the exact height
       legend = list(orientation = "h", x = 0.5, xanchor = "center", y = 1.18, yanchor = "bottom"),
-      yaxis = list(title = "USD"),
+      # the prices and the day in full on hover: with years in view plotly shows only the month
+      yaxis = list(title = "USD", hoverformat = ",.6~g"),
       xaxis = list(
         title = "Date",
+        hoverformat = "%Y-%m-%d",
         rangeslider = list(type = "date", visible = TRUE),
         rangeselector = c(generate_button_colors(mode = mode), list(buttons = range_buttons, y = 1, yanchor = "bottom"))
       )
@@ -282,7 +284,9 @@ plot_compare <- function(prices, mode = "light", base = NULL) {
       title = list(text = title, font = list(size = 14), y = 1, yref = "container", yanchor = "top", pad = list(t = if (is.null(base)) 12 else 24)),
       margin = list(t = 85),
       legend = list(orientation = "h", x = 0.5, xanchor = "center"),
-      xaxis = list(title = "Date"),
+      # no axis title: the legend would run over it on a phone. The day in full on hover: with
+      # years in view plotly shows only the month
+      xaxis = list(title = "", hoverformat = "%Y-%m-%d"),
       yaxis = list(title = if (is.null(base)) "Index" else paste("Relative to", base)),
       updatemenus = list(list(
         type = "buttons",
@@ -524,7 +528,8 @@ plot_volatility <- function(analysis, mode = "light", days = 90, context_days = 
   for (line in list(level(0.5, "Median", "dash"), level(0.95, "95th percentile", "dot"))) {
     upper <- do.call(plotly::add_lines, c(list(upper, inherit = FALSE), line))
   }
-  upper <- plotly::layout(upper, yaxis = list(title = "% a year", ticksuffix = "%"), xaxis = list(title = ""))
+  # the day in full on hover: with years in view plotly shows only the month
+  upper <- plotly::layout(upper, yaxis = list(title = "% a year", ticksuffix = "%"), xaxis = list(title = "", hoverformat = "%Y-%m-%d"))
   title <- paste0(analysis$coin, ": volatility")
   if (is.null(analysis$garch)) {
     result <- plotly::layout(upper, title = list(text = title, x = 0.01, xanchor = "left"), legend = list(orientation = "h", x = 0.5, xanchor = "center")) %>%
@@ -633,7 +638,13 @@ plot_forecast <- function(analysis, mode = "light", context_days = 30) {
         level, "%: $%{customdata[0]:,.6~g} to $%{customdata[3]:,.6~g}<extra></extra>"
       )
     ) %>%
-    plotly::layout(yaxis = list(title = "Next days, USD"), xaxis = list(title = "")) %>%
+    plotly::layout(
+      yaxis = list(title = "Next days, USD"),
+      xaxis = list(title = ""),
+      # under the chart: beside it, the legend would take half the width of a phone
+      legend = list(orientation = "h", x = 0.5, xanchor = "center", y = 0, yanchor = "bottom", yref = "container"),
+      margin = list(b = 80)
+    ) %>%
     plot_theme(mode = mode)
   return(result)
 }
@@ -740,7 +751,8 @@ plot_drawdowns <- function(analysis, mode = "light") {
       title = list(text = paste0(analysis$coin, ": falls from the all-time high"), x = 0.01, xanchor = "left"),
       legend = list(orientation = "h", x = 0.5, xanchor = "center", y = 0, yanchor = "bottom", yref = "container"),
       margin = list(b = 60),
-      xaxis = list(title = "")
+      # the day in full on hover: with years in view plotly shows only the month
+      xaxis = list(title = "", hoverformat = "%Y-%m-%d")
     ) %>%
     plot_theme(mode = mode) %>%
     compact_traces()

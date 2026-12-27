@@ -31,7 +31,10 @@ from the date itself, not from the names of the locale.
 ## Examples
 
 ``` r
-golemcrypto:::compute_period_bounds(date = as.Date(c("2024-02-14", "2024-12-31")), period = "week")
+golemcrypto:::compute_period_bounds(
+  date = as.Date(c("2024-02-14", "2024-12-31")),
+  period = "week"
+)
 #> $start
 #> [1] "2024-02-12" "2024-12-30"
 #> 

@@ -22,7 +22,9 @@ mod_returns_calendar_ui(id)
 ## Examples
 
 ``` r
-shiny::fluidPage(golemcrypto:::mod_returns_calendar_ui(id = "returns_calendar"))
+shiny::fluidPage(
+  golemcrypto:::mod_returns_calendar_ui(id = "returns_calendar")
+)
 #> <div class="container-fluid">
 #>   <div class="d-flex align-items-center gap-3">
 #>     <span class="help-block">Coin selected in the Timeseries tab</span>

@@ -47,7 +47,7 @@ shiny::fluidPage(golemcrypto:::mod_compare_ui(
 ))
 #> <div class="container-fluid">
 #>   <div class="d-flex flex-wrap align-items-end gap-3">
-#>     <div class="form-group shiny-input-container">
+#>     <div class="form-group shiny-input-container sw-picker-input">
 #>       <label class="control-label" id="compare-coins-label" for="compare-coins">Coins</label>
 #>       <select data-live-search="true" data-max-options="10" data-style="border bg-body text-body" data-state-input="true" id="compare-coins" class="selectpicker form-control" autocomplete="off" multiple="multiple"><option value="Bitcoin (BTC)" selected>Bitcoin (BTC)</option>
 #> <option value="Ethereum (ETH)" selected>Ethereum (ETH)</option>
@@ -55,7 +55,7 @@ shiny::fluidPage(golemcrypto:::mod_compare_ui(
 #>     </div>
 #>     <div id="compare-start" class="shiny-date-input form-group shiny-input-container">
 #>       <label class="control-label" id="compare-start-label" for="compare-start">Start date</label>
-#>       <input type="text" class="form-control" aria-labelledby="compare-start-label" title="Date format: yyyy-mm-dd" data-date-language="en" data-date-week-start="0" data-date-format="yyyy-mm-dd" data-date-start-view="month" data-max-date="2026-12-19" data-initial-date="2025-12-20" data-date-autoclose="true" data-date-days-of-week-disabled="null"/>
+#>       <input type="text" class="form-control" aria-labelledby="compare-start-label" title="Date format: yyyy-mm-dd" data-date-language="en" data-date-week-start="0" data-date-format="yyyy-mm-dd" data-date-start-view="month" data-max-date="2026-12-26" data-initial-date="2025-12-27" data-date-autoclose="true" data-date-days-of-week-disabled="null"/>
 #>     </div>
 #>     <div class="form-group shiny-input-container" style="width:14rem;">
 #>       <label class="control-label" id="compare-base-label" for="compare-base">Relative to</label>

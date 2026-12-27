@@ -81,6 +81,15 @@
 </li>
 </ul></li>
 </ul></div>
+<div class="section level3">
+<h3 id="bug-fixes-and-smaller-changes-development-version">Bug fixes and smaller changes<a class="anchor" aria-label="anchor" href="#bug-fixes-and-smaller-changes-development-version"></a></h3>
+<ul><li>On phones, the Linear and Log buttons no longer cover the title of <code><a href="../reference/plot_compare.html">plot_compare()</a></code> or the range buttons of <code><a href="../reference/plot_timeseries.html">plot_timeseries()</a></code>: they have a row of their own. The range buttons have short labels, <code>1y</code>, <code>YTD</code>, <code>6m</code>, <code>3m</code>, <code>1m</code>, <code>7d</code> and <code>all</code>, so that they fit the screen. The legend of <code><a href="../reference/plot_compare.html">plot_compare()</a></code> no longer runs over the title of the date axis, which is gone.</li>
+<li>
+<code><a href="../reference/plot_timeseries.html">plot_timeseries()</a></code>, <code><a href="../reference/plot_drawdowns.html">plot_drawdowns()</a></code> and <code><a href="../reference/plot_volatility.html">plot_volatility()</a></code> no longer carry a second copy of their data, so a page with the whole history of Bitcoin is about five times smaller.</li>
+<li>The hover text of <code><a href="../reference/plot_timeseries.html">plot_timeseries()</a></code>, <code><a href="../reference/plot_compare.html">plot_compare()</a></code>, <code><a href="../reference/plot_drawdowns.html">plot_drawdowns()</a></code> and <code><a href="../reference/plot_volatility.html">plot_volatility()</a></code> shows the day, not only the month, with the whole history in view. The averages and bands of cheap coins have enough digits, instead of 0.00.</li>
+<li>
+<code><a href="../reference/plot_forecast.html">plot_forecast()</a></code> has its legend under the chart, where it leaves the chart the whole width of a phone.</li>
+</ul></div>
 </div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.0" id="golemcrypto-010">golemcrypto 0.1.0<a class="anchor" aria-label="anchor" href="#golemcrypto-010"></a></h2>

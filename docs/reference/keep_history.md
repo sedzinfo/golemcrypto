@@ -45,7 +45,11 @@ history <- data.frame(
   timestamp = as.Date("2024-01-01") + 0:2,
   close = c(10, 11, 12)
 )
-golemcrypto:::keep_history(key = "history_1", history = history, from = as.Date("2024-01-01"))
+golemcrypto:::keep_history(
+  key = "history_1",
+  history = history,
+  from = as.Date("2024-01-01")
+)
 #> $history
 #>   name_symbol  timestamp close
 #> 1   Alpha (A) 2024-01-01    10
@@ -56,7 +60,7 @@ golemcrypto:::keep_history(key = "history_1", history = history, from = as.Date(
 #> [1] "2024-01-01"
 #> 
 #> $time
-#> [1] "2026-12-20 21:10:12 EET"
+#> [1] "2026-12-27 15:57:16 EET"
 #> 
 options(old)
 ```

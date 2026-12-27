@@ -29,7 +29,9 @@ history <- data.frame(
   timestamp = as.Date("2023-01-01") + 0:1095,
   close = 100 * exp(cumsum(stats::rnorm(1096, sd = 0.03)))
 )
-head(golemcrypto:::compute_drawdown_falls(analysis = compute_drawdown_analysis(history = history)))
+head(golemcrypto:::compute_drawdown_falls(
+  analysis = compute_drawdown_analysis(history = history)
+))
 #>   rank  peak_date peak_price trough_date trough_price  fall_pct days_to_trough recovery_date days_to_recover days_total ongoing
 #> 1    1 2023-12-22   182.5464  2025-10-15     55.40858 -69.64686            663          <NA>              NA        740    TRUE
 #> 2    2 2023-04-23   155.4188  2023-06-08     96.69682 -37.78306             46    2023-11-03             148        194   FALSE

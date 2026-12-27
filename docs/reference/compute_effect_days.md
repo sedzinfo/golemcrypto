@@ -40,7 +40,10 @@ Coins trade every day, so the days are those of the calendar:
 
 ``` r
 days <- as.Date("2024-12-25") + 0:10
-data.frame(days, group = golemcrypto:::compute_effect_days(date = days, period = "santa"))
+data.frame(
+  days,
+  group = golemcrypto:::compute_effect_days(date = days, period = "santa")
+)
 #>          days       group
 #> 1  2024-12-25  Other days
 #> 2  2024-12-26  Other days

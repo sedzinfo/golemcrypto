@@ -18,9 +18,10 @@
 
 ## Bug fixes and smaller changes
 
-* On phones, the Linear and Log buttons no longer cover the title of `plot_compare()` or the range buttons of `plot_timeseries()`: they have a row of their own. The range buttons have short labels, `1y`, `YTD`, `6m`, `3m`, `1m`, `7d` and `all`, so that they fit the screen.
+* On phones, the Linear and Log buttons no longer cover the title of `plot_compare()` or the range buttons of `plot_timeseries()`: they have a row of their own. The range buttons have short labels, `1y`, `YTD`, `6m`, `3m`, `1m`, `7d` and `all`, so that they fit the screen. The legend of `plot_compare()` no longer runs over the title of the date axis, which is gone.
 * `plot_timeseries()`, `plot_drawdowns()` and `plot_volatility()` no longer carry a second copy of their data, so a page with the whole history of Bitcoin is about five times smaller.
-* The hover text of the close, the moving averages and the Bollinger bands shows the prices of cheap coins with enough digits, instead of 0.00 for the averages.
+* The hover text of `plot_timeseries()`, `plot_compare()`, `plot_drawdowns()` and `plot_volatility()` shows the day, not only the month, with the whole history in view. The averages and bands of cheap coins have enough digits, instead of 0.00.
+* `plot_forecast()` has its legend under the chart, where it leaves the chart the whole width of a phone.
 
 # golemcrypto 0.1.0
 

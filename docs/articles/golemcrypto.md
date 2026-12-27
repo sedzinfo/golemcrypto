@@ -53,12 +53,12 @@ year ago by default. CoinMarketCap’s data starts on 29 April 2013:
 btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
 tail(btc[, c("timestamp", "open", "high", "low", "close", "volume")])
 #>       timestamp     open     high      low    close      volume
-#> 4978 2026-12-14 47585.77 47986.39 45074.22 45696.64 23520812036
-#> 4979 2026-12-15 45696.64 46050.72 43646.75 44234.40 35786480502
-#> 4980 2026-12-16 44234.40 45168.18 42477.92 43988.54 30463607148
-#> 4981 2026-12-17 43988.54 46440.79 43819.28 44772.53 28522569278
-#> 4982 2026-12-18 44772.53 46154.25 43817.82 45702.83 25807616962
-#> 4983 2026-12-19 45702.83 47420.43 45678.36 47046.84 18411575860
+#> 4985 2026-12-21 46406.33 46439.32 44472.09 44984.32 21353943071
+#> 4986 2026-12-22 44984.32 49483.33 44620.38 47983.52 30651602016
+#> 4987 2026-12-23 47983.52 48069.12 46096.20 46998.79 22898838403
+#> 4988 2026-12-24 46998.79 49911.22 46879.44 49187.50 33588266492
+#> 4989 2026-12-25 49187.50 50651.16 49085.50 49856.13 26154965306
+#> 4990 2026-12-26 49856.13 50077.01 48647.76 49297.64 15459813232
 ```
 
 Each coin’s prices are kept on disk between R sessions. Later calls
@@ -76,9 +76,10 @@ how far the price is below its all-time high so far.
 plot_timeseries(history = btc)
 ```
 
-Zoom with the range buttons (1 year, 6 months, 7 days, …) or the slider
-under the chart. The Linear and Log buttons switch the axis of the
-prices, and a click on a legend entry hides or shows that line.
+Zoom with the range buttons (`1y` for a year, `YTD` for the year to
+date, `6m` for 6 months, `7d` for 7 days, …) or the slider under the
+chart. The Linear and Log buttons switch the axis of the prices, and a
+click on a legend entry hides or shows that line.
 
 The averages and the drawdown are calculated over the history you pass.
 Pass all of it and zoom on the chart, rather than downloading a shorter
@@ -131,9 +132,9 @@ indicators <- data.frame(
 )
 tail(indicators, 3)
 #>            date    close   middle    upper    lower      rsi
-#> 4981 2026-12-17 44772.53 49883.04 61706.42 38059.65 30.10503
-#> 4982 2026-12-18 45702.83 49202.11 60320.38 38083.83 33.35821
-#> 4983 2026-12-19 47046.84 48556.47 58543.14 38569.81 37.85822
+#> 4988 2026-12-24 49187.50 46527.28 49980.92 43073.63 47.40758
+#> 4989 2026-12-25 49856.13 46869.16 50217.87 43520.46 49.14754
+#> 4990 2026-12-26 49297.64 47013.60 50516.11 43511.09 47.72720
 ```
 
 ## Compare coins
@@ -151,12 +152,12 @@ history <- get_history(labels = c("Bitcoin (BTC)", "Ethereum (ETH)", "Solana (SO
 prices <- compute_normalized_prices(history = history)
 tail(prices[, c("name_symbol", "timestamp", "close", "index")])
 #>       name_symbol  timestamp    close    index
-#> 1090 Solana (SOL) 2026-12-14 55.79365 44.34788
-#> 1091 Solana (SOL) 2026-12-15 54.86845 43.61249
-#> 1092 Solana (SOL) 2026-12-16 54.15407 43.04466
-#> 1093 Solana (SOL) 2026-12-17 55.98769 44.50212
-#> 1094 Solana (SOL) 2026-12-18 57.69362 45.85809
-#> 1095 Solana (SOL) 2026-12-19 60.28198 47.91546
+#> 1090 Solana (SOL) 2026-12-21 58.00669 46.53650
+#> 1091 Solana (SOL) 2026-12-22 60.40729 48.46241
+#> 1092 Solana (SOL) 2026-12-23 59.14508 47.44979
+#> 1093 Solana (SOL) 2026-12-24 61.25763 49.14461
+#> 1094 Solana (SOL) 2026-12-25 61.36127 49.22776
+#> 1095 Solana (SOL) 2026-12-26 59.92849 48.07829
 plot_compare(prices = prices)
 ```
 
@@ -196,7 +197,7 @@ tail(returns, 3)
 #>         Jan    Feb   Mar    Apr   May    Jun  Jul   Aug  Sep   Oct    Nov    Dec
 #> 2024   0.75  43.72 16.56 -15.00 11.30  -7.13 3.10 -8.74 7.39 10.87  37.36  -3.13
 #> 2025   9.61 -17.61 -2.16  14.12 11.07   2.39 8.05 -6.50 5.38 -3.95 -17.49  -3.19
-#> 2026 -10.16 -14.79  1.85  11.83 -3.57 -20.41 7.27 25.05 6.37 -7.32 -23.12 -20.98
+#> 2026 -10.16 -14.79  1.85  11.83 -3.57 -20.41 7.27 25.05 6.37 -7.32 -23.12 -17.20
 plot_returns_calendar(calendar = returns, label = "Bitcoin (BTC)")
 ```
 
