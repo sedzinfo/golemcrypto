@@ -117,7 +117,7 @@ test_that("compute_garch_forecast() widens its ranges and falls back to the long
   ranges <- as.matrix(ahead[c("low", "low_50", "median", "high_50", "high")])
   expect_true(all(t(apply(ranges, 1, diff)) > 0))
   expect_true(all(diff(ahead$high - ahead$low) > 0))
-  # after a large day the volatility is above the long run, and falls towards it
+  # after a large day the volatility is above the long run, and falls toward it
   long_run <- sqrt(0.4 / 0.05)
   expect_true(all(diff(ahead$sigma) < 0) && all(ahead$sigma > long_run))
   # the first day is exact

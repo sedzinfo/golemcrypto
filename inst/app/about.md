@@ -99,7 +99,7 @@ A log axis helps when:
 
 - **the moves are large**: over long periods, or for coins that rose tenfold next to coins that rose by half. On a linear axis the largest line squeezes the others into a flat band at the bottom.
 - **percentages matter more than points**: a 50% fall is equally tall at any level, so crashes that started from different heights can be compared.
-- **you judge the trend**: a steady growth rate is a straight line, and its slope is the rate. A line that curves upwards grows faster and faster; one that bends down is slowing.
+- **you judge the trend**: a steady growth rate is a straight line, and its slope is the rate. A line that curves upward grows faster and faster; one that bends down is slowing.
 - **you compare coins**: the vertical gap between two lines is the ratio of their indexes, so lines that run parallel performed the same over that stretch, however far apart they are.
 
 A log axis cannot show 0 or negative values, which the index never reaches, as prices stay above zero. A linear axis is the better choice for short periods and small moves, within about ±20% of 100, where the two look almost the same, and when you want the gain in points: on the Compare chart, points are dollars of the 100 put in.
@@ -227,14 +227,14 @@ volume ratio(t) = volume(t) / median(volume(t−30), …, volume(t−1))
 
 The history measures say how large a move is; the standard deviations and the model say how large it is given the volatility of the time, as a 5% day is a shock in a calm market and routine in a rough one. The probabilities hold if the model holds: in crashes the tails are often fatter still, so *1 in N days* tends to overstate how rare a move is.
 
-**The next days.** The third card looks ahead with the same model, its variance brought up to the last day. The variance of the next day follows from the last day, and later days fall back towards the model's long-run level at the rate α + β a day:
+**The next days.** The third card looks ahead with the same model, its variance brought up to the last day. The variance of the next day follows from the last day, and later days fall back toward the model's long-run level at the rate α + β a day:
 
 ```
 σ²(T+1) = ω + α × e(T)² + β × σ²(T)
 σ²(T+h) = σ²∞ + (α + β)^(h−1) × (σ²(T+1) − σ²∞)        σ²∞ = ω / (1 − α − β)
 ```
 
-The half-life, log(0.5) / log(α + β), is the number of days the volatility takes to get half-way back to that level. The card compares the next day's volatility with it rather than with the 30-day volatility of the first card: with fat tails, the model's standard deviation counts the rare extreme days, which a calm month may not have had, so it runs higher than the volatility measured over 30 days.
+The half-life, log(0.5) / log(α + β), is the number of days the volatility takes to get halfway back to that level. The card compares the next day's volatility with it rather than with the 30-day volatility of the first card: with fat tails, the model's standard deviation counts the rare extreme days, which a calm month may not have had, so it runs higher than the volatility measured over 30 days.
 
 The range of the next day comes straight from the model's Student-t distribution. The ranges of the next 7 days come from 50,000 simulated paths of the model, in which a large day raises the volatility of the days after it; the paths start from a fixed seed, so the numbers do not change when the chart is drawn again. A 95% range leaves 2.5% of the outcomes below it and 2.5% above.
 

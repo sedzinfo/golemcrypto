@@ -50,7 +50,7 @@ row per day ahead: its \code{date}, \code{sigma} (the daily standard deviation t
 expects, in percent) and the closes \code{low}, \code{low_50}, \code{median}, \code{high_50} and \code{high}
 of the ranges (see \code{\link[=compute_garch_forecast]{compute_garch_forecast()}}); \code{sigma} and \code{sigma_long_run}, the daily
 standard deviation expected for the next day and in the long run; \code{half_life}, the
-days for the volatility to get half-way back to the long run; \code{var} and \code{es}, the
+days for the volatility to get halfway back to the long run; \code{var} and \code{es}, the
 value at risk and expected shortfall of the next day; and \code{backtest}, the \code{days},
 \code{exceedances} and \code{p_value} of the Kupiec test;
 \item \code{history_risk}: \code{var} and \code{es} of the daily returns of the last \code{days} (365) days, in

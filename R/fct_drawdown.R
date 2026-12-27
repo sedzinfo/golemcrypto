@@ -363,7 +363,7 @@ drawdown_history_text <- function(analysis) {
   }
   deepest <- episodes[1, ]
   end <- if (deepest$ongoing) {
-    "it has not got back to the high yet"
+    "it has not gotten back to the high yet"
   } else {
     sprintf("the price was back at the high on %s, %s after the peak", long_date(date = deepest$recovery_date), days_text(days = deepest$days_total))
   }
