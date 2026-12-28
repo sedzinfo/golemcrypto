@@ -33,10 +33,9 @@
   click on one of them moves both down, on a phone onto the range buttons, on a laptop into the
   chart. golemstockindices has the legend under the chart and a fixed top margin, and there they
   stay in place.
-- **plotly's toolbar in the articles**: phones always show it, as a half-black box over the first
-  lines of the legend. In golemstockindices, `plot_timeseries()` and `plot_compare()` keep a row
-  free for it, and the background of `plot_theme()` is a transparent white, not a transparent
-  black, from which plotly takes the color of the box.
+- **plotly's toolbar in the articles**: phones always show it, as a half-black box above the
+  chart. In golemstockindices, the background of `plot_theme()` is a transparent white, not a
+  transparent black, from which plotly takes the color of the box.
 - **inst/app/about.md:55** still calls the button *7d* by its old name, *7 days*.
 - **Screenshots of the README** (man/figures/crypto1.png, crypto9.png and crypto3.png): they show
   the old places of the buttons and the long range labels. Take them again.
