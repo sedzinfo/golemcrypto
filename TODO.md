@@ -2,6 +2,9 @@
 
 ## Help pages
 
+- **Rebuild** the site (`docs/`), `golemcrypto.pdf` and the tarball with `generate_package.R`, and
+  `manifest.json` with `r_manifest_update_all`: they still show the garch functions,
+  `compute_kupiec_test()` and `compute_volume_ratio()` as internal.
 - **Names without a verb, for you to decide**: they were not on the rename sheet of 2026-12-17.
   A rename also changes the tests, `_pkgdown.yml`, the vignettes and the copies in
   golemstockindices and golemmarkets.

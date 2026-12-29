@@ -47,6 +47,12 @@ reference:
       - drawdown_text
       - compute_volatility_analysis
       - volatility_text
+      - compute_garch_fit
+      - compute_garch_variance
+      - compute_garch_forecast
+      - compute_garch_risk
+      - compute_kupiec_test
+      - compute_volume_ratio
       - compute_seasonal_returns
       - compute_seasonality_analysis
       - seasonality_text

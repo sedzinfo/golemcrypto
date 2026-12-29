@@ -27,9 +27,8 @@ volume on two thirds of the days before it:
 where \eqn{d} is \code{days}.
 }
 \examples{
-golemcrypto:::compute_volume_ratio(
+compute_volume_ratio(
   volume = c(rep(100, 30), 300, 50),
   days = 30
 )
 }
-\keyword{internal}

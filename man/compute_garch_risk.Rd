@@ -31,6 +31,5 @@ where \eqn{\ell} is \code{level} and \eqn{f} the density of the scaled Student-t
 distribution.
 }
 \examples{
-golemcrypto:::compute_garch_risk(mu = 0, sigma = 2.5, nu = 4, level = 0.95)
+compute_garch_risk(mu = 0, sigma = 2.5, nu = 4, level = 0.95)
 }
-\keyword{internal}

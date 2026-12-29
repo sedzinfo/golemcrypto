@@ -82,9 +82,9 @@ compute_lagged_values <- function(x, days) {
 #' @param omega,alpha,beta parameters of the model
 #' @param start variance of the first day
 #' @return numeric vector of variances, as long as `e`
-#' @keywords internal
+#' @export
 #' @examples
-#' golemcrypto:::compute_garch_variance(
+#' compute_garch_variance(
 #'   e = c(1, -2, 0.5, 3), omega = 0.1, alpha = 0.1, beta = 0.8,
 #'   start = 2
 #' )
@@ -138,10 +138,10 @@ compute_tail_probability <- function(z, nu) {
 #' @param r numeric vector of daily returns, in percent
 #' @return list with `mu`, `omega`, `alpha`, `beta`, `nu` and `start`, the variance of the
 #'   first day, or `NULL` when the fit fails
-#' @keywords internal
+#' @export
 #' @examples
 #' set.seed(1)
-#' golemcrypto:::compute_garch_fit(
+#' compute_garch_fit(
 #'   r = rnorm(1000, sd = 3)
 #' )[c("alpha", "beta", "nu")]
 compute_garch_fit <- function(r) {
@@ -280,10 +280,10 @@ with_seed <- function(seed, code) {
 #'   deviation the model expects, in percent) and the quantiles of the log return from the
 #'   last close, in percent: `low` and `high` for the range of probability `level`, `low_50`
 #'   and `high_50` for the middle half, and `median`
-#' @keywords internal
+#' @export
 #' @examples
 #' garch <- list(mu = 0.05, omega = 0.4, alpha = 0.1, beta = 0.85, nu = 4)
-#' golemcrypto:::compute_garch_forecast(
+#' compute_garch_forecast(
 #'   garch = garch, e_last = -5, variance_last = 6, days = 7,
 #'   level = 0.95
 #' )
@@ -331,9 +331,9 @@ compute_garch_forecast <- function(garch, e_last, variance_last, days, level, pa
 #' @param nu degrees of freedom, above 2
 #' @param level probability, such as 0.95 for the worst 5% of days
 #' @return list with `var` and `es`, in percent
-#' @keywords internal
+#' @export
 #' @examples
-#' golemcrypto:::compute_garch_risk(mu = 0, sigma = 2.5, nu = 4, level = 0.95)
+#' compute_garch_risk(mu = 0, sigma = 2.5, nu = 4, level = 0.95)
 compute_garch_risk <- function(mu, sigma, nu, level) {
   tail <- 1 - level
   scale <- sqrt((nu - 2) / nu)
@@ -361,9 +361,9 @@ compute_garch_risk <- function(mu, sigma, nu, level) {
 #' @param days number of days tested
 #' @param p share of days it should be exceeded on, such as 0.05
 #' @return p-value of the test
-#' @keywords internal
+#' @export
 #' @examples
-#' golemcrypto:::compute_kupiec_test(
+#' compute_kupiec_test(
 #'   exceedances = c(18, 40),
 #'   days = 365,
 #'   p = 0.05
@@ -391,9 +391,9 @@ compute_kupiec_test <- function(exceedances, days, p) {
 #' @param volume numeric vector of daily volumes, sorted by date
 #' @param days number of days before each day to compare with
 #' @return numeric vector as long as `volume`, `NA` where there is no ratio
-#' @keywords internal
+#' @export
 #' @examples
-#' golemcrypto:::compute_volume_ratio(
+#' compute_volume_ratio(
 #'   volume = c(rep(100, 30), 300, 50),
 #'   days = 30
 #' )
