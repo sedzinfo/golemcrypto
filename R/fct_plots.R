@@ -57,6 +57,8 @@ average_colors <- c("#3b82f6", "#a855f7", "#14b8a6", "#eab308")
 #' @param bollinger `TRUE` to add the 20-day Bollinger bands to the prices (see [compute_bollinger_bands()])
 #' @param show_rsi `TRUE` to add a chart of the 14-day relative strength index under the prices (see [compute_rsi()]), with dashed lines at 30 and 70
 #' @return plotly object
+#' @importFrom plotly plot_ly add_lines layout subplot config
+#' @importFrom htmlwidgets onRender
 #' @export
 #' @examples
 #' set.seed(1)
@@ -139,17 +141,13 @@ plot_timeseries <- function(history, mode = "light", averages = c(50, 200), show
   }
   price <- price %>%
     plotly::layout(
-      # on the left, as the legend is centered above the chart
-      title = list(text = unique(history$name), x = 0.01, xanchor = "left"),
-      # high enough for the two rows of buttons under it; fit_y_axes.js sets the exact height
-      legend = list(orientation = "h", x = 0.5, xanchor = "center", y = 1.18, yanchor = "bottom"),
       # the prices and the day in full on hover: with years in view plotly shows only the month
       yaxis = list(title = "USD", hoverformat = ",.6~g"),
       xaxis = list(
         title = "Date",
         hoverformat = "%Y-%m-%d",
         rangeslider = list(type = "date", visible = TRUE),
-        rangeselector = c(generate_button_colors(mode = mode), list(buttons = range_buttons, y = 1, yanchor = "bottom"))
+        rangeselector = c(generate_button_colors(mode = mode), list(buttons = range_buttons, y = 1.01, yanchor = "bottom"))
       )
     )
   volume <- plotly::plot_ly(
@@ -208,24 +206,37 @@ plot_timeseries <- function(history, mode = "light", averages = c(50, 200), show
     })
   }
   result <- chart %>%
-    plotly::layout(updatemenus = list(list(
-      type = "buttons",
-      direction = "right",
-      # in a row of their own above the range buttons, which take the width of a phone
-      x = 1,
-      xanchor = "right",
-      y = 1,
-      yanchor = "bottom",
-      pad = list(b = 24),
-      font = list(size = 11),
-      # the colors of the range buttons; the text takes the mode's from plot_theme(). plotly
-      # paints the active button its own light color, which styles.css darkens in dark mode
-      bgcolor = generate_button_colors(mode = mode)$bgcolor,
-      buttons = list(
-        list(label = "Linear", method = "relayout", args = list("yaxis.type", "linear")),
-        list(label = "Log", method = "relayout", args = list("yaxis.type", "log"))
-      )
-    ))) %>%
+    plotly::layout(
+      # three rows above the chart, at distances in pixels, so that they fit a phone and stay apart
+      # at any height of the chart: plotly's toolbar, which a phone always shows, the title with the
+      # Linear and Log buttons at its right, and the range buttons
+      title = list(
+        text = unique(history$name), x = 0.01, xanchor = "left",
+        y = 1, yanchor = "top", yref = "container", pad = list(t = 45)
+      ),
+      # the legend makes its own room under the slider
+      margin = list(t = 94, b = 0),
+      legend = list(orientation = "h", x = 0.5, xanchor = "center", y = 0, yanchor = "bottom", yref = "container"),
+      updatemenus = list(list(
+        type = "buttons",
+        direction = "right",
+        # above the range buttons, which take the width of a phone
+        x = 1,
+        xanchor = "right",
+        y = 1,
+        yanchor = "bottom",
+        pad = list(b = 28),
+        # the colors of the range buttons; the text takes the mode's from plot_theme(). plotly
+        # paints the active button its own light color, which apps.css darkens in dark mode
+        bgcolor = generate_button_colors(mode = mode)$bgcolor,
+        buttons = list(
+          list(label = "Linear", method = "relayout", args = list("yaxis.type", "linear")),
+          list(label = "Log", method = "relayout", args = list("yaxis.type", "log"))
+        )
+      ))
+    ) %>%
+    # without the tools that select points, which do nothing here, the toolbar fits the narrowest phones
+    plotly::config(modeBarButtonsToRemove = c("select2d", "lasso2d")) %>%
     plot_theme(mode = mode) %>%
     compact_traces() %>%
     htmlwidgets::onRender(paste(readLines(app_sys("js/fit_y_axes.js"), warn = FALSE), collapse = "\n"))
@@ -240,6 +251,7 @@ plot_timeseries <- function(history, mode = "light", averages = c(50, 200), show
 #' @param base `NULL` for the normalized prices, or the `name_symbol` of the coin that `prices`, from [compute_relative_prices()], are relative to, for the title and a dashed line at 100, where a coin did as well as the base
 #' @inheritParams plot_timeseries
 #' @return plotly object
+#' @importFrom plotly plot_ly layout
 #' @export
 #' @examples
 #' set.seed(1)
@@ -263,13 +275,12 @@ plot_timeseries <- function(history, mode = "light", averages = c(50, 200), show
 #'   base = "Bitcoin (BTC)"
 #' )
 plot_compare <- function(prices, mode = "light", base = NULL) {
-  title <- if (is.null(base)) {
-    paste0("Normalized close (", min(prices$timestamp), " = 100)")
+  start_date <- min(prices$timestamp)
+  if (is.null(base)) {
+    title <- paste0("Normalized close (", start_date, " = 100)")
   } else {
-    paste0(
-      "Relative to ", base, " (", min(prices$timestamp), " = 100)",
-      "<br><sup>Above 100: better than the base since then</sup>"
-    )
+    # the start is in a small line under the title: a longer title would run off a phone
+    title <- paste0("Relative to ", base, "<br><sup>Above 100: better than the base since ", start_date, "</sup>")
   }
   chart <- plotly::plot_ly(prices,
     x = ~timestamp,
@@ -280,25 +291,29 @@ plot_compare <- function(prices, mode = "light", base = NULL) {
     hovertemplate = "%{x}<br>%{y:.2f}"
   ) %>%
     plotly::layout(
-      # small enough for the width of a phone, at the top of the chart
-      title = list(text = title, font = list(size = 14), y = 1, yref = "container", yanchor = "top", pad = list(t = if (is.null(base)) 12 else 24)),
-      margin = list(t = 85),
-      legend = list(orientation = "h", x = 0.5, xanchor = "center"),
-      # no axis title: the legend would run over it on a phone. The day in full on hover: with
-      # years in view plotly shows only the month
-      xaxis = list(title = "", hoverformat = "%Y-%m-%d"),
+      # three rows above the chart, at distances in pixels, so that they fit a phone and stay apart
+      # at any height of the chart: plotly's toolbar, which a phone always shows, the title, with a
+      # second line when there is a base, and the buttons
+      title = list(
+        text = title, x = 0.01, xanchor = "left",
+        # plotly draws a title of several lines 12 pixels higher
+        y = 1, yanchor = "top", yref = "container", pad = list(t = if (is.null(base)) 32 else 44)
+      ),
+      margin = list(t = if (is.null(base)) 90 else 110),
+      legend = list(orientation = "h", x = 0.5, xanchor = "center", y = 0, yanchor = "bottom", yref = "container"),
+      # the day in full on hover: with years in view plotly shows only the month
+      xaxis = list(title = "Date", hoverformat = "%Y-%m-%d"),
       yaxis = list(title = if (is.null(base)) "Index" else paste("Relative to", base)),
       updatemenus = list(list(
         type = "buttons",
         direction = "right",
-        # in a row of their own under the title
         x = 0,
         xanchor = "left",
         y = 1,
         yanchor = "bottom",
-        pad = list(b = 4),
+        pad = list(b = 6),
         # the colors of the range buttons of Timeseries; the text takes the mode's from
-        # plot_theme(). plotly paints the active button its own light color, which styles.css
+        # plot_theme(). plotly paints the active button its own light color, which apps.css
         # darkens in dark mode
         bgcolor = generate_button_colors(mode = mode)$bgcolor,
         buttons = list(
@@ -314,7 +329,9 @@ plot_compare <- function(prices, mode = "light", base = NULL) {
       line = list(width = 1, dash = "dash", color = generate_text_color(mode = mode))
     ))
   }
-  result <- plot_theme(p = chart, mode = mode)
+  result <- chart %>%
+    plot_theme(mode = mode) %>%
+    compact_traces()
   return(result)
 }
 ##########################################################################################
@@ -494,6 +511,9 @@ plot_returns_calendar <- function(calendar, label = NULL, mode = "light") {
 #' @param context_days closes before the forecast in the lower panel
 #' @inheritParams plot_timeseries
 #' @return plotly object
+#' @importFrom plotly plot_ly add_lines layout subplot
+#' @importFrom stats quantile
+#' @importFrom utils tail
 #' @export
 #' @examples
 #' set.seed(1)
@@ -518,7 +538,7 @@ plot_volatility <- function(analysis, mode = "light", days = 90, context_days = 
   }
   upper <- plotly::plot_ly(
     x = volatility$date,
-    y = volatility$volatility_month,
+    y = round(volatility$volatility_month, 2),
     type = "scatter",
     mode = "lines",
     line = list(width = 1, color = "#ff7f0e"),
@@ -662,6 +682,7 @@ plot_forecast <- function(analysis, mode = "light", context_days = 30) {
 #' @param analysis the result of [compute_drawdown_analysis()]
 #' @inheritParams plot_timeseries
 #' @return plotly object
+#' @importFrom plotly plot_ly add_lines add_trace layout subplot
 #' @export
 #' @examples
 #' set.seed(1)
@@ -696,7 +717,7 @@ plot_drawdowns <- function(analysis, mode = "light") {
     plotly::layout(yaxis = list(title = "USD, log scale", type = "log"))
   under <- plotly::plot_ly(
     x = series$date,
-    y = series$drawdown_pct,
+    y = round(series$drawdown_pct, 2),
     type = "scatter",
     mode = "lines",
     fill = "tozeroy",

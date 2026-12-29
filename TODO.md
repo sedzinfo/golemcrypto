@@ -27,18 +27,28 @@
   golemstockindices, makes the page a link to the home page and keeps it out of the sitemap and
   the search; delete `docs/TODO.md` once.
 
-## After the chart changes of 2026-12-27
+## Charts
 
-- **Linear and Log of `plot_timeseries()`** (seen in docs/articles/golemcrypto.html): the first
-  click on one of them moves both down, on a phone onto the range buttons, on a laptop into the
-  chart. golemstockindices has the legend under the chart and a fixed top margin, and there they
-  stay in place.
-- **plotly's toolbar in the articles**: phones always show it, as a half-black box above the
-  chart. In golemstockindices, the background of `plot_theme()` is a transparent white, not a
-  transparent black, from which plotly takes the color of the box.
-- **inst/app/about.md:55** still calls the button *7d* by its old name, *7 days*.
-- **Screenshots of the README** (man/figures/crypto1.png, crypto9.png and crypto3.png): they show
-  the old places of the buttons and the long range labels. Take them again.
-- **golemmarkets**: its copies of `range_buttons`, `plot_timeseries()`, `plot_compare()`,
-  `plot_drawdowns()`, `plot_volatility()` and `plot_forecast()` now differ from the ones here, and
-  `dev/equivalence.R` reports it. Its TODO.md lists the changes to make there.
+A change to a chart also goes into its copies in golemstockindices and golemmarkets.
+
+- **Titles under plotly's toolbar, in the app**: phones and tablets always show the toolbar, and it
+  covers the titles of `plot_returns_calendar()`, `plot_seasonality()`, `plot_volatility()` and
+  `plot_drawdowns()`; only `plot_timeseries()` and `plot_compare()` keep a row free for it. Every
+  pkgdown site moves it above the chart on touch screens (`sedzinfo.github.io/pkgdown/sites.css`).
+  One rule for every app in `sedzinfo.github.io/shiny/apps.css`? golemstockindices' TODO.md asks
+  the same.
+- **Icons of plotly's toolbar in the articles**: pkgdown's rule `.icon {float: right}`, made for its
+  own icons, catches these too: each group stands in reverse order, with no gaps. This line in
+  `sedzinfo.github.io/pkgdown/sites.css` puts them right on every site:
+  `.js-plotly-plot .modebar-btn .icon {float: none;}`
+- **Long names in `plot_timeseries()`**: on a phone of 360 px the name of a coin has 208 px beside
+  the Linear and Log buttons, and runs under them when it is longer: 1,258 of the 7,619 coins,
+  none of them in the top 100. Cut those names, or leave them?
+- **Volume axis of `plot_timeseries()` in the app, on phones**: its labels (300B, 200B, 100B, 0) run
+  into each other, as the panel is only 28 px high. `nticks = 3` leaves two of them, but on a
+  laptop too, where all four fit.
+- **`plot_compare()`** with 9 or 10 coins, which the app allows, warns "n too large, allowed
+  maximum for palette Set2 is 8". The colors are fine.
+- **pkgdown/assets/card.png**, the picture that links to the site show: it has the app of before
+  the Bollinger bands and the RSI (November 2026), with the old places of the buttons.
+  `dev/card.R` of rexplainerdashboard draws such a card.

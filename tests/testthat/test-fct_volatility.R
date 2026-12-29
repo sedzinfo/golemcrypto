@@ -235,6 +235,8 @@ test_that("plot_forecast() draws the last closes and the forecast from the last 
   dark <- plotly::plotly_build(plot_forecast(analysis, "dark", context_days = 60))$x
   expect_equal(dark$layout$font$color, "#dee2e6")
   expect_length(dark$data[[1]]$x, 60)
+  # the legend is under the chart, where it leaves the chart the whole width of a phone
+  expect_equal(built$layout$legend[c("orientation", "y", "yref")], list(orientation = "h", y = 0, yref = "container"))
 })
 
 test_that("plot_forecast() says why an analysis without a model has no forecast", {

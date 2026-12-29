@@ -33,16 +33,19 @@
 
 ### Bug fixes and smaller changes
 
-- On phones, the Linear and Log buttons no longer cover the title of
+- On phones, nothing covers the titles and buttons of
+  [`plot_timeseries()`](https://sedzinfo.github.io/golemcrypto/reference/plot_timeseries.md)
+  and
   [`plot_compare()`](https://sedzinfo.github.io/golemcrypto/reference/plot_compare.md)
-  or the range buttons of
-  [`plot_timeseries()`](https://sedzinfo.github.io/golemcrypto/reference/plot_timeseries.md):
-  they have a row of their own. The range buttons have short labels,
-  `1y`, `YTD`, `6m`, `3m`, `1m`, `7d` and `all`, so that they fit the
-  screen. The legend of
-  [`plot_compare()`](https://sedzinfo.github.io/golemcrypto/reference/plot_compare.md)
-  no longer runs over the title of the date axis, which is gone.
+  any more: plotly’s toolbar, which phones always show, the title and
+  the buttons have places of their own above the chart, and the legend
+  is under it. The Linear and Log buttons stay in place after a click.
+  The range buttons have short labels, `1y`, `YTD`, `6m`, `3m`, `1m`,
+  `7d` and `all`, so that they fit the screen.
+- plotly’s toolbar is on the color of the page in every chart, instead
+  of a half-black box.
 - [`plot_timeseries()`](https://sedzinfo.github.io/golemcrypto/reference/plot_timeseries.md),
+  [`plot_compare()`](https://sedzinfo.github.io/golemcrypto/reference/plot_compare.md),
   [`plot_drawdowns()`](https://sedzinfo.github.io/golemcrypto/reference/plot_drawdowns.md)
   and
   [`plot_volatility()`](https://sedzinfo.github.io/golemcrypto/reference/plot_volatility.md)

@@ -60,7 +60,7 @@ writeLines(strwrap(paste("-", text$month$points), width = 70, exdent = 2))
 #> - The largest day, 4 Dec (−14.03%), was 6.5 standard deviations of
 #>   the year before: rare, as days that large come about once every 4.2
 #>   years.
-#> - The return of the 30 days, −18.5%, is in the 11th percentile of all
+#> - The return of the 30 days, −17.8%, is in the 12th percentile of all
 #>   30-day periods: a weak month.
 ```
 
@@ -73,13 +73,13 @@ the forecast ranges of the next closes:
 ``` r
 analysis$forecast$days
 #>         date    sigma      low   low_50   median  high_50     high
-#> 1 2026-12-27 4.026232 45828.67 48462.34 49317.63 50188.02 53072.20
-#> 2 2026-12-28 4.045906 44483.86 48023.33 49335.75 50659.58 54792.30
-#> 3 2026-12-29 4.065403 43426.06 47689.79 49335.40 51050.92 56079.94
-#> 4 2026-12-30 4.084728 42623.71 47434.03 49374.75 51420.45 57303.63
-#> 5 2026-12-31 4.103882 41839.38 47201.01 49415.55 51704.99 58389.59
-#> 6 2027-01-01 4.122869 41137.86 46990.25 49442.31 51986.79 59290.69
-#> 7 2027-01-02 4.141691 40572.76 46807.52 49465.23 52225.85 60261.56
+#> 1 2026-12-28 3.852756 45909.30 48435.23 49256.77 50092.23 52848.32
+#> 2 2026-12-29 3.871708 44616.96 48009.01 49262.76 50557.26 54484.70
+#> 3 2026-12-30 3.890465 43567.11 47689.16 49282.51 50916.41 55692.12
+#> 4 2026-12-31 3.909030 42771.25 47460.16 49309.19 51256.55 56902.14
+#> 5 2027-01-01 3.927406 42016.97 47216.10 49343.52 51557.00 57955.64
+#> 6 2027-01-02 3.945596 41317.02 47001.48 49351.75 51809.80 58821.05
+#> 7 2027-01-03 3.963604 40690.95 46836.23 49383.32 52054.70 59735.55
 ```
 
 [`plot_volatility()`](https://sedzinfo.github.io/golemcrypto/reference/plot_volatility.md)
@@ -114,7 +114,7 @@ week <- compute_volatility_analysis(history = btc, month_days = 7, recent_days =
 volatility_text(analysis = week)$month$headline
 #> [1] "Volatility of the last 7 days: elevated"
 volatility_text(analysis = week)$recent$headline
-#> [1] "Last day, 26 Dec: −1.1%, a normal fall"
+#> [1] "Last day, 27 Dec: −0.1%, a normal fall"
 ```
 
 [`plot_volatility()`](https://sedzinfo.github.io/golemcrypto/reference/plot_volatility.md)
@@ -143,13 +143,13 @@ now <- drawdown_text(analysis = falls)$now
 now$headline
 #> [1] "Now: −60.5% from the all-time high, in its 4th deepest fall"
 writeLines(strwrap(paste("-", now$points), width = 70, exdent = 2))
-#> - The all-time high: $124,753 on 6 Oct 2025, 446 days ago. The lowest
+#> - The all-time high: $124,753 on 6 Oct 2025, 447 days ago. The lowest
 #>   close since: $43,018 on 5 Dec 2026, −65.5%.
-#> - Back to the high takes a rise of +153.1% from the last close of
-#>   $49,298.
+#> - Back to the high takes a rise of +153.4% from the last close of
+#>   $49,237.
 #> - Earlier falls as deep as −65.5% or deeper: 3. They got back to
 #>   their high 847 to 1,127 days (median 1,080) after the peak, and 469
-#>   to 721 days (median 716) after the trough. This fall has lasted 446
+#>   to 721 days (median 716) after the trough. This fall has lasted 447
 #>   days so far.
 ```
 
@@ -168,7 +168,7 @@ head(falls$episodes[, columns])
 #> 1 2013-12-04  2015-01-14 -84.52852    2017-01-04       1127   FALSE
 #> 2 2017-12-16  2018-12-15 -83.39901    2020-11-30       1080   FALSE
 #> 3 2021-11-08  2022-11-21 -76.63456    2024-03-04        847   FALSE
-#> 4 2025-10-06  2026-12-05 -65.51706          <NA>        446    TRUE
+#> 4 2025-10-06  2026-12-05 -65.51706          <NA>        447    TRUE
 #> 5 2021-04-13  2021-07-20 -53.06185    2021-10-19        189   FALSE
 #> 6 2013-04-29  2013-07-05 -52.65601    2013-10-15        169   FALSE
 ```

@@ -31,4 +31,18 @@ export(seasonality_table)
 export(seasonality_text)
 export(volatility_text)
 import(shiny)
-importFrom(plotly,"%>%")
+importFrom(htmlwidgets,onRender)
+importFrom(plotly,
+  "%>%",
+  add_lines,
+  add_trace,
+  config,
+  layout,
+  plot_ly,
+  subplot
+)
+importFrom(stats,
+  quantile,
+  setNames
+)
+importFrom(utils,tail)

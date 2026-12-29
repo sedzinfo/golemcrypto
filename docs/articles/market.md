@@ -45,7 +45,7 @@ use your API credits.
 library(golemcrypto)
 listings <- get_listings()
 listings$time
-#> [1] "2026-12-27 17:04:15 EET"
+#> [1] "2026-12-29 00:40:38 EET"
 head(listings$data$name_symbol, 10)
 #>  [1] "Bitcoin (BTC)"      "Ethereum (ETH)"     "Tether USDt (USDT)" "USDC (USDC)"        "BNB (BNB)"          "XRP (XRP)"          "Solana (SOL)"       "TRON (TRX)"         "Hyperliquid (HYPE)"
 #> [10] "Zcash (ZEC)"

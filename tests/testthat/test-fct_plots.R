@@ -58,9 +58,12 @@ test_that("plot_timeseries() refuses a history of several coins", {
 
 test_that("plot_theme() switches the text color with the mode", {
   point <- plotly::plot_ly(x = 1, y = 1, type = "scatter", mode = "markers")
-  font_color <- function(mode) plotly::plotly_build(plot_theme(point, mode))$x$layout$font$color
-  expect_equal(font_color("light"), "#212529")
-  expect_equal(font_color("dark"), "#dee2e6")
+  layout <- function(mode) plotly::plotly_build(plot_theme(point, mode))$x$layout
+  expect_equal(layout("light")$font$color, "#212529")
+  expect_equal(layout("dark")$font$color, "#dee2e6")
+  # transparent, over white or dark, after which plotly colors its toolbar
+  expect_equal(layout("light")$paper_bgcolor, "rgba(255,255,255,0)")
+  expect_equal(layout("dark")$paper_bgcolor, "rgba(30,30,30,0)")
 })
 
 test_that("the treemap shows n/a for a missing 24h change", {
@@ -133,7 +136,11 @@ test_that("plot_compare() shows the coins relative to a base, with a line at 100
   relative <- compute_relative_prices(compute_normalized_prices(history), "Beta (B)")
   built <- plotly::plotly_build(plot_compare(relative, base = "Beta (B)"))$x
   expect_length(built$data, 1)
-  expect_match(unname(unlist(built$layout$title))[1], "Relative to Beta (B)", fixed = TRUE)
+  # the date the comparison starts on is in a line of its own
+  expect_equal(
+    unname(unlist(built$layout$title))[1],
+    "Relative to Beta (B)<br><sup>Above 100: better than the base since 2024-02-29</sup>"
+  )
   expect_equal(built$layout$shapes[[1]]$y0, 100)
   expect_null(plotly::plotly_build(plot_compare(compute_normalized_prices(history)))$x$layout$shapes)
 })
@@ -143,6 +150,7 @@ test_that("the charts of a whole history carry their data and hover text once", 
   falls <- compute_drawdown_analysis(garch_history(300))
   chart <- plot_timeseries(alpha)
   expect_null(chart$x$attrs)
+  expect_null(plot_compare(compute_normalized_prices(history))$x$attrs)
   expect_null(plot_drawdowns(falls)$x$attrs)
   close <- Filter(function(trace) identical(trace$name, "close"), chart$x$data)[[1]]
   expect_length(close$hovertemplate, 1)
@@ -164,12 +172,26 @@ test_that("the hover text of the charts of a whole history names the day, also w
   expect_equal(plotly::plotly_build(charts[[1]])$x$layout$yaxis$hoverformat, ",.6~g")
 })
 
-test_that("the Linear and Log buttons have a row of their own", {
+test_that("the title, the buttons and the legend stay apart on a phone, at any height of the chart", {
   alpha <- history[history$name_symbol == "Alpha (A)", ]
+  relative <- compute_relative_prices(compute_normalized_prices(history), "Beta (B)")
   timeseries <- plotly::plotly_build(plot_timeseries(alpha))$x$layout
   compare <- plotly::plotly_build(plot_compare(compute_normalized_prices(history)))$x$layout
-  # above the range buttons, and under the title at the top of the chart
+  with_note <- plotly::plotly_build(plot_compare(relative, base = "Beta (B)"))$x$layout
+  for (layout in list(timeseries, compare, with_note)) {
+    expect_equal(layout$title[c("y", "yanchor", "yref")], list(y = 1, yanchor = "top", yref = "container"))
+    expect_equal(layout$legend[c("y", "yanchor", "yref")], list(y = 0, yanchor = "bottom", yref = "container"))
+    expect_equal(layout$updatemenus[[1]][c("y", "yanchor")], list(y = 1, yanchor = "bottom"))
+    # under plotly's toolbar, 26 pixels high, which a phone always shows
+    expect_gt(layout$title$pad$t, 26)
+  }
+  # the toolbar of Timeseries fits one row of the narrowest phones without the tools that select points
+  tools <- plot_timeseries(alpha)$x$config$modeBarButtonsToRemove
+  expect_equal(unlist(tools), c("select2d", "lasso2d"))
+  # the Linear and Log buttons are above the range buttons, whose labels are short
   expect_gt(timeseries$updatemenus[[1]]$pad$b, 20)
-  expect_equal(compare$updatemenus[[1]]$yanchor, "bottom")
-  expect_equal(compare$title$yref, "container")
+  labels <- vapply(range_buttons, function(button) if (is.null(button$label)) button$step else button$label, "")
+  expect_equal(labels, c("1y", "YTD", "6m", "3m", "1m", "7d", "all"))
+  # a line under the title has a height of its own
+  expect_gt(with_note$margin$t, compare$margin$t)
 })

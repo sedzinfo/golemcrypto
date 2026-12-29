@@ -115,7 +115,8 @@
     height: calc(100dvh - 335px) !important;
   }
 
-  /* smaller chart titles, so they run less into the zoom buttons and the Linear / Log buttons */
+  /* smaller chart titles, so that the long ones fit the screen, in Timeseries beside the Linear and Log
+     buttons */
   .js-plotly-plot .gtitle {
     font-size: 14px !important;
   }
