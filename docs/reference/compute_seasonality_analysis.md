@@ -109,7 +109,7 @@ analysis$groups
 #> 12   Dec       3  -5.064084  -4.692561  33.33333   1.7316658 -12.2313566
 analysis$p_value
 #> [1] 0.09097293
-seasonality_text(analysis = analysis)
+generate_seasonality_text(analysis = analysis)
 #> $groups
 #> $groups$headline
 #> [1] "Best month: April, mean +18.9%; worst: May, −17.8%"

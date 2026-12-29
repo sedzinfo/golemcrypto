@@ -184,13 +184,13 @@ plot_returns_calendar(calendar = compute_monthly_returns(history = btc), label =
 # is the recent volatility normal? (needs more than a year of history)
 btc_all <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
 analysis <- compute_volatility_analysis(history = btc_all)
-volatility_text(analysis = analysis)
+generate_volatility_text(analysis = analysis)
 analysis$forecast$days   # the 95% range of the next 7 closes
 plot_volatility(analysis = analysis)
 
 # how far below its all-time high, against its earlier falls
 falls <- compute_drawdown_analysis(history = btc_all)
-drawdown_text(analysis = falls)
+generate_drawdown_text(analysis = falls)
 falls$episodes   # the falls of 20% or more, the deepest first
 plot_drawdowns(analysis = falls)
 
@@ -204,12 +204,12 @@ plot_compare(prices = compute_relative_prices(prices = compute_normalized_prices
              base = "Bitcoin (BTC)")
 
 # calendar effects: the "turn" of the month, the "santa" rally, Sell in May ("half")
-seasonality_text(analysis = compute_seasonality_analysis(history = btc_all, period = "turn"))
+generate_seasonality_text(analysis = compute_seasonality_analysis(history = btc_all, period = "turn"))
 
 # the top 100 coins, which needs the API key
 listings <- get_listings()$data
 plot_treemap(listings = listings)
-listings_table(listings = listings)
+generate_listings_table(listings = listings)
 ```
 
 Coins are picked by their label, such as `"Bitcoin (BTC)"`, and
@@ -541,17 +541,29 @@ Status](https://img.shields.io/github/actions/workflow/status/sedzinfo/golemcryp
   : Split a price history into falls
 - [`compute_drawdown_analysis()`](https://sedzinfo.github.io/golemcrypto/reference/compute_drawdown_analysis.md)
   : Analyze the drawdowns of a coin
-- [`drawdown_text()`](https://sedzinfo.github.io/golemcrypto/reference/drawdown_text.md)
+- [`generate_drawdown_text()`](https://sedzinfo.github.io/golemcrypto/reference/generate_drawdown_text.md)
   : Write the drawdown analysis in words
 - [`compute_volatility_analysis()`](https://sedzinfo.github.io/golemcrypto/reference/compute_volatility_analysis.md)
   : Analyze the volatility of a coin
-- [`volatility_text()`](https://sedzinfo.github.io/golemcrypto/reference/volatility_text.md)
+- [`generate_volatility_text()`](https://sedzinfo.github.io/golemcrypto/reference/generate_volatility_text.md)
   : Describe a volatility analysis in words
+- [`compute_garch_fit()`](https://sedzinfo.github.io/golemcrypto/reference/compute_garch_fit.md)
+  : Fit a GARCH(1,1) model with Student-t errors
+- [`compute_garch_variance()`](https://sedzinfo.github.io/golemcrypto/reference/compute_garch_variance.md)
+  : Compute the conditional variance of a GARCH(1,1) model
+- [`compute_garch_forecast()`](https://sedzinfo.github.io/golemcrypto/reference/compute_garch_forecast.md)
+  : Forecast a GARCH model for the next days
+- [`compute_garch_risk()`](https://sedzinfo.github.io/golemcrypto/reference/compute_garch_risk.md)
+  : Compute the value at risk and expected shortfall of a day
+- [`compute_kupiec_test()`](https://sedzinfo.github.io/golemcrypto/reference/compute_kupiec_test.md)
+  : Test a value at risk with Kupiec's test
+- [`compute_volume_ratio()`](https://sedzinfo.github.io/golemcrypto/reference/compute_volume_ratio.md)
+  : Compute the volume of each day against the days before it
 - [`compute_seasonal_returns()`](https://sedzinfo.github.io/golemcrypto/reference/compute_seasonal_returns.md)
   : Compute the returns of the periods of a coin
 - [`compute_seasonality_analysis()`](https://sedzinfo.github.io/golemcrypto/reference/compute_seasonality_analysis.md)
   : Analyze the seasonality of a coin
-- [`seasonality_text()`](https://sedzinfo.github.io/golemcrypto/reference/seasonality_text.md)
+- [`generate_seasonality_text()`](https://sedzinfo.github.io/golemcrypto/reference/generate_seasonality_text.md)
   : Write the seasonality analysis in words
 
 ## Charts and tables
@@ -572,11 +584,11 @@ Status](https://img.shields.io/github/actions/workflow/status/sedzinfo/golemcryp
   : Plot the seasonality of a coin
 - [`plot_treemap()`](https://sedzinfo.github.io/golemcrypto/reference/plot_treemap.md)
   : Plot the treemap of the top 100 coins
-- [`listings_table()`](https://sedzinfo.github.io/golemcrypto/reference/listings_table.md)
+- [`generate_listings_table()`](https://sedzinfo.github.io/golemcrypto/reference/generate_listings_table.md)
   : Tabulate the market listings
-- [`drawdown_table()`](https://sedzinfo.github.io/golemcrypto/reference/drawdown_table.md)
+- [`generate_drawdown_table()`](https://sedzinfo.github.io/golemcrypto/reference/generate_drawdown_table.md)
   : Tabulate the falls of a coin
-- [`seasonality_table()`](https://sedzinfo.github.io/golemcrypto/reference/seasonality_table.md)
+- [`generate_seasonality_table()`](https://sedzinfo.github.io/golemcrypto/reference/generate_seasonality_table.md)
   : Tabulate the seasonality of a coin
 
 # Articles

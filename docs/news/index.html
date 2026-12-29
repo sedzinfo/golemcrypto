@@ -71,14 +71,43 @@
 <code>drawdown_analysis()</code> -&gt; <code><a href="../reference/compute_drawdown_analysis.html">compute_drawdown_analysis()</a></code>
 </li>
 <li>
+<code>drawdown_text()</code> -&gt; <code><a href="../reference/generate_drawdown_text.html">generate_drawdown_text()</a></code>
+</li>
+<li>
+<code>drawdown_table()</code> -&gt; <code><a href="../reference/generate_drawdown_table.html">generate_drawdown_table()</a></code>
+</li>
+<li>
 <code>seasonal_returns()</code> -&gt; <code><a href="../reference/compute_seasonal_returns.html">compute_seasonal_returns()</a></code>
 </li>
 <li>
 <code>seasonality_analysis()</code> -&gt; <code><a href="../reference/compute_seasonality_analysis.html">compute_seasonality_analysis()</a></code>
 </li>
 <li>
+<code>seasonality_text()</code> -&gt; <code><a href="../reference/generate_seasonality_text.html">generate_seasonality_text()</a></code>
+</li>
+<li>
+<code>seasonality_table()</code> -&gt; <code><a href="../reference/generate_seasonality_table.html">generate_seasonality_table()</a></code>
+</li>
+<li>
 <code>volatility_analysis()</code> -&gt; <code><a href="../reference/compute_volatility_analysis.html">compute_volatility_analysis()</a></code>
 </li>
+<li>
+<code>volatility_text()</code> -&gt; <code><a href="../reference/generate_volatility_text.html">generate_volatility_text()</a></code>
+</li>
+<li>
+<code>listings_table()</code> -&gt; <code><a href="../reference/generate_listings_table.html">generate_listings_table()</a></code>
+</li>
+</ul></li>
+</ul></div>
+<div class="section level3">
+<h3 id="new-functions-development-version">New functions<a class="anchor" aria-label="anchor" href="#new-functions-development-version"></a></h3>
+<ul><li>Helpers that are useful on their own are now exported:
+<ul><li>
+<code><a href="../reference/compute_garch_fit.html">compute_garch_fit()</a></code>, <code><a href="../reference/compute_garch_variance.html">compute_garch_variance()</a></code>, <code><a href="../reference/compute_garch_forecast.html">compute_garch_forecast()</a></code> and <code><a href="../reference/compute_garch_risk.html">compute_garch_risk()</a></code> fit a GARCH(1,1) model of the daily returns, and compute its variance, its forecast and its value at risk.</li>
+<li>
+<code><a href="../reference/compute_kupiec_test.html">compute_kupiec_test()</a></code> tests whether a value at risk is exceeded as often as it should be.</li>
+<li>
+<code><a href="../reference/compute_volume_ratio.html">compute_volume_ratio()</a></code> compares the volume of each day with the days before it.</li>
 </ul></li>
 </ul></div>
 <div class="section level3">
@@ -90,6 +119,7 @@
 <li>The hover text of <code><a href="../reference/plot_timeseries.html">plot_timeseries()</a></code>, <code><a href="../reference/plot_compare.html">plot_compare()</a></code>, <code><a href="../reference/plot_drawdowns.html">plot_drawdowns()</a></code> and <code><a href="../reference/plot_volatility.html">plot_volatility()</a></code> shows the day, not only the month, with the whole history in view. The averages and bands of cheap coins have enough digits, instead of 0.00.</li>
 <li>
 <code><a href="../reference/plot_forecast.html">plot_forecast()</a></code> has its legend under the chart, where it leaves the chart the whole width of a phone.</li>
+<li>The charts of the app always fill the page. A chart whose tab was left while it was loading, or right after a switch of the color mode, stayed 700 px wide, on a phone twice as wide as the screen.</li>
 </ul></div>
 </div>
     <div class="section level2">
@@ -113,11 +143,11 @@
 <li>
 <strong>Returns calendar</strong> shows the monthly returns, by year, of the coin selected in the Timeseries tab.</li>
 <li>
-<strong>Seasonality</strong> asks whether some days of the week, weeks of the year, months or years of Bitcoin’s 4-year halving cycle bring the coin selected in the Timeseries tab better returns than others. Two cards name the best and the worst group, by their mean and median return and how often they rose, and say whether the differences could be chance, with a Kruskal-Wallis test. A chart shows the mean and median return of each group and the share of its returns that were gains, and a table lists the groups. Only complete periods count. <code>seasonal_returns()</code>, <code>seasonality_analysis()</code>, <code><a href="../reference/seasonality_text.html">seasonality_text()</a></code>, <code><a href="../reference/plot_seasonality.html">plot_seasonality()</a></code> and <code><a href="../reference/seasonality_table.html">seasonality_table()</a></code> do the same from R.</li>
+<strong>Seasonality</strong> asks whether some days of the week, weeks of the year, months or years of Bitcoin’s 4-year halving cycle bring the coin selected in the Timeseries tab better returns than others. Two cards name the best and the worst group, by their mean and median return and how often they rose, and say whether the differences could be chance, with a Kruskal-Wallis test. A chart shows the mean and median return of each group and the share of its returns that were gains, and a table lists the groups. Only complete periods count. <code>seasonal_returns()</code>, <code>seasonality_analysis()</code>, <code>seasonality_text()</code>, <code><a href="../reference/plot_seasonality.html">plot_seasonality()</a></code> and <code>seasonality_table()</code> do the same from R.</li>
 <li>
-<strong>Drawdowns</strong> says how far the coin selected in the Timeseries tab is below its all-time high, the rise it needs to get back there, and how long its earlier falls that went as deep took to recover. A chart shows the close on a log scale and the distance from the high, with each fall of 10%, 20%, 30%, 40% or 50% or more shaded and numbered, and a table lists those falls with their peak, trough, depth and days. <code>drawdown_episodes()</code>, <code>drawdown_analysis()</code>, <code><a href="../reference/drawdown_text.html">drawdown_text()</a></code>, <code><a href="../reference/plot_drawdowns.html">plot_drawdowns()</a></code> and <code><a href="../reference/drawdown_table.html">drawdown_table()</a></code> do the same from R.</li>
+<strong>Drawdowns</strong> says how far the coin selected in the Timeseries tab is below its all-time high, the rise it needs to get back there, and how long its earlier falls that went as deep took to recover. A chart shows the close on a log scale and the distance from the high, with each fall of 10%, 20%, 30%, 40% or 50% or more shaded and numbered, and a table lists those falls with their peak, trough, depth and days. <code>drawdown_episodes()</code>, <code>drawdown_analysis()</code>, <code>drawdown_text()</code>, <code><a href="../reference/plot_drawdowns.html">plot_drawdowns()</a></code> and <code>drawdown_table()</code> do the same from R.</li>
 <li>
-<strong>Volatility</strong> says in words whether the volatility of the last 30 days and the move of the last 2 days of the coin selected in the Timeseries tab are normal: against the year before, against the coin’s whole history, and against a GARCH(1,1) model with Student-t errors. It also says whether the volume of the 2 days is unusual for the coin, against the median of the 30 days before each. A third card forecasts the next 7 days with the same model: the 95% range of the price and the value at risk and expected shortfall of the next day, beside those of the last year, with a Kupiec test of how well the model’s value at risk held. A chart shows the 30-day volatility over the whole history, the last 90 days in the standard deviations the model expected, and the forecast of the price. Two pickers above the chart measure the volatility over 7, 14, 60 or 90 days instead of 30, and the recent move over 1, 3 or 7 days instead of 2; the volume is still compared with the 30 days before. <code>volatility_analysis()</code>, <code><a href="../reference/volatility_text.html">volatility_text()</a></code> and <code><a href="../reference/plot_volatility.html">plot_volatility()</a></code> do the same from R; the model is fitted in base R, with no new dependency.</li>
+<strong>Volatility</strong> says in words whether the volatility of the last 30 days and the move of the last 2 days of the coin selected in the Timeseries tab are normal: against the year before, against the coin’s whole history, and against a GARCH(1,1) model with Student-t errors. It also says whether the volume of the 2 days is unusual for the coin, against the median of the 30 days before each. A third card forecasts the next 7 days with the same model: the 95% range of the price and the value at risk and expected shortfall of the next day, beside those of the last year, with a Kupiec test of how well the model’s value at risk held. A chart shows the 30-day volatility over the whole history, the last 90 days in the standard deviations the model expected, and the forecast of the price. Two pickers above the chart measure the volatility over 7, 14, 60 or 90 days instead of 30, and the recent move over 1, 3 or 7 days instead of 2; the volume is still compared with the 30 days before. <code>volatility_analysis()</code>, <code>volatility_text()</code> and <code><a href="../reference/plot_volatility.html">plot_volatility()</a></code> do the same from R; the model is fitted in base R, with no new dependency.</li>
 </ul></li>
 <li>An <strong>About</strong> tab explains what every tab shows and how its numbers are calculated, with the formulas: the candles, moving averages and drawdown of the Timeseries tab, the index of the Compare tab, the columns of the Top 100 table and the colors of the tables and charts. It also explains linear and log scales, with an example chart, and when a log scale helps.</li>
 <li>The Timeseries chart shows the 50- and 200-day moving averages, and a drawdown chart of how far the price is below its all-time high. <code>moving_average()</code> and <code>drawdown()</code> compute them, and <code><a href="../reference/plot_timeseries.html">plot_timeseries()</a></code> gained the <code>averages</code> and <code>show_drawdown</code> arguments. Its vertical axes follow the days in view, so the candles of a zoomed-in week fill the chart instead of lying flat, and Linear and Log buttons switch the axis of the prices.</li>
@@ -125,7 +155,7 @@
 <li>Every tab has a CSV button that downloads the data behind it: the coin’s daily prices, the listings, the normalized prices, the treemap data and the monthly returns.</li>
 <li>Charts show a loading spinner while their data downloads.</li>
 <li>The Top 100 listings refresh every 10 minutes and show when they were last updated.</li>
-<li>The data, calculations and charts of the app can be used directly from R: <code><a href="../reference/get_coins.html">get_coins()</a></code>, <code><a href="../reference/get_history.html">get_history()</a></code>, <code><a href="../reference/get_listings.html">get_listings()</a></code>, <code>normalize_prices()</code>, <code>monthly_returns()</code>, <code><a href="../reference/plot_timeseries.html">plot_timeseries()</a></code>, <code><a href="../reference/plot_compare.html">plot_compare()</a></code>, <code><a href="../reference/plot_returns_calendar.html">plot_returns_calendar()</a></code>, <code><a href="../reference/plot_treemap.html">plot_treemap()</a></code> and <code><a href="../reference/listings_table.html">listings_table()</a></code>.</li>
+<li>The data, calculations and charts of the app can be used directly from R: <code><a href="../reference/get_coins.html">get_coins()</a></code>, <code><a href="../reference/get_history.html">get_history()</a></code>, <code><a href="../reference/get_listings.html">get_listings()</a></code>, <code>normalize_prices()</code>, <code>monthly_returns()</code>, <code><a href="../reference/plot_timeseries.html">plot_timeseries()</a></code>, <code><a href="../reference/plot_compare.html">plot_compare()</a></code>, <code><a href="../reference/plot_returns_calendar.html">plot_returns_calendar()</a></code>, <code><a href="../reference/plot_treemap.html">plot_treemap()</a></code> and <code>listings_table()</code>.</li>
 <li>Price histories and the list of coins are kept on disk between R sessions. After the first download of a coin, only the days since the last download are fetched, so charts appear faster and the app makes far fewer requests to CoinMarketCap. Set <code>options(crypto.cache_dir = )</code> to keep the downloads in another folder.</li>
 <li>
 <code>run_app(analytics = TRUE)</code> adds Google Analytics, through the cookie banner of the sedzinfo.github.io sites, which loads it only after the visitor accepts. The tabs and the CSV downloads are reported as pages and downloads. It is off by default and on in <code>app.R</code>, the file used to deploy the app on shinyapps.io.</li>

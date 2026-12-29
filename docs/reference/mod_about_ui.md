@@ -1,7 +1,7 @@
 # Build the About tab
 
 Builds what each tab shows and how its numbers are calculated, from
-[`about_text()`](https://sedzinfo.github.io/golemcrypto/reference/about_text.md),
+[`get_about_text()`](https://sedzinfo.github.io/golemcrypto/reference/get_about_text.md),
 with an example of the linear and log axes of the Compare tab where the
 text marks its place.
 

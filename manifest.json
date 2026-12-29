@@ -3002,19 +3002,19 @@
       "checksum": "5d72c111ebea1d9a988d84c94f672e62"
     },
     "inst/app/about.md": {
-      "checksum": "58149b9f093bbb4edc84e69140877f96"
+      "checksum": "ec6275401b0a7a33a96221473d3cdf00"
     },
     "inst/app/www/favicon.svg": {
       "checksum": "51c68e8b81eb22adcbc380bb8dee01ef"
     },
     "inst/app/www/styles.css": {
-      "checksum": "15fb1f7980228aaa9e979904dd1cb448"
+      "checksum": "fa07d819daa9a2c470ec66e6ee64576a"
     },
     "inst/js/fit_y_axes.js": {
-      "checksum": "4c1752ecae9ce5ee824ee1e6039ad247"
+      "checksum": "16c7b01e6fe39a305f7703e47a8ee8c2"
     },
     "NAMESPACE": {
-      "checksum": "0da106bb948694d46555583a946dfb66"
+      "checksum": "4cf3e5bb688fc6e34de1905ef4724a63"
     },
     "R/_disable_autoload.R": {
       "checksum": "1178c335d6c11555fd1c4ec6098dfee6"
@@ -3026,52 +3026,52 @@
       "checksum": "a5c54dc4a790b74f034785f9fa94a9f1"
     },
     "R/app_ui.R": {
-      "checksum": "096e4c580e67b66cf79bc685bc426b84"
+      "checksum": "3271dbd5ce43869f67e90e41680ffaeb"
     },
     "R/fct_calc.R": {
-      "checksum": "c45b24f24cdd60f09e860626c3355c23"
+      "checksum": "091e33ec3f7ffd029df1759d425cf3df"
     },
     "R/fct_data.R": {
       "checksum": "fd4778817396c9d15b7b202a82c80bc2"
     },
     "R/fct_drawdown.R": {
-      "checksum": "194405765bf71d8add4e7d7b85bba127"
+      "checksum": "c51f9f4eafb1810f8513339ae1e4910e"
     },
     "R/fct_plots.R": {
-      "checksum": "dcf642a1d201260a70eeeff508281d7c"
+      "checksum": "cc99a342db70b4453c04bfe177e9dea8"
     },
     "R/fct_seasonality.R": {
-      "checksum": "6cb0bb07d822a4e762d4fd5df34c31b8"
+      "checksum": "83f323c224306e10b8e71167c12eeb96"
     },
     "R/fct_volatility.R": {
-      "checksum": "410a0770c972b56f0aac38fcdeebd8f9"
+      "checksum": "7354e61c9cad4c1ee35e766b23902404"
     },
     "R/mod_about.R": {
-      "checksum": "972bb14a602ca87e5e63af1cb7532009"
+      "checksum": "c98d6b1b7c3aefedbae68f1a03ae3930"
     },
     "R/mod_compare.R": {
-      "checksum": "0c14c8b6ec5d8e30faf8987016264e78"
+      "checksum": "252109f6b18200ef3ce9d8c0c1ce679a"
     },
     "R/mod_drawdowns.R": {
-      "checksum": "d7f78ef4fc3faf3003c8aae4b9a74236"
+      "checksum": "415036e16579d7873fbdce054db72daa"
     },
     "R/mod_returns_calendar.R": {
-      "checksum": "eb0d197bd914992d888c52db4f8293db"
+      "checksum": "ab6554edf798c8c3a3dc1bfdb7a9fbcf"
     },
     "R/mod_seasonality.R": {
-      "checksum": "ba503c2c7d1667f5ad7ac62efd5b966e"
+      "checksum": "9a78ff7de086c41ce66c678a230ec113"
     },
     "R/mod_timeseries.R": {
-      "checksum": "6721e51f3ee361d16428eb67e8939005"
+      "checksum": "25353c07bddb3ed8c252f2652047bbbf"
     },
     "R/mod_top100.R": {
-      "checksum": "3b659b54c88d6fddbf5d9df300e3fa2e"
+      "checksum": "9dc05358c4e0ed57a552fe38b09046ee"
     },
     "R/mod_treemap.R": {
-      "checksum": "8c1874dd0102e5ff6ba3053d7cca6ba9"
+      "checksum": "d446068552578ea3a50ce32328703242"
     },
     "R/mod_volatility.R": {
-      "checksum": "45d9c57a27dd9fbb52a542d43ceda359"
+      "checksum": "b09fb58acda5740269bdd1a94c8d0cfa"
     },
     "R/run_app.R": {
       "checksum": "ff79361c4eb5671f71c67d065d84d970"
@@ -3080,13 +3080,13 @@
       "checksum": "c0e300d22606d7a7d8ecba5f21cf5942"
     },
     "R/utils_download.R": {
-      "checksum": "594ecdba74d90b567b68a823939b66de"
+      "checksum": "75f4a33fb5451a6770219c39b68e50dd"
     },
     "R/utils_helpers.R": {
-      "checksum": "4b493fde021972599c926362bfe35645"
+      "checksum": "d7f860ac1855203c5345819a40dfec10"
     },
     "TODO.md": {
-      "checksum": "4396dffca7b640bec8a7b6cba2de605d"
+      "checksum": "c0d826fd96696c0cfc0097d1fd5fec3e"
     }
   },
   "users": null

@@ -2,41 +2,16 @@
 
 ## Help pages
 
-- **Names without a verb, for you to decide**: they were not on the
-  rename sheet of 2026-12-17. A rename also changes the tests,
-  `_pkgdown.yml`, the vignettes and the copies in golemstockindices and
-  golemmarkets.
-  - tables:
-    [`drawdown_table()`](https://sedzinfo.github.io/golemcrypto/reference/drawdown_table.md),
-    [`seasonality_table()`](https://sedzinfo.github.io/golemcrypto/reference/seasonality_table.md),
-    [`listings_table()`](https://sedzinfo.github.io/golemcrypto/reference/listings_table.md);
-  - page text:
-    [`drawdown_text()`](https://sedzinfo.github.io/golemcrypto/reference/drawdown_text.md),
-    [`seasonality_text()`](https://sedzinfo.github.io/golemcrypto/reference/seasonality_text.md),
-    [`volatility_text()`](https://sedzinfo.github.io/golemcrypto/reference/volatility_text.md),
-    [`forecast_text()`](https://sedzinfo.github.io/golemcrypto/reference/forecast_text.md),
-    [`updated_text()`](https://sedzinfo.github.io/golemcrypto/reference/updated_text.md)
-    and the smaller helpers (`days_text()`, `money_text()`,
-    `price_text()`, `p_text()`,
-    [`how_often()`](https://sedzinfo.github.io/golemcrypto/reference/how_often.md),
-    [`move_verdict()`](https://sedzinfo.github.io/golemcrypto/reference/move_verdict.md),
-    [`volume_verdict()`](https://sedzinfo.github.io/golemcrypto/reference/volume_verdict.md),
-    [`volatility_level()`](https://sedzinfo.github.io/golemcrypto/reference/volatility_level.md),
-    `group_label()`, `group_line()`). AGENTS.md may count them as page
-    pieces named for what they return.
-    [`csv_download()`](https://sedzinfo.github.io/golemcrypto/reference/csv_download.md)
-    returns a download handler;
-  - `long_date()` and `short_date()`: `format_long_date()` and
-    `format_short_date()` would match `format_number()`. Kept on
-    purpose:
-    [`fetch_listings()`](https://sedzinfo.github.io/golemcrypto/reference/fetch_listings.md),
-    [`download_history()`](https://sedzinfo.github.io/golemcrypto/reference/download_history.md),
-    [`has_gaps()`](https://sedzinfo.github.io/golemcrypto/reference/has_gaps.md)
-    and
-    [`keep_history()`](https://sedzinfo.github.io/golemcrypto/reference/keep_history.md)
-    start with a verb that says what they do, and
-    [`with_seed()`](https://sedzinfo.github.io/golemcrypto/reference/with_seed.md)
-    follows the idiom of withr.
+- **Rebuild** the site (`docs/`), `golemcrypto.pdf` and the tarball with
+  `generate_package.R`, and `manifest.json` with
+  `r_manifest_update_all`: they still show the garch functions,
+  [`compute_kupiec_test()`](https://sedzinfo.github.io/golemcrypto/reference/compute_kupiec_test.md)
+  and
+  [`compute_volume_ratio()`](https://sedzinfo.github.io/golemcrypto/reference/compute_volume_ratio.md)
+  as internal, and the old names of the functions that now start with a
+  verb, such as `volatility_text()`. The build leaves the pages of the
+  old names in `docs/reference/` (19, each as `.html` and `.md`): delete
+  those that have no page in `man/` any more.
 - **Examples that use the API**: the example of
   [`get_listings()`](https://sedzinfo.github.io/golemcrypto/reference/get_listings.md)
   runs without [`try()`](https://rdrr.io/r/base/try.html) and uses one

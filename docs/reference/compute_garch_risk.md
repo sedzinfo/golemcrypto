@@ -43,7 +43,7 @@ distribution.
 ## Examples
 
 ``` r
-golemcrypto:::compute_garch_risk(mu = 0, sigma = 2.5, nu = 4, level = 0.95)
+compute_garch_risk(mu = 0, sigma = 2.5, nu = 4, level = 0.95)
 #> $var
 #> [1] 3.69848
 #> 

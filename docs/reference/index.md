@@ -34,17 +34,29 @@
   : Split a price history into falls
 - [`compute_drawdown_analysis()`](https://sedzinfo.github.io/golemcrypto/reference/compute_drawdown_analysis.md)
   : Analyze the drawdowns of a coin
-- [`drawdown_text()`](https://sedzinfo.github.io/golemcrypto/reference/drawdown_text.md)
+- [`generate_drawdown_text()`](https://sedzinfo.github.io/golemcrypto/reference/generate_drawdown_text.md)
   : Write the drawdown analysis in words
 - [`compute_volatility_analysis()`](https://sedzinfo.github.io/golemcrypto/reference/compute_volatility_analysis.md)
   : Analyze the volatility of a coin
-- [`volatility_text()`](https://sedzinfo.github.io/golemcrypto/reference/volatility_text.md)
+- [`generate_volatility_text()`](https://sedzinfo.github.io/golemcrypto/reference/generate_volatility_text.md)
   : Describe a volatility analysis in words
+- [`compute_garch_fit()`](https://sedzinfo.github.io/golemcrypto/reference/compute_garch_fit.md)
+  : Fit a GARCH(1,1) model with Student-t errors
+- [`compute_garch_variance()`](https://sedzinfo.github.io/golemcrypto/reference/compute_garch_variance.md)
+  : Compute the conditional variance of a GARCH(1,1) model
+- [`compute_garch_forecast()`](https://sedzinfo.github.io/golemcrypto/reference/compute_garch_forecast.md)
+  : Forecast a GARCH model for the next days
+- [`compute_garch_risk()`](https://sedzinfo.github.io/golemcrypto/reference/compute_garch_risk.md)
+  : Compute the value at risk and expected shortfall of a day
+- [`compute_kupiec_test()`](https://sedzinfo.github.io/golemcrypto/reference/compute_kupiec_test.md)
+  : Test a value at risk with Kupiec's test
+- [`compute_volume_ratio()`](https://sedzinfo.github.io/golemcrypto/reference/compute_volume_ratio.md)
+  : Compute the volume of each day against the days before it
 - [`compute_seasonal_returns()`](https://sedzinfo.github.io/golemcrypto/reference/compute_seasonal_returns.md)
   : Compute the returns of the periods of a coin
 - [`compute_seasonality_analysis()`](https://sedzinfo.github.io/golemcrypto/reference/compute_seasonality_analysis.md)
   : Analyze the seasonality of a coin
-- [`seasonality_text()`](https://sedzinfo.github.io/golemcrypto/reference/seasonality_text.md)
+- [`generate_seasonality_text()`](https://sedzinfo.github.io/golemcrypto/reference/generate_seasonality_text.md)
   : Write the seasonality analysis in words
 
 ## Charts and tables
@@ -65,9 +77,9 @@
   : Plot the seasonality of a coin
 - [`plot_treemap()`](https://sedzinfo.github.io/golemcrypto/reference/plot_treemap.md)
   : Plot the treemap of the top 100 coins
-- [`listings_table()`](https://sedzinfo.github.io/golemcrypto/reference/listings_table.md)
+- [`generate_listings_table()`](https://sedzinfo.github.io/golemcrypto/reference/generate_listings_table.md)
   : Tabulate the market listings
-- [`drawdown_table()`](https://sedzinfo.github.io/golemcrypto/reference/drawdown_table.md)
+- [`generate_drawdown_table()`](https://sedzinfo.github.io/golemcrypto/reference/generate_drawdown_table.md)
   : Tabulate the falls of a coin
-- [`seasonality_table()`](https://sedzinfo.github.io/golemcrypto/reference/seasonality_table.md)
+- [`generate_seasonality_table()`](https://sedzinfo.github.io/golemcrypto/reference/generate_seasonality_table.md)
   : Tabulate the seasonality of a coin

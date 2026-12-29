@@ -40,7 +40,7 @@ The result is its upper tail probability.
 ## Examples
 
 ``` r
-golemcrypto:::compute_kupiec_test(
+compute_kupiec_test(
   exceedances = c(18, 40),
   days = 365,
   p = 0.05

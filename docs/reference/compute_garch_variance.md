@@ -36,7 +36,7 @@ day \\t\\ minus its mean, and \\\sigma_1^2\\ is `start`.
 ## Examples
 
 ``` r
-golemcrypto:::compute_garch_variance(
+compute_garch_variance(
   e = c(1, -2, 0.5, 3), omega = 0.1, alpha = 0.1, beta = 0.8,
   start = 2
 )

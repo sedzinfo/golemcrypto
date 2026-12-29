@@ -24,12 +24,39 @@
     [`compute_drawdown_episodes()`](https://sedzinfo.github.io/golemcrypto/reference/compute_drawdown_episodes.md)
   - `drawdown_analysis()` -\>
     [`compute_drawdown_analysis()`](https://sedzinfo.github.io/golemcrypto/reference/compute_drawdown_analysis.md)
+  - `drawdown_text()` -\>
+    [`generate_drawdown_text()`](https://sedzinfo.github.io/golemcrypto/reference/generate_drawdown_text.md)
+  - `drawdown_table()` -\>
+    [`generate_drawdown_table()`](https://sedzinfo.github.io/golemcrypto/reference/generate_drawdown_table.md)
   - `seasonal_returns()` -\>
     [`compute_seasonal_returns()`](https://sedzinfo.github.io/golemcrypto/reference/compute_seasonal_returns.md)
   - `seasonality_analysis()` -\>
     [`compute_seasonality_analysis()`](https://sedzinfo.github.io/golemcrypto/reference/compute_seasonality_analysis.md)
+  - `seasonality_text()` -\>
+    [`generate_seasonality_text()`](https://sedzinfo.github.io/golemcrypto/reference/generate_seasonality_text.md)
+  - `seasonality_table()` -\>
+    [`generate_seasonality_table()`](https://sedzinfo.github.io/golemcrypto/reference/generate_seasonality_table.md)
   - `volatility_analysis()` -\>
     [`compute_volatility_analysis()`](https://sedzinfo.github.io/golemcrypto/reference/compute_volatility_analysis.md)
+  - `volatility_text()` -\>
+    [`generate_volatility_text()`](https://sedzinfo.github.io/golemcrypto/reference/generate_volatility_text.md)
+  - `listings_table()` -\>
+    [`generate_listings_table()`](https://sedzinfo.github.io/golemcrypto/reference/generate_listings_table.md)
+
+### New functions
+
+- Helpers that are useful on their own are now exported:
+  - [`compute_garch_fit()`](https://sedzinfo.github.io/golemcrypto/reference/compute_garch_fit.md),
+    [`compute_garch_variance()`](https://sedzinfo.github.io/golemcrypto/reference/compute_garch_variance.md),
+    [`compute_garch_forecast()`](https://sedzinfo.github.io/golemcrypto/reference/compute_garch_forecast.md)
+    and
+    [`compute_garch_risk()`](https://sedzinfo.github.io/golemcrypto/reference/compute_garch_risk.md)
+    fit a GARCH(1,1) model of the daily returns, and compute its
+    variance, its forecast and its value at risk.
+  - [`compute_kupiec_test()`](https://sedzinfo.github.io/golemcrypto/reference/compute_kupiec_test.md)
+    tests whether a value at risk is exceeded as often as it should be.
+  - [`compute_volume_ratio()`](https://sedzinfo.github.io/golemcrypto/reference/compute_volume_ratio.md)
+    compares the volume of each day with the days before it.
 
 ### Bug fixes and smaller changes
 
@@ -62,6 +89,9 @@
 - [`plot_forecast()`](https://sedzinfo.github.io/golemcrypto/reference/plot_forecast.md)
   has its legend under the chart, where it leaves the chart the whole
   width of a phone.
+- The charts of the app always fill the page. A chart whose tab was left
+  while it was loading, or right after a switch of the color mode,
+  stayed 700 px wide, on a phone twice as wide as the screen.
 
 ## golemcrypto 0.1.0
 
@@ -103,11 +133,9 @@
     and median return of each group and the share of its returns that
     were gains, and a table lists the groups. Only complete periods
     count. `seasonal_returns()`, `seasonality_analysis()`,
-    [`seasonality_text()`](https://sedzinfo.github.io/golemcrypto/reference/seasonality_text.md),
+    `seasonality_text()`,
     [`plot_seasonality()`](https://sedzinfo.github.io/golemcrypto/reference/plot_seasonality.md)
-    and
-    [`seasonality_table()`](https://sedzinfo.github.io/golemcrypto/reference/seasonality_table.md)
-    do the same from R.
+    and `seasonality_table()` do the same from R.
   - **Drawdowns** says how far the coin selected in the Timeseries tab
     is below its all-time high, the rise it needs to get back there, and
     how long its earlier falls that went as deep took to recover. A
@@ -115,11 +143,9 @@
     with each fall of 10%, 20%, 30%, 40% or 50% or more shaded and
     numbered, and a table lists those falls with their peak, trough,
     depth and days. `drawdown_episodes()`, `drawdown_analysis()`,
-    [`drawdown_text()`](https://sedzinfo.github.io/golemcrypto/reference/drawdown_text.md),
+    `drawdown_text()`,
     [`plot_drawdowns()`](https://sedzinfo.github.io/golemcrypto/reference/plot_drawdowns.md)
-    and
-    [`drawdown_table()`](https://sedzinfo.github.io/golemcrypto/reference/drawdown_table.md)
-    do the same from R.
+    and `drawdown_table()` do the same from R.
   - **Volatility** says in words whether the volatility of the last 30
     days and the move of the last 2 days of the coin selected in the
     Timeseries tab are normal: against the year before, against the
@@ -135,9 +161,7 @@
     the chart measure the volatility over 7, 14, 60 or 90 days instead
     of 30, and the recent move over 1, 3 or 7 days instead of 2; the
     volume is still compared with the 30 days before.
-    `volatility_analysis()`,
-    [`volatility_text()`](https://sedzinfo.github.io/golemcrypto/reference/volatility_text.md)
-    and
+    `volatility_analysis()`, `volatility_text()` and
     [`plot_volatility()`](https://sedzinfo.github.io/golemcrypto/reference/plot_volatility.md)
     do the same from R; the model is fitted in base R, with no new
     dependency.
@@ -175,8 +199,7 @@
   [`plot_compare()`](https://sedzinfo.github.io/golemcrypto/reference/plot_compare.md),
   [`plot_returns_calendar()`](https://sedzinfo.github.io/golemcrypto/reference/plot_returns_calendar.md),
   [`plot_treemap()`](https://sedzinfo.github.io/golemcrypto/reference/plot_treemap.md)
-  and
-  [`listings_table()`](https://sedzinfo.github.io/golemcrypto/reference/listings_table.md).
+  and `listings_table()`.
 - Price histories and the list of coins are kept on disk between R
   sessions. After the first download of a coin, only the days since the
   last download are fetched, so charts appear faster and the app makes

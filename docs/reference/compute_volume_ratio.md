@@ -36,7 +36,7 @@ is `days`.
 ## Examples
 
 ``` r
-golemcrypto:::compute_volume_ratio(
+compute_volume_ratio(
   volume = c(rep(100, 30), 300, 50),
   days = 30
 )
