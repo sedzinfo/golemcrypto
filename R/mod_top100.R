@@ -22,7 +22,7 @@ mod_top100_ui <- function(id) {
   return(result)
 }
 ##########################################################################################
-# TOP 100 TAB: SERVER
+# RUN THE TOP 100 TAB
 ##########################################################################################
 #' @title Run the Top 100 tab
 #' @description Renders the time of the last listings download and the listings table, and
@@ -33,6 +33,8 @@ mod_top100_ui <- function(id) {
 #' @param id module namespace id, a string, must match the id used in [mod_top100_ui()]
 #' @param listings reactive returning the result of [get_listings()]
 #' @return none; called for its side effect of registering the module server
+#' @importFrom DT renderDT
+#' @importFrom stats setNames
 #' @keywords internal
 #' @examplesIf interactive()
 #' # the module on a page of its own, without the styles of the app
@@ -65,12 +67,12 @@ mod_top100_ui <- function(id) {
 #' shiny::shinyApp(ui = ui, server = server)
 mod_top100_server <- function(id, listings) {
   result <- moduleServer(id, function(input, output, session) {
-    output$updated <- renderText(updated_text(time = listings()$time, problem = listings()$problem))
-    output$table <- DT::renderDataTable({
+    output$updated <- renderText(generate_updated_text(time = listings()$time, problem = listings()$problem))
+    output$table <- DT::renderDT({
       validate(need(listings()$data, listings()$problem))
-      listings_table(listings = listings()$data)
+      generate_listings_table(listings = listings()$data)
     })
-    output$csv <- csv_download(
+    output$csv <- generate_csv_download(
       data = reactive({
         req(listings()$data)
         stats::setNames(listings()$data, gsub("USD_|percent_", "", names(listings()$data)))

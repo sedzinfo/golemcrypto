@@ -55,7 +55,7 @@ mod_seasonality_ui <- function(id) {
   return(result)
 }
 ##########################################################################################
-# SEASONALITY TAB: SERVER
+# RUN THE SEASONALITY TAB
 ##########################################################################################
 #' @title Run the Seasonality tab
 #' @description Analyzes the returns of the coin selected in the Timeseries tab with
@@ -70,6 +70,9 @@ mod_seasonality_ui <- function(id) {
 #'   [mod_timeseries_server()]
 #' @param dark_mode reactive returning `"light"` or `"dark"`, the mode of the app
 #' @return none; called for its side effect of registering the module server
+#' @importFrom bslib layout_columns breakpoints
+#' @importFrom plotly renderPlotly
+#' @importFrom DT renderDT
 #' @keywords internal
 #' @examplesIf interactive()
 #' # the module on a page of its own, without the styles of the app
@@ -100,7 +103,7 @@ mod_seasonality_server <- function(id, history, dark_mode) {
     })
 
     output$summary <- renderUI({
-      text <- seasonality_text(analysis = analysis())
+      text <- generate_seasonality_text(analysis = analysis())
       bslib::layout_columns(
         col_widths = bslib::breakpoints(sm = 12, lg = 6),
         class = "mt-2",
@@ -111,9 +114,9 @@ mod_seasonality_server <- function(id, history, dark_mode) {
 
     output$plot <- plotly::renderPlotly(plot_seasonality(analysis = analysis(), mode = dark_mode()))
 
-    output$table <- DT::renderDT(seasonality_table(analysis = analysis()))
+    output$table <- DT::renderDT(generate_seasonality_table(analysis = analysis()))
 
-    output$csv <- csv_download(
+    output$csv <- generate_csv_download(
       data = reactive(compute_seasonality_groups(analysis = analysis())),
       stem = reactive(paste0(generate_file_stem(label = analysis()$coin), "-seasonality-", analysis()$period))
     )

@@ -74,7 +74,7 @@ compute_relative_prices <- function(prices, base) {
   return(others)
 }
 ##########################################################################################
-# MONTHLY RETURNS
+# COMPUTE MONTHLY RETURNS OF A COIN
 ##########################################################################################
 #' @title Compute monthly returns of a coin
 #' @description Computes each month's return as its last close relative to the last close of
@@ -86,6 +86,7 @@ compute_relative_prices <- function(prices, base) {
 #'   `close` columns, sorted by date
 #' @return year by month matrix of returns in percent, rounded to 2 decimals, with the years
 #'   as row names and `month.abb` as column names
+#' @importFrom utils head
 #' @export
 #' @examples
 #' history <- data.frame(
@@ -94,7 +95,7 @@ compute_relative_prices <- function(prices, base) {
 #' )
 #' compute_monthly_returns(history = history)
 compute_monthly_returns <- function(history) {
-  check_one_coin(history = history)
+  check_one(history = history)
   month_close <- tapply(history$close, format(history$timestamp, "%Y-%m"), function(x) x[length(x)])
   month_return <- round((month_close / c(NA, utils::head(month_close, -1)) - 1) * 100, 2)
   months <- names(month_close)

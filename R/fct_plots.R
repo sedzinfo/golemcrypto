@@ -34,7 +34,7 @@ range_buttons <- list(
 #' }
 average_colors <- c("#3b82f6", "#a855f7", "#14b8a6", "#eab308")
 ##########################################################################################
-# TIMESERIES CHART
+# PLOT THE CANDLESTICK CHART OF A COIN
 ##########################################################################################
 #' @title Plot the candlestick chart of a coin
 #' @description Plots the daily open, high, low and close prices, with a line through the close, its moving averages, date range buttons and a range slider.
@@ -83,7 +83,7 @@ average_colors <- c("#3b82f6", "#a855f7", "#14b8a6", "#eab308")
 #' plot_timeseries(history = prices, bollinger = TRUE, show_rsi = TRUE)
 plot_timeseries <- function(history, mode = "light", averages = c(50, 200), show_drawdown = TRUE,
                             bollinger = FALSE, show_rsi = FALSE) {
-  check_one_coin(history = history)
+  check_one(history = history)
   # 8 digits are more than the chart can show, and keep the page small
   prices <- c("open", "high", "low", "close")
   history[prices] <- lapply(history[prices], signif, digits = 8)
@@ -677,7 +677,7 @@ plot_forecast <- function(analysis, mode = "light", context_days = 30) {
 #' drawdown, how far each close is below that high (see [compute_drawdown()]), with
 #' a dashed line at `min_depth` percent. The falls of the analysis are shaded
 #' from their peak to their recovery, the current one in amber, and their
-#' troughs carry their rank, as in [drawdown_table()]; hover over a trough
+#' troughs carry their rank, as in [generate_drawdown_table()]; hover over a trough
 #' for its dates.
 #' @param analysis the result of [compute_drawdown_analysis()]
 #' @inheritParams plot_timeseries
@@ -780,7 +780,7 @@ plot_drawdowns <- function(analysis, mode = "light") {
   return(result)
 }
 ##########################################################################################
-# DRAWDOWNS TABLE
+# TABULATE THE FALLS OF A COIN
 ##########################################################################################
 #' @title Tabulate the falls of a coin
 #' @description Builds a sortable table of the falls of [compute_drawdown_analysis()], the deepest first, with the numbers of the chart of [plot_drawdowns()].
@@ -788,6 +788,7 @@ plot_drawdowns <- function(analysis, mode = "light") {
 #' which has not gotten back to its high, is in bold.
 #' @param analysis the result of [compute_drawdown_analysis()]
 #' @return DT datatable
+#' @importFrom DT JS datatable formatCurrency formatStyle styleInterval styleEqual
 #' @export
 #' @examples
 #' set.seed(1)
@@ -797,8 +798,10 @@ plot_drawdowns <- function(analysis, mode = "light") {
 #'   timestamp = as.Date("2024-01-01") + 0:999,
 #'   close = 100 * exp(cumsum(rnorm(1000, mean = 0.001, sd = 0.02)))
 #' )
-#' drawdown_table(analysis = compute_drawdown_analysis(history = prices))
-drawdown_table <- function(analysis) {
+#' generate_drawdown_table(
+#'   analysis = compute_drawdown_analysis(history = prices)
+#' )
+generate_drawdown_table <- function(analysis) {
   episodes <- analysis$episodes
   table <- data.frame(
     episodes$rank, episodes$peak_date, episodes$peak_price, episodes$trough_date, episodes$trough_price,
@@ -937,7 +940,7 @@ plot_seasonality <- function(analysis, mode = "light") {
   return(result)
 }
 ##########################################################################################
-# SEASONALITY TABLE
+# TABULATE THE SEASONALITY OF A COIN
 ##########################################################################################
 #' @title Tabulate the seasonality of a coin
 #' @description Builds a table with a row per group of [compute_seasonality_analysis()], in their natural order, with the numbers of the chart of [plot_seasonality()].
@@ -946,6 +949,7 @@ plot_seasonality <- function(analysis, mode = "light") {
 #' strongly the further they are from the middle.
 #' @param analysis the result of [compute_seasonality_analysis()]
 #' @return DT datatable
+#' @importFrom DT styleInterval datatable formatCurrency formatStyle
 #' @export
 #' @examples
 #' set.seed(1)
@@ -955,10 +959,10 @@ plot_seasonality <- function(analysis, mode = "light") {
 #'   timestamp = as.Date("2024-01-01") + 0:799,
 #'   close = 100 * exp(cumsum(rnorm(800, mean = 0.001, sd = 0.02)))
 #' )
-#' seasonality_table(
+#' generate_seasonality_table(
 #'   analysis = compute_seasonality_analysis(history = prices, period = "month")
 #' )
-seasonality_table <- function(analysis) {
+generate_seasonality_table <- function(analysis) {
   groups <- analysis$groups
   digits <- compute_return_digits(period = analysis$period)
   # week numbers sort as numbers when a header is clicked
@@ -992,7 +996,7 @@ seasonality_table <- function(analysis) {
   return(result)
 }
 ##########################################################################################
-# LISTINGS TABLE
+# TABULATE THE MARKET LISTINGS
 ##########################################################################################
 #' @title Tabulate the market listings
 #' @description Builds a sortable table of the market listings with 100 rows per page, the price in dollars and the price changes in percent.
@@ -1002,6 +1006,8 @@ seasonality_table <- function(analysis) {
 #' dark mode.
 #' @param listings the `data` of [get_listings()]
 #' @return DT datatable
+#' @importFrom stats quantile
+#' @importFrom DT JS datatable formatStyle styleInterval formatCurrency
 #' @export
 #' @examples
 #' listings <- data.frame(
@@ -1016,8 +1022,8 @@ seasonality_table <- function(analysis) {
 #'   USD_market_cap = c(2e12, 3e11, 1e9),
 #'   USD_fully_diluted_market_cap = c(2.1e12, 3e11, 1e9)
 #' )
-#' listings_table(listings = listings)
-listings_table <- function(listings) {
+#' generate_listings_table(listings = listings)
+generate_listings_table <- function(listings) {
   names(listings) <- gsub("USD_|percent_", "", names(listings))
   listings <- data.frame(listings, check.names = FALSE)
   numeric_columns <- vapply(listings, is.numeric, logical(1))

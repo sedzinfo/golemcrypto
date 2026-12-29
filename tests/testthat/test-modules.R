@@ -133,7 +133,7 @@ test_that("the about tab explains every tab and every column of the top 100 tabl
   for (tab in c("Timeseries", "Compare", "Top 100", "Treemap", "Returns calendar", "Seasonality", "Volatility", "Drawdowns")) {
     expect_match(page, paste0(">", tab, "</h3>"), fixed = TRUE, label = tab)
   }
-  for (column in setdiff(names(listings_table(listings)$x$data), " ")) {
+  for (column in setdiff(names(generate_listings_table(listings)$x$data), " ")) {
     expect_match(page, paste0("<code>", column, "</code>"), fixed = TRUE, label = column)
   }
   # the refresh intervals are filled in, and the example chart sits in the text

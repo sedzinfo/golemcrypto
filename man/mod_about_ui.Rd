@@ -14,7 +14,7 @@ mod_about_ui(id)
 }
 \description{
 Builds what each tab shows and how its numbers are calculated, from
-\code{\link[=about_text]{about_text()}}, with an example of the linear and log axes of the Compare tab where
+\code{\link[=get_about_text]{get_about_text()}}, with an example of the linear and log axes of the Compare tab where
 the text marks its place.
 }
 \examples{

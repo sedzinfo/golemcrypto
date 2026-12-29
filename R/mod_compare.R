@@ -49,7 +49,7 @@ mod_compare_ui <- function(id, coins, top_coins) {
   return(result)
 }
 ##########################################################################################
-# COMPARE TAB: SERVER
+# RUN THE COMPARE TAB
 ##########################################################################################
 #' @title Run the Compare tab
 #' @description Downloads the price history of the selected coins from the start date,
@@ -64,6 +64,7 @@ mod_compare_ui <- function(id, coins, top_coins) {
 #' @param coins data frame of coins from [get_coins()]
 #' @param dark_mode reactive returning `"light"` or `"dark"`, the mode of the app
 #' @return none; called for its side effect of registering the module server
+#' @importFrom plotly renderPlotly
 #' @keywords internal
 #' @examplesIf interactive()
 #' # the module on a page of its own, without the styles of the app;
@@ -124,7 +125,7 @@ mod_compare_server <- function(id, coins, dark_mode) {
       }
     })
 
-    output$csv <- csv_download(
+    output$csv <- generate_csv_download(
       data = reactive({
         rows <- if (is.null(base())) prices() else relative()
         csv <- data.frame(

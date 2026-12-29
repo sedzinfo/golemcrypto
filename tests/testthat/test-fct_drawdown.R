@@ -56,29 +56,29 @@ test_that("compute_drawdown_analysis() sorts the history, drops missing prices a
   expect_error(compute_drawdown_analysis(history), "coins")
 })
 
-test_that("drawdown_text() says where the coin stands", {
-  text <- drawdown_text(compute_drawdown_analysis(closes(c(100, 40, 100, 120, 60, 80))))
+test_that("generate_drawdown_text() says where the coin stands", {
+  text <- generate_drawdown_text(compute_drawdown_analysis(closes(c(100, 40, 100, 120, 60, 80))))
   expect_equal(text$now$headline, "Now: −33.3% from the all-time high, in its 2nd deepest fall")
   expect_match(text$now$points[2], "rise of +50.0% from the last close of $80.00", fixed = TRUE)
   expect_match(text$now$points[3], "Earlier falls as deep as −50.0% or deeper: 1", fixed = TRUE)
   expect_equal(text$history$headline, "Since 1 Jan 2024: 2 falls of 20% or more")
   expect_match(text$history$points[1], "The deepest: −60.0%, from $100.00 on 1 Jan 2024", fixed = TRUE)
 
-  deepest <- drawdown_text(compute_drawdown_analysis(closes(c(100, 80, 100, 120, 30, 40))))
+  deepest <- generate_drawdown_text(compute_drawdown_analysis(closes(c(100, 80, 100, 120, 30, 40))))
   expect_match(deepest$now$headline, "its deepest fall ever")
   expect_match(deepest$now$points[3], "No earlier fall went as deep")
 
-  at_high <- drawdown_text(compute_drawdown_analysis(closes(c(100, 40, 100, 120))))
+  at_high <- generate_drawdown_text(compute_drawdown_analysis(closes(c(100, 40, 100, 120))))
   expect_equal(at_high$now$headline, "Now: at an all-time high")
   expect_match(at_high$now$points[2], "The last fall of 20% or more went −60.0%", fixed = TRUE)
-  calm <- drawdown_text(compute_drawdown_analysis(closes(c(100, 90, 100, 120)), min_depth = 20))
+  calm <- generate_drawdown_text(compute_drawdown_analysis(closes(c(100, 90, 100, 120)), min_depth = 20))
   expect_match(calm$now$points[2], "no fall of 20% or more")
   expect_equal(calm$history$headline, "Since 1 Jan 2024: no fall of 20% or more")
 })
 
-test_that("drawdown_text() gives the median fall when there are enough of them", {
+test_that("generate_drawdown_text() gives the median fall when there are enough of them", {
   close <- c(100, 70, 100, 50, 100, 75, 100, 120)
-  text <- drawdown_text(compute_drawdown_analysis(closes(close)))
+  text <- generate_drawdown_text(compute_drawdown_analysis(closes(close)))
   expect_match(text$history$points[2], "The median fall: −30.0%", fixed = TRUE)
 })
 
@@ -102,8 +102,8 @@ test_that("plot_drawdowns() shades each fall and marks its trough", {
   expect_length(calm$x$layout$shapes, 0)
 })
 
-test_that("drawdown_table() lists the falls and hides the column of the current one", {
-  table <- drawdown_table(compute_drawdown_analysis(closes(c(100, 40, 100, 120, 60, 80))))
+test_that("generate_drawdown_table() lists the falls and hides the column of the current one", {
+  table <- generate_drawdown_table(compute_drawdown_analysis(closes(c(100, 40, 100, 120, 60, 80))))
   expect_s3_class(table, "datatables")
   expect_equal(nrow(table$x$data), 2)
   expect_equal(names(table$x$data)[1:6], c("#", "Peak", "High", "Trough", "Low", "Fall"))
@@ -111,7 +111,7 @@ test_that("drawdown_table() lists the falls and hides the column of the current 
   expect_equal(hidden[[1]]$targets, 10)
 })
 
-test_that("days_text() writes each number of days of a vector, 1 as one day", {
-  expect_equal(days_text(days = 1), "1 day")
-  expect_equal(days_text(days = c(1, 1234)), c("1 day", "1,234 days"))
+test_that("format_days() writes each number of days of a vector, 1 as one day", {
+  expect_equal(format_days(days = 1), "1 day")
+  expect_equal(format_days(days = c(1, 1234)), c("1 day", "1,234 days"))
 })

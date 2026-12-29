@@ -44,9 +44,9 @@ reference:
       - compute_drawdown
       - compute_drawdown_episodes
       - compute_drawdown_analysis
-      - drawdown_text
+      - generate_drawdown_text
       - compute_volatility_analysis
-      - volatility_text
+      - generate_volatility_text
       - compute_garch_fit
       - compute_garch_variance
       - compute_garch_forecast
@@ -55,7 +55,7 @@ reference:
       - compute_volume_ratio
       - compute_seasonal_returns
       - compute_seasonality_analysis
-      - seasonality_text
+      - generate_seasonality_text
   - title: Charts and tables
     contents:
       - plot_timeseries
@@ -66,9 +66,9 @@ reference:
       - plot_drawdowns
       - plot_seasonality
       - plot_treemap
-      - listings_table
-      - drawdown_table
-      - seasonality_table
+      - generate_listings_table
+      - generate_drawdown_table
+      - generate_seasonality_table
 
 # the vignettes, which r-universe shows too, in the order to read them
 articles:

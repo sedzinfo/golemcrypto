@@ -14,7 +14,7 @@ generate_file_stem <- function(label) {
   return(result)
 }
 ##########################################################################################
-# CSV DOWNLOAD
+# BUILD A DOWNLOAD HANDLER THAT SAVES A DATA FRAME AS CSV
 ##########################################################################################
 #' @title Build a download handler that saves a data frame as CSV
 #' @description Builds the `downloadHandler()` behind the CSV buttons of the app.
@@ -25,15 +25,16 @@ generate_file_stem <- function(label) {
 #' @param stem start of the file name: a character string, or a function or reactive
 #'   returning one
 #' @return [shiny::downloadHandler()], to assign to an output
+#' @importFrom utils write.csv
 #' @keywords internal
 #' @examples
 #' # in a module server, assign it to an output with a
 #' # downloadButton(ns("csv"), "CSV") in its UI: output$csv <- handler
-#' handler <- golemcrypto:::csv_download(
+#' handler <- golemcrypto:::generate_csv_download(
 #'   data = function() head(mtcars),
 #'   stem = "cars"
 #' )
-csv_download <- function(data, stem) {
+generate_csv_download <- function(data, stem) {
   result <- downloadHandler(
     filename = function() {
       paste0(if (is.function(stem)) stem() else stem, "-", format(Sys.Date()), ".csv")

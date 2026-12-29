@@ -27,7 +27,7 @@ mod_returns_calendar_ui <- function(id) {
   return(result)
 }
 ##########################################################################################
-# RETURNS CALENDAR TAB: SERVER
+# RUN THE RETURNS CALENDAR TAB
 ##########################################################################################
 #' @title Run the Returns calendar tab
 #' @description Renders the monthly returns of the coin selected in the Timeseries tab,
@@ -40,6 +40,7 @@ mod_returns_calendar_ui <- function(id) {
 #'   [mod_timeseries_server()]
 #' @param dark_mode reactive returning `"light"` or `"dark"`, the mode of the app
 #' @return none; called for its side effect of registering the module server
+#' @importFrom plotly renderPlotly
 #' @keywords internal
 #' @examplesIf interactive()
 #' # the module on a page of its own, without the styles of the app
@@ -71,7 +72,7 @@ mod_returns_calendar_server <- function(id, history, dark_mode) {
       plot_returns_calendar(calendar = calendar(), label = unique(history()$name_symbol), mode = dark_mode())
     })
 
-    output$csv <- csv_download(
+    output$csv <- generate_csv_download(
       data = reactive(data.frame(year = as.integer(rownames(calendar())), calendar(), check.names = FALSE, row.names = NULL)),
       stem = reactive(paste0(generate_file_stem(label = unique(history()$name_symbol)), "-monthly-returns"))
     )

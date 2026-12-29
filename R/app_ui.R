@@ -72,21 +72,26 @@ app_meta <- list(
   image = "https://raw.githubusercontent.com/sedzinfo/golemcrypto/main/man/figures/crypto1.png"
 )
 ##########################################################################################
-# EXTERNAL RESOURCES
+# ADD EXTERNAL RESOURCES TO THE APP
 ##########################################################################################
 #' @title Add external resources to the app
 #' @description Serves `inst/app/www` under the `www/` path and adds the description and Open
-#'   Graph tags of `app_meta`, the favicon and the stylesheet to the head of the page.
-#' @details The keep-alive script and Google Analytics are added when asked for.
+#'   Graph tags of `app_meta`, the favicon, the stylesheets and two short scripts to the head
+#'   of the page.
+#' @details One script closes the menu of a phone when a tab is picked, and the other fits the
+#'   charts of a tab to the page when the tab opens. The keep-alive script and Google Analytics
+#'   are added when asked for.
 #' @param analytics `TRUE` to add Google Analytics and its cookie banner
 #' @param keep_alive `TRUE` to add the script that pings the server every 15 seconds
 #' @return `tags$head()` tag
 #' @noRd
 #' @examples
-#' \dontrun{
-#' # called from inside app_ui():
-#' shiny::tagList(add_external_resources(analytics = FALSE, keep_alive = TRUE), bslib::page_navbar())
-#' }
+#' # what the app adds to the head of the page
+#' head <- golemcrypto:::add_external_resources(
+#'   analytics = FALSE,
+#'   keep_alive = TRUE
+#' )
+#' cat(htmltools::renderTags(head)$head)
 add_external_resources <- function(analytics = FALSE, keep_alive = TRUE) {
   addResourcePath("www", app_sys("app/www"))
   result <- tags$head(
@@ -109,6 +114,16 @@ add_external_resources <- function(analytics = FALSE, keep_alive = TRUE) {
         var menu = document.querySelector('.navbar-collapse.show');
         if (menu && e.target.closest('.navbar-collapse a[data-bs-toggle=\"tab\"]'))
           bootstrap.Collapse.getOrCreateInstance(menu).hide();
+      });"
+    )),
+    # a chart drawn while its tab is hidden, because the visitor left the tab before it had loaded
+    # or right after a switch of the color mode, is 700 px wide, plotly's default, and stays so:
+    # fit the charts of a tab to the page when the tab opens
+    tags$script(HTML(
+      "document.addEventListener('shown.bs.tab', function () {
+        document.querySelectorAll('.tab-pane.active .js-plotly-plot').forEach(function (chart) {
+          Plotly.Plots.resize(chart);
+        });
       });"
     )),
     if (keep_alive) tags$script(src = paste0(shared_url, "keep_alive.js")),

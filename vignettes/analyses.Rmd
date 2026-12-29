@@ -22,11 +22,11 @@ knitr::opts_chunk$set(eval = online)
 
 `r if (!online) "> The prices could not be downloaded when this page was built, so the code is shown without its results."`
 
-The Volatility, Drawdowns and Seasonality tabs of the [golemcrypto app](https://sedzinfo-golemcrypto.share.connect.posit.cloud/) work the same way in R. An `_analysis()` function does the calculations, and its result goes to three functions:
+The Volatility, Drawdowns and Seasonality tabs of the [golemcrypto app](https://sedzinfo-golemcrypto.share.connect.posit.cloud/) work the same way in R. A `compute_*_analysis()` function does the calculations, and its result goes to three functions:
 
-- `_text()` sums it up in sentences, as the app does above its charts;
-- `plot_` draws its chart;
-- `_table()`, for drawdowns and seasonality, shows its numbers as a sortable table.
+- `generate_*_text()` sums it up in sentences, as the app does below its charts;
+- `plot_*()` draws its chart;
+- `generate_*_table()`, for drawdowns and seasonality, shows its numbers as a sortable table.
 
 All three analyses compare the present with a coin's past, so pass them the whole history. [Price charts in R](golemcrypto.html) shows how to find coins and download their prices.
 
@@ -51,12 +51,12 @@ where $e_t$ is the return of day $t$ minus its mean, and the model is fitted wit
 
 ```{r volatility}
 analysis <- compute_volatility_analysis(history = btc)
-text <- volatility_text(analysis = analysis)
+text <- generate_volatility_text(analysis = analysis)
 text$month$headline
 writeLines(strwrap(paste("-", text$month$points), width = 70, exdent = 2))
 ```
 
-`volatility_text()` has two more parts, `$recent` for the last 2 days and `$forecast` for the next 7. Each has a `headline` and `points`, a character vector of sentences. The numbers behind the sentences are in the analysis, such as the forecast ranges of the next closes:
+`generate_volatility_text()` has two more parts, `$recent` for the last 2 days and `$forecast` for the next 7. Each has a `headline` and `points`, a character vector of sentences. The numbers behind the sentences are in the analysis, such as the forecast ranges of the next closes:
 
 ```{r forecast}
 analysis$forecast$days
@@ -82,8 +82,8 @@ The arguments of `compute_volatility_analysis()` change the periods. For example
 
 ```{r volatility-week}
 week <- compute_volatility_analysis(history = btc, month_days = 7, recent_days = 1)
-volatility_text(analysis = week)$month$headline
-volatility_text(analysis = week)$recent$headline
+generate_volatility_text(analysis = week)$month$headline
+generate_volatility_text(analysis = week)$recent$headline
 ```
 
 `plot_volatility()` takes `days` for the days of the middle panel and `context_days` for the closes before the forecast, which `plot_forecast()` takes too. The length and the probability of the forecast are set in `compute_volatility_analysis()`, with `forecast_days` and `level`. For example, the next 14 days with 90% ranges, after the last 60 closes:
@@ -99,7 +99,7 @@ plot_forecast(analysis = two_weeks, context_days = 60)
 
 ```{r drawdowns}
 falls <- compute_drawdown_analysis(history = btc)
-now <- drawdown_text(analysis = falls)$now
+now <- generate_drawdown_text(analysis = falls)$now
 now$headline
 writeLines(strwrap(paste("-", now$points), width = 70, exdent = 2))
 ```
@@ -121,12 +121,12 @@ head(falls$episodes[, columns])
 plot_drawdowns(analysis = falls)
 ```
 
-`drawdown_table()` shows the same falls as a sortable table:
+`generate_drawdown_table()` shows the same falls as a sortable table:
 
 <!-- on a phone the tables are wider than the page: they scroll sideways -->
 ::: {style="overflow-x: auto;"}
 ```{r drawdown-table}
-drawdown_table(analysis = falls)
+generate_drawdown_table(analysis = falls)
 ```
 :::
 
@@ -155,7 +155,7 @@ and its p-value comes from a chi-squared distribution with $k - 1$ degrees of fr
 
 ```{r seasonality}
 months <- compute_seasonality_analysis(history = btc, period = "month")
-text <- seasonality_text(analysis = months)
+text <- generate_seasonality_text(analysis = months)
 text$groups$headline
 text$chance$headline
 ```
@@ -168,11 +168,11 @@ The `$points` of each part give the details, such as the p-value of the test and
 plot_seasonality(analysis = months)
 ```
 
-`seasonality_table()` shows the numbers as a table:
+`generate_seasonality_table()` shows the numbers as a table:
 
 ::: {style="overflow-x: auto;"}
 ```{r seasonality-table}
-seasonality_table(analysis = months)
+generate_seasonality_table(analysis = months)
 ```
 :::
 
@@ -186,8 +186,8 @@ and the calendar effects, for example the turn of the month, whose two groups ar
 
 ```{r seasonality-turn}
 turn <- compute_seasonality_analysis(history = btc, period = "turn")
-seasonality_text(analysis = turn)$groups$headline
-seasonality_text(analysis = turn)$chance$headline
+generate_seasonality_text(analysis = turn)$groups$headline
+generate_seasonality_text(analysis = turn)$chance$headline
 ```
 
 ## Dark mode and saving
@@ -196,5 +196,5 @@ Like the price charts, every `plot_` function takes `mode = "dark"` for a dark p
 
 ```{r save, eval = FALSE}
 htmlwidgets::saveWidget(plot_drawdowns(analysis = falls), "drawdowns.html")
-htmlwidgets::saveWidget(drawdown_table(analysis = falls), "drawdowns_table.html")
+htmlwidgets::saveWidget(generate_drawdown_table(analysis = falls), "drawdowns_table.html")
 ```

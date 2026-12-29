@@ -134,13 +134,13 @@ plot_returns_calendar(calendar = compute_monthly_returns(history = btc), label =
 # is the recent volatility normal? (needs more than a year of history)
 btc_all <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
 analysis <- compute_volatility_analysis(history = btc_all)
-volatility_text(analysis = analysis)
+generate_volatility_text(analysis = analysis)
 analysis$forecast$days   # the 95% range of the next 7 closes
 plot_volatility(analysis = analysis)
 
 # how far below its all-time high, against its earlier falls
 falls <- compute_drawdown_analysis(history = btc_all)
-drawdown_text(analysis = falls)
+generate_drawdown_text(analysis = falls)
 falls$episodes   # the falls of 20% or more, the deepest first
 plot_drawdowns(analysis = falls)
 
@@ -154,12 +154,12 @@ plot_compare(prices = compute_relative_prices(prices = compute_normalized_prices
              base = "Bitcoin (BTC)")
 
 # calendar effects: the "turn" of the month, the "santa" rally, Sell in May ("half")
-seasonality_text(analysis = compute_seasonality_analysis(history = btc_all, period = "turn"))
+generate_seasonality_text(analysis = compute_seasonality_analysis(history = btc_all, period = "turn"))
 
 # the top 100 coins, which needs the API key
 listings <- get_listings()$data
 plot_treemap(listings = listings)
-listings_table(listings = listings)
+generate_listings_table(listings = listings)
 ```
 
 Coins are picked by their label, such as `"Bitcoin (BTC)"`, and `get_coins()$name_symbol` lists all of them. Downloads are reused: the price histories and the list of coins are kept on disk between R sessions (see [Data Source](#data-source)), and the listings for 10 minutes.

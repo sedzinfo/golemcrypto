@@ -171,7 +171,7 @@ compute_garch_fit <- function(r) {
   return(result)
 }
 ##########################################################################################
-# MOVE VERDICT
+# DESCRIBE HOW RARE A MOVE IS
 ##########################################################################################
 #' @title Describe how rare a move is
 #' @description Describes a move in words, by how often a move that large happens.
@@ -183,17 +183,17 @@ compute_garch_fit <- function(r) {
 #' @return character string such as "rare fall", or `NA`
 #' @keywords internal
 #' @examples
-#' golemcrypto:::move_verdict(
+#' golemcrypto:::generate_move_verdict(
 #'   one_in_days = c(12, 400, 5000),
 #'   up = c(TRUE, FALSE, FALSE)
 #' )
-move_verdict <- function(one_in_days, up) {
+generate_move_verdict <- function(one_in_days, up) {
   word <- cut(one_in_days, c(-Inf, 30, year_days, 10 * year_days, Inf), c("normal", "unusual", "rare", "very rare"), right = FALSE)
   result <- ifelse(is.na(one_in_days), NA_character_, paste(word, ifelse(up, "rise", "fall")))
   return(result)
 }
 ##########################################################################################
-# VOLATILITY LEVEL
+# NAME THE VOLATILITY LEVEL FROM ITS PERCENTILE
 ##########################################################################################
 #' @title Name the volatility level from its percentile
 #' @description Names a volatility by where it falls among the coin's past periods of the
@@ -204,8 +204,8 @@ move_verdict <- function(one_in_days, up) {
 #'   and "extreme" above it
 #' @keywords internal
 #' @examples
-#' golemcrypto:::volatility_level(percentile = c(40, 70, 90, 99))
-volatility_level <- function(percentile) {
+#' golemcrypto:::generate_volatility_level(percentile = c(40, 70, 90, 99))
+generate_volatility_level <- function(percentile) {
   result <- as.character(cut(percentile, c(-Inf, 60, 85, 95, Inf), c("normal", "elevated", "high", "extreme")))
   return(result)
 }
@@ -412,23 +412,23 @@ compute_volume_ratio <- function(volume, days = 30) {
   return(result)
 }
 ##########################################################################################
-# VOLUME VERDICT
+# DESCRIBE HOW RARE A VOLUME IS
 ##########################################################################################
 #' @title Describe how rare a volume is
 #' @description Describes a volume in words, by how often a volume that far from usual
 #' comes.
 #' @param one_in_days a volume this far from usual comes about once in so many days
 #' @return "normal", "unusual", "rare" or "very rare", with the thresholds of
-#'   [move_verdict()], or `NA`
+#'   [generate_move_verdict()], or `NA`
 #' @keywords internal
 #' @examples
-#' golemcrypto:::volume_verdict(one_in_days = c(10, 100, 1000, 5000))
-volume_verdict <- function(one_in_days) {
+#' golemcrypto:::generate_volume_verdict(one_in_days = c(10, 100, 1000, 5000))
+generate_volume_verdict <- function(one_in_days) {
   result <- as.character(cut(one_in_days, c(-Inf, 30, year_days, 10 * year_days, Inf), c("normal", "unusual", "rare", "very rare"), right = FALSE))
   return(result)
 }
 ##########################################################################################
-# VOLATILITY ANALYSIS
+# ANALYZE THE VOLATILITY OF A COIN
 ##########################################################################################
 #' @title Analyze the volatility of a coin
 #' @description Analyzes whether the recent volatility of a coin is normal, from the daily
@@ -515,6 +515,8 @@ volume_verdict <- function(one_in_days) {
 #'     percent);
 #'   * `settings`: `month_days`, `recent_days`, `garch_years`, `forecast_days`, `level` and
 #'     `volume_days`
+#' @importFrom stats sd median var var.test fligner.test quantile
+#' @importFrom utils tail head
 #' @export
 #' @examples
 #' # a coin of 1,500 days;
@@ -529,17 +531,17 @@ volume_verdict <- function(one_in_days) {
 #' analysis$month$level
 #' analysis$recent$days
 #' analysis$forecast$days
-#' volatility_text(analysis = analysis)
+#' generate_volatility_text(analysis = analysis)
 #' # the volatility of the last week, and the move of the last day
 #' week <- compute_volatility_analysis(
 #'   history = history,
 #'   month_days = 7,
 #'   recent_days = 1
 #' )
-#' volatility_text(analysis = week)$month$headline
+#' generate_volatility_text(analysis = week)$month$headline
 compute_volatility_analysis <- function(history, month_days = 30, recent_days = 2, garch_years = 4,
-                                forecast_days = 7, level = 0.95, volume_days = 30) {
-  check_one_coin(history = history)
+                                        forecast_days = 7, level = 0.95, volume_days = 30) {
+  check_one(history = history)
   history <- history[is.finite(history$close) & history$close > 0, ]
   r <- diff(log(history$close))
   dates <- history$timestamp[-1]
@@ -575,7 +577,7 @@ compute_volatility_analysis <- function(history, month_days = 30, recent_days = 
     volatility_year_before = 100 * stats::sd(year_before) * sqrt(year_days),
     volatility_median = 100 * stats::median(volatility_month, na.rm = TRUE),
     volatility_percentile = volatility_percentile,
-    level = volatility_level(percentile = volatility_percentile),
+    level = generate_volatility_level(percentile = volatility_percentile),
     variance_ratio = stats::var(last_month) / stats::var(year_before),
     p_f = p_value(function() stats::var.test(last_month, year_before, alternative = "greater")),
     p_fligner = p_value(function() stats::fligner.test(list(year_before, last_month))),
@@ -803,29 +805,31 @@ str_and_list <- function(x) {
   }
   return(result)
 }
+##########################################################################################
+# WRITE A DATE SHORT
+##########################################################################################
 #' @title Write a date short
 #' @description Writes a date as the day and the abbreviated month, such as 9 Nov.
 #' @param date date vector
 #' @return character vector
 #' @noRd
 #' @examples
-#' \dontrun{
-#' short_date(date = as.Date("2021-11-09"))
-#' }
-short_date <- function(date) {
+#' golemcrypto:::format_short_date(date = as.Date("2021-11-09"))
+format_short_date <- function(date) {
   result <- paste(as.integer(format(date, "%d")), month.abb[as.integer(format(date, "%m"))])
   return(result)
 }
-#' @title Write an amount of money short
-#' @description Writes an amount in dollars with the unit of its size: tn, bn, m or k.
-#' @param x numeric vector of amounts
+##########################################################################################
+# WRITE A VOLUME IN WORDS
+##########################################################################################
+#' @title Write a volume in words
+#' @description Writes a volume in dollars with the unit of its size: tn, bn, m or k.
+#' @param x numeric vector of volumes
 #' @return character vector
 #' @noRd
 #' @examples
-#' \dontrun{
-#' money_text(x = c(3.4e9, 950))
-#' }
-money_text <- function(x) {
+#' golemcrypto:::format_volume(x = c(3.4e9, 950))
+format_volume <- function(x) {
   units <- c(tn = 1e12, bn = 1e9, m = 1e6, k = 1e3)
   result <- vapply(x, function(value) {
     i <- which(value >= units)[1]
@@ -833,16 +837,17 @@ money_text <- function(x) {
   }, character(1), USE.NAMES = FALSE)
   return(result)
 }
+##########################################################################################
+# WRITE A PRICE
+##########################################################################################
 #' @title Write a price
 #' @description Writes a price in dollars with the decimals that suit its size.
 #' @param x numeric vector of prices
 #' @return character vector
 #' @noRd
 #' @examples
-#' \dontrun{
-#' price_text(x = c(64250.5, 0.00012345))
-#' }
-price_text <- function(x) {
+#' golemcrypto:::format_price(x = c(64250.5, 0.00012345))
+format_price <- function(x) {
   result <- vapply(x, function(value) {
     if (value >= 1000) {
       paste0("$", format_number(x = value, digits = 0))
@@ -855,7 +860,7 @@ price_text <- function(x) {
   return(result)
 }
 ##########################################################################################
-# HOW OFTEN
+# DESCRIBE HOW OFTEN SOMETHING HAPPENS
 ##########################################################################################
 #' @title Describe how often something happens
 #' @description Describes in words how many times a year something happens.
@@ -863,8 +868,8 @@ price_text <- function(x) {
 #' @return character string such as "about 3 times a year" or "about once every 4 years"
 #' @keywords internal
 #' @examples
-#' golemcrypto:::how_often(per_year = c(0, 0.25, 3))
-how_often <- function(per_year) {
+#' golemcrypto:::format_how_often(per_year = c(0, 0.25, 3))
+format_how_often <- function(per_year) {
   result <- vapply(per_year, function(f) {
     if (is.na(f)) {
       NA_character_
@@ -881,7 +886,7 @@ how_often <- function(per_year) {
   return(result)
 }
 ##########################################################################################
-# VOLATILITY TEXT
+# DESCRIBE A VOLATILITY ANALYSIS IN WORDS
 ##########################################################################################
 #' @title Describe a volatility analysis in words
 #' @description Builds sentences from the numbers of [compute_volatility_analysis()], for the
@@ -898,8 +903,8 @@ how_often <- function(per_year) {
 #'   close = 100 * exp(cumsum(rnorm(1500, sd = 0.03)))
 #' )
 #' analysis <- compute_volatility_analysis(history = history)
-#' volatility_text(analysis = analysis)
-volatility_text <- function(analysis) {
+#' generate_volatility_text(analysis = analysis)
+generate_volatility_text <- function(analysis) {
   m <- analysis$month
   since <- format(analysis$first_date, "%Y")
   days <- analysis$settings$month_days
@@ -937,7 +942,7 @@ volatility_text <- function(analysis) {
       comparison,
       sprintf(
         "The largest day, %s (%s%%), was %s standard deviations of the year before: %s, as days that large come %s.",
-        short_date(date = m$biggest_date), format_signed(x = m$biggest_pct, digits = 2), format_number(x = m$biggest_sigma), big_word, how_often(per_year = m$biggest_per_year)
+        format_short_date(date = m$biggest_date), format_signed(x = m$biggest_pct, digits = 2), format_number(x = m$biggest_sigma), big_word, format_how_often(per_year = m$biggest_per_year)
       ),
       sprintf(
         "The return of the %d days, %s%%, is in the %s percentile of all %d-day periods: %s.",
@@ -949,18 +954,18 @@ volatility_text <- function(analysis) {
   r <- analysis$recent
   k <- analysis$settings$recent_days
   up <- r$return_pct > 0
-  day_moves <- paste0(short_date(date = r$days$date), " ", format_signed(x = r$days$return_pct, digits = 2), "%", collapse = ", ")
+  day_moves <- paste0(format_short_date(date = r$days$date), " ", format_signed(x = r$days$return_pct, digits = 2), "%", collapse = ", ")
   # without the model, the rarity comes from the moves in standard deviations of their year before
   one_in <- if (is.na(r$one_in_days)) year_days / r$z_per_year else r$one_in_days
   points <- c(
     if (k > 1) sprintf("Day by day: %s.", day_moves),
     sprintf(
       "Since %s, %s moves this large came %s (the %s percentile).",
-      since, if (k == 1) "daily" else paste0(k, "-day"), how_often(per_year = r$per_year), format_ordinal(x = r$percentile)
+      since, if (k == 1) "daily" else paste0(k, "-day"), format_how_often(per_year = r$per_year), format_ordinal(x = r$percentile)
     ),
     sprintf(
       "Against the volatility of the year before, the move is %s standard deviations, which came %s.",
-      format_signed(x = r$z), how_often(per_year = r$z_per_year)
+      format_signed(x = r$z), format_how_often(per_year = r$z_per_year)
     )
   )
   if (!is.na(r$garch_z)) {
@@ -976,9 +981,9 @@ volatility_text <- function(analysis) {
       d <- r$days[worst, ]
       points <- c(points, sprintf(
         "The most extreme single day, %s (%s%%), was %s standard deviations: %s, about 1 in %s days (%s).",
-        short_date(date = d$date), format_signed(x = d$return_pct, digits = 2), format_signed(x = d$garch_z),
-        str_with_article(x = move_verdict(one_in_days = d$one_in_days, up = d$garch_z > 0)),
-        format_number(x = d$one_in_days, digits = 0), how_often(per_year = year_days / d$one_in_days)
+        format_short_date(date = d$date), format_signed(x = d$return_pct, digits = 2), format_signed(x = d$garch_z),
+        str_with_article(x = generate_move_verdict(one_in_days = d$one_in_days, up = d$garch_z > 0)),
+        format_number(x = d$one_in_days, digits = 0), format_how_often(per_year = year_days / d$one_in_days)
       ))
     }
   }
@@ -987,43 +992,44 @@ volatility_text <- function(analysis) {
     d <- v[which.max(v$volume_one_in_days), ]
     verdict <- sprintf(
       "%s for the coin, as volume that far %s its month came %s.",
-      volume_verdict(one_in_days = d$volume_one_in_days), if (d$volume_ratio >= 1) "above" else "below", how_often(per_year = year_days / d$volume_one_in_days)
+      generate_volume_verdict(one_in_days = d$volume_one_in_days), if (d$volume_ratio >= 1) "above" else "below", format_how_often(per_year = year_days / d$volume_one_in_days)
     )
     # a week of volumes and ratios is too long a list: their range and the most unusual day
     points <- c(points, if (k <= 3) {
       sprintf(
         "Volume: %s, %s times the median of the %d days before; %s is %s",
-        str_and_list(x = paste(short_date(date = v$date), money_text(x = v$volume))),
-        str_and_list(x = format_number(x = v$volume_ratio)), analysis$settings$volume_days, short_date(date = d$date), verdict
+        str_and_list(x = paste(format_short_date(date = v$date), format_volume(x = v$volume))),
+        str_and_list(x = format_number(x = v$volume_ratio)), analysis$settings$volume_days, format_short_date(date = d$date), verdict
       )
     } else {
       sprintf(
         "Volume: %s to %s times the median of the %d days before each day; the most unusual, %s (%s, %s times), is %s",
-        format_number(x = min(v$volume_ratio)), format_number(x = max(v$volume_ratio)), analysis$settings$volume_days, short_date(date = d$date),
-        money_text(x = d$volume), format_number(x = d$volume_ratio), verdict
+        format_number(x = min(v$volume_ratio)), format_number(x = max(v$volume_ratio)), analysis$settings$volume_days, format_short_date(date = d$date),
+        format_volume(x = d$volume), format_number(x = d$volume_ratio), verdict
       )
     })
   }
   recent <- list(
     headline = if (k == 1) {
-      sprintf("Last day, %s: %s%%, %s", short_date(date = r$days$date), format_signed(x = r$return_pct), str_with_article(x = move_verdict(one_in_days = one_in, up = up)))
+      sprintf("Last day, %s: %s%%, %s", format_short_date(date = r$days$date), format_signed(x = r$return_pct), str_with_article(x = generate_move_verdict(one_in_days = one_in, up = up)))
     } else {
-      sprintf("Last %d days: %s%% together, %s", k, format_signed(x = r$return_pct), str_with_article(x = move_verdict(one_in_days = one_in, up = up)))
+      sprintf("Last %d days: %s%% together, %s", k, format_signed(x = r$return_pct), str_with_article(x = generate_move_verdict(one_in_days = one_in, up = up)))
     },
     points = points
   )
 
-  result <- list(month = month, recent = recent, forecast = forecast_text(analysis = analysis, p_text = p_text))
+  result <- list(month = month, recent = recent, forecast = generate_forecast_text(analysis = analysis, p_text = p_text))
   return(result)
 }
 ##########################################################################################
-# FORECAST TEXT
+# DESCRIBE THE FORECAST AND THE VALUE AT RISK IN WORDS
 ##########################################################################################
 #' @title Describe the forecast and the value at risk in words
-#' @description Builds the third card of the Volatility tab, see [volatility_text()].
+#' @description Builds the third card of the Volatility tab, see [generate_volatility_text()].
 #' @param analysis result of [compute_volatility_analysis()]
 #' @param p_text function that formats a p-value
 #' @return list with a `headline` and `points`, a character vector of sentences
+#' @importFrom utils tail
 #' @keywords internal
 #' @examples
 #' set.seed(1)
@@ -1033,8 +1039,8 @@ volatility_text <- function(analysis) {
 #'   close = 100 * exp(cumsum(rnorm(1500, sd = 0.03)))
 #' )
 #' analysis <- compute_volatility_analysis(history = history)
-#' golemcrypto:::forecast_text(analysis = analysis, p_text = format)
-forecast_text <- function(analysis, p_text) {
+#' golemcrypto:::generate_forecast_text(analysis = analysis, p_text = format)
+generate_forecast_text <- function(analysis, p_text) {
   level <- round(100 * analysis$settings$level)
   worst <- 100 - level
   h <- analysis$history_risk
@@ -1058,11 +1064,11 @@ forecast_text <- function(analysis, p_text) {
   ratio <- f$sigma / f$sigma_long_run
   long_run <- sprintf("its long-run level of the last %d years", analysis$settings$garch_years)
   trend <- if (abs(ratio - 1) < 0.05) {
-    sprintf("The model expects the volatility on %s to be close to %s.", short_date(date = first$date), long_run)
+    sprintf("The model expects the volatility on %s to be close to %s.", format_short_date(date = first$date), long_run)
   } else {
     sprintf(
       "The model expects the volatility on %s to be %s%% %s %s: it should %s, halfway in %s days.",
-      short_date(date = first$date), format_number(x = 100 * abs(ratio - 1), digits = 0), if (ratio > 1) "above" else "below", long_run,
+      format_short_date(date = first$date), format_number(x = 100 * abs(ratio - 1), digits = 0), if (ratio > 1) "above" else "below", long_run,
       if (ratio > 1) "ease" else "rise toward it", format_number(x = f$half_life, digits = 0)
     )
   }
@@ -1078,18 +1084,18 @@ forecast_text <- function(analysis, p_text) {
   result <- list(
     headline = sprintf(
       "Expected move on %s (%d%% range): %s%% to %s%%",
-      short_date(date = first$date), level, format_signed(x = change(first$low)), format_signed(x = change(first$high))
+      format_short_date(date = first$date), level, format_signed(x = change(first$low)), format_signed(x = change(first$high))
     ),
     points = c(
       sprintf(
         "Over the next %d days, to %s (%d%% range): %s%% to %s%%, a close between %s and %s.",
-        nrow(f$days), short_date(date = last$date), level, format_signed(x = change(last$low)), format_signed(x = change(last$high)),
-        price_text(x = last$low), price_text(x = last$high)
+        nrow(f$days), format_short_date(date = last$date), level, format_signed(x = change(last$low)), format_signed(x = change(last$high)),
+        format_price(x = last$low), format_price(x = last$high)
       ),
       trend,
       sprintf(
         "Value at risk: on 1 day in %d, the loss on %s would exceed %s%%, and average %s%% on those days (the %d%% VaR and expected shortfall).",
-        round(100 / worst), short_date(date = first$date), format_number(x = f$var), format_number(x = f$es), level
+        round(100 / worst), format_short_date(date = first$date), format_number(x = f$var), format_number(x = f$es), level
       ),
       last_year,
       sprintf(

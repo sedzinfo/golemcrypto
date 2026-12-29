@@ -24,7 +24,7 @@ knitr::opts_chunk$set(eval = online)
 
 `r if (!online) "> This page was built without a CoinMarketCap API key, so the code is shown without its results."`
 
-The Top 100 and Treemap tabs of the [golemcrypto app](https://sedzinfo-golemcrypto.share.connect.posit.cloud/) show the coins with the largest market cap. In R, `get_listings()` downloads them, `plot_treemap()` draws the treemap and `listings_table()` shows the table.
+The Top 100 and Treemap tabs of the [golemcrypto app](https://sedzinfo-golemcrypto.share.connect.posit.cloud/) show the coins with the largest market cap. In R, `get_listings()` downloads them, `plot_treemap()` draws the treemap and `generate_listings_table()` shows the table.
 
 ## Set up an API key
 
@@ -70,12 +70,12 @@ plot_treemap(listings = listings$data)
 
 ## Table
 
-`listings_table()` shows the listings as a sortable table. Losses are shaded red and gains green, more strongly the larger the change:
+`generate_listings_table()` shows the listings as a sortable table. Losses are shaded red and gains green, more strongly the larger the change:
 
 <!-- the table is wider than the page: it scrolls sideways instead of running over the side bar -->
 ::: {style="overflow-x: auto;"}
 ```{r table}
-listings_table(listings = listings$data)
+generate_listings_table(listings = listings$data)
 ```
 :::
 

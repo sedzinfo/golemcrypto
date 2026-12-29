@@ -146,7 +146,7 @@ generate_button_colors <- function(mode) {
   return(result)
 }
 ##########################################################################################
-# ONE COIN CHECK
+# STOP WHEN A PRICE HISTORY HOLDS MORE THAN ONE COIN
 ##########################################################################################
 #' @title Stop when a price history holds more than one coin
 #' @description Stops with a clear error when a price history holds several coins, for the
@@ -156,8 +156,8 @@ generate_button_colors <- function(mode) {
 #' @keywords internal
 #' @examples
 #' history <- data.frame(name_symbol = c("Alpha (A)", "Beta (B)"))
-#' try(golemcrypto:::check_one_coin(history = history))
-check_one_coin <- function(history) {
+#' try(golemcrypto:::check_one(history = history))
+check_one <- function(history) {
   coins <- unique(history$name_symbol)
   if (length(coins) > 1) {
     stop(
@@ -183,7 +183,7 @@ compute_minutes_since <- function(time) {
   return(result)
 }
 ##########################################################################################
-# UPDATED TEXT
+# BUILD THE TEXT WITH THE SOURCE AND TIME OF THE MARKET LISTINGS
 ##########################################################################################
 #' @title Build the text with the source and time of the market listings
 #' @description Builds a text such as "Data: CoinMarketCap, updated 14:32", followed by the
@@ -196,12 +196,12 @@ compute_minutes_since <- function(time) {
 #'   `problem`, or `NULL` when there is no `time`
 #' @keywords internal
 #' @examples
-#' golemcrypto:::updated_text(time = Sys.time())
-#' golemcrypto:::updated_text(
+#' golemcrypto:::generate_updated_text(time = Sys.time())
+#' golemcrypto:::generate_updated_text(
 #'   time = Sys.time(),
 #'   problem = "The market data cannot be downloaded right now."
 #' )
-updated_text <- function(time, problem = NULL) {
+generate_updated_text <- function(time, problem = NULL) {
   if (is.null(time)) {
     return(NULL)
   }
@@ -214,8 +214,8 @@ updated_text <- function(time, problem = NULL) {
 #' @title Build one card of a summary in words
 #' @description Builds a card of the Volatility and Drawdowns tabs: a headline and a list of
 #'   sentences.
-#' @param part list with a `headline` and `points`, as in the results of [volatility_text()]
-#'   and [drawdown_text()]
+#' @param part list with a `headline` and `points`, as in the results of [generate_volatility_text()]
+#'   and [generate_drawdown_text()]
 #' @return `bslib::card()`
 #' @keywords internal
 #' @examples

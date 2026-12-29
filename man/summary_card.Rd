@@ -7,8 +7,8 @@
 summary_card(part)
 }
 \arguments{
-\item{part}{list with a \code{headline} and \code{points}, as in the results of \code{\link[=volatility_text]{volatility_text()}}
-and \code{\link[=drawdown_text]{drawdown_text()}}}
+\item{part}{list with a \code{headline} and \code{points}, as in the results of \code{\link[=generate_volatility_text]{generate_volatility_text()}}
+and \code{\link[=generate_drawdown_text]{generate_drawdown_text()}}}
 }
 \value{
 \code{bslib::card()}

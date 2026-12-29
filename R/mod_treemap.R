@@ -25,7 +25,7 @@ mod_treemap_ui <- function(id) {
   return(result)
 }
 ##########################################################################################
-# TREEMAP TAB: SERVER
+# RUN THE TREEMAP TAB
 ##########################################################################################
 #' @title Run the Treemap tab
 #' @description Renders the time of the last listings download and the treemap, and serves
@@ -37,6 +37,8 @@ mod_treemap_ui <- function(id) {
 #' @param listings reactive returning the result of [get_listings()]
 #' @param dark_mode reactive returning `"light"` or `"dark"`, the mode of the app
 #' @return none; called for its side effect of registering the module server
+#' @importFrom plotly renderPlotly
+#' @importFrom utils head
 #' @keywords internal
 #' @examplesIf interactive()
 #' # the module on a page of its own, without the styles of the app
@@ -70,12 +72,12 @@ mod_treemap_ui <- function(id) {
 #' shiny::shinyApp(ui = ui, server = server)
 mod_treemap_server <- function(id, listings, dark_mode) {
   result <- moduleServer(id, function(input, output, session) {
-    output$updated <- renderText(updated_text(time = listings()$time, problem = listings()$problem))
+    output$updated <- renderText(generate_updated_text(time = listings()$time, problem = listings()$problem))
     output$plot <- plotly::renderPlotly({
       validate(need(listings()$data, listings()$problem))
       plot_treemap(listings = listings()$data, mode = dark_mode())
     })
-    output$csv <- csv_download(
+    output$csv <- generate_csv_download(
       data = reactive({
         req(listings()$data)
         top <- utils::head(listings()$data, 100)

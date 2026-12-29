@@ -18,12 +18,15 @@ export(compute_seasonal_returns)
 export(compute_seasonality_analysis)
 export(compute_volatility_analysis)
 export(compute_volume_ratio)
-export(drawdown_table)
-export(drawdown_text)
+export(generate_drawdown_table)
+export(generate_drawdown_text)
+export(generate_listings_table)
+export(generate_seasonality_table)
+export(generate_seasonality_text)
+export(generate_volatility_text)
 export(get_coins)
 export(get_history)
 export(get_listings)
-export(listings_table)
 export(plot_compare)
 export(plot_drawdowns)
 export(plot_forecast)
@@ -33,10 +36,20 @@ export(plot_timeseries)
 export(plot_treemap)
 export(plot_volatility)
 export(run_app)
-export(seasonality_table)
-export(seasonality_text)
-export(volatility_text)
 import(shiny)
+importFrom(DT,
+  JS,
+  datatable,
+  formatCurrency,
+  formatStyle,
+  renderDT,
+  styleEqual,
+  styleInterval
+)
+importFrom(bslib,
+  breakpoints,
+  layout_columns
+)
 importFrom(htmlwidgets,onRender)
 importFrom(plotly,
   "%>%",
@@ -45,10 +58,21 @@ importFrom(plotly,
   config,
   layout,
   plot_ly,
+  plotlyOutput,
+  renderPlotly,
   subplot
 )
 importFrom(stats,
+  fligner.test,
+  median,
   quantile,
-  setNames
+  sd,
+  setNames,
+  var,
+  var.test
 )
-importFrom(utils,tail)
+importFrom(utils,
+  head,
+  tail,
+  write.csv
+)

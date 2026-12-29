@@ -40,7 +40,7 @@ mod_drawdowns_ui <- function(id) {
   return(result)
 }
 ##########################################################################################
-# DRAWDOWNS TAB: SERVER
+# RUN THE DRAWDOWNS TAB
 ##########################################################################################
 #' @title Run the Drawdowns tab
 #' @description Analyzes the falls of the coin selected in the Timeseries tab from its
@@ -53,6 +53,9 @@ mod_drawdowns_ui <- function(id) {
 #'   [mod_timeseries_server()]
 #' @param dark_mode reactive returning `"light"` or `"dark"`, the mode of the app
 #' @return none; called for its side effect of registering the module server
+#' @importFrom bslib layout_columns breakpoints
+#' @importFrom plotly renderPlotly
+#' @importFrom DT renderDT
 #' @keywords internal
 #' @examplesIf interactive()
 #' # the module on a page of its own, without the styles of the app
@@ -82,7 +85,7 @@ mod_drawdowns_server <- function(id, history, dark_mode) {
     })
 
     output$summary <- renderUI({
-      text <- drawdown_text(analysis = analysis())
+      text <- generate_drawdown_text(analysis = analysis())
       bslib::layout_columns(
         col_widths = bslib::breakpoints(sm = 12, lg = 6),
         class = "mt-2",
@@ -93,9 +96,9 @@ mod_drawdowns_server <- function(id, history, dark_mode) {
 
     output$plot <- plotly::renderPlotly(plot_drawdowns(analysis = analysis(), mode = dark_mode()))
 
-    output$table <- DT::renderDT(drawdown_table(analysis = analysis()))
+    output$table <- DT::renderDT(generate_drawdown_table(analysis = analysis()))
 
-    output$csv <- csv_download(
+    output$csv <- generate_csv_download(
       data = reactive(compute_drawdown_falls(analysis = analysis())),
       stem = reactive(paste0(generate_file_stem(label = analysis()$coin), "-drawdowns"))
     )

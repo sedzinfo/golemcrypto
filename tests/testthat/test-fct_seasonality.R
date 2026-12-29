@@ -69,7 +69,7 @@ test_that("compute_seasonality_analysis() sums up each group and finds a real di
   expect_equal(c(groups$best_pct[1], groups$worst_pct[2]), c(10, -1))
   expect_equal(analysis$all$returns, 69)
   expect_lt(analysis$p_value, 0.001)
-  text <- seasonality_text(analysis)
+  text <- generate_seasonality_text(analysis)
   expect_match(text$groups$headline, "Best day: Monday, mean +10.00%", fixed = TRUE)
   expect_match(text$groups$points[1], "Monday: mean +10.00%, median +10.00%, up 9 of 9 times (100%).", fixed = TRUE)
   expect_match(text$chance$headline, "differ by more than chance usually gives (p < 0.001)", fixed = TRUE)
@@ -81,7 +81,7 @@ test_that("compute_seasonality_analysis() finds no difference where every day ge
   analysis <- compute_seasonality_analysis(with_returns(c(100, 50, 0, -50, -25)[(1:35 - 1) %% 5 + 1]), "day")
   expect_equal(analysis$groups$mean_pct, rep(15, 7))
   expect_equal(analysis$p_value, 1)
-  expect_match(seasonality_text(analysis)$chance$headline, "could well be chance (p = 1)", fixed = TRUE)
+  expect_match(generate_seasonality_text(analysis)$chance$headline, "could well be chance (p = 1)", fixed = TRUE)
   # returns that are all the same do not break the test
   expect_equal(compute_seasonality_analysis(daily(rep(100, 20)), "day")$p_value, 1)
 })
@@ -92,7 +92,7 @@ test_that("compute_seasonality_analysis() needs a complete period, and says when
   analysis <- compute_seasonality_analysis(daily(seq(100, by = 1, length.out = 60)), "month")
   expect_equal(nrow(analysis$groups), 1)
   expect_true(is.na(analysis$p_value))
-  text <- seasonality_text(analysis)
+  text <- generate_seasonality_text(analysis)
   expect_match(text$groups$headline, "Only February so far", fixed = TRUE)
   expect_equal(text$chance$headline, "Too few months to test")
 })
@@ -101,7 +101,7 @@ test_that("the best and the worst leave out groups with few returns, such as wee
   analysis <- compute_seasonality_analysis(garch_history(2000, seed = 2), "week")
   expect_true("53" %in% analysis$groups$group)
   analysis$groups$mean_pct[analysis$groups$group == "53"] <- 1000
-  text <- seasonality_text(analysis)$groups
+  text <- generate_seasonality_text(analysis)$groups
   expect_no_match(text$headline, "week 53")
   expect_match(text$points, "Left out of the best and the worst, with fewer than half the returns of the others: week 53", fixed = TRUE, all = FALSE)
 })
@@ -144,7 +144,7 @@ test_that("the calendar effects of days compare the days of the effect with the 
   }
   turn <- compute_seasonality_analysis(long, "turn")
   expect_equal(turn$groups$returns[1], sum(as.POSIXlt(days$start)$mday <= 3 | as.POSIXlt(days$start + 1)$mday == 1))
-  text <- seasonality_text(turn)
+  text <- generate_seasonality_text(turn)
   expect_match(text$groups$headline, "^Turn of the month: mean [+−-][0-9.]+% a day; rest of the month: ")
   expect_match(text$groups$points, "last day of a month and the first 3 of the next", fixed = TRUE, all = FALSE)
   expect_match(text$chance$points, "The effect got its name in the stock market", fixed = TRUE, all = FALSE)
@@ -161,6 +161,6 @@ test_that("Sell in May compares the halves of the year", {
   expect_true(all(returns$start[-1] == returns$end[-nrow(returns)] + 1))
   close_on <- function(day) long$close[long$timestamp == day]
   expect_equal(returns$return_pct[1], (close_on(as.Date("2022-10-31")) / close_on(as.Date("2022-04-30")) - 1) * 100)
-  text <- seasonality_text(compute_seasonality_analysis(long, "half"))
+  text <- generate_seasonality_text(compute_seasonality_analysis(long, "half"))
   expect_match(text$groups$headline, "a half-year; November to April:", fixed = TRUE)
 })

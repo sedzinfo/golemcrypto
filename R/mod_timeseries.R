@@ -45,7 +45,7 @@ mod_timeseries_ui <- function(id, coins) {
   return(result)
 }
 ##########################################################################################
-# TIMESERIES TAB: SERVER
+# RUN THE TIMESERIES TAB
 ##########################################################################################
 #' @title Run the Timeseries tab
 #' @description Downloads the full price history of the selected coin, renders its
@@ -59,6 +59,7 @@ mod_timeseries_ui <- function(id, coins) {
 #' @param dark_mode reactive returning `"light"` or `"dark"`, the mode of the app
 #' @return reactive returning the price history of the selected coin, from [get_history()],
 #'   which the Returns calendar reuses
+#' @importFrom plotly renderPlotly
 #' @keywords internal
 #' @examplesIf interactive()
 #' # the module on a page of its own, without the styles of the app;
@@ -95,7 +96,7 @@ mod_timeseries_server <- function(id, coins, dark_mode) {
       )
     })
 
-    output$csv <- csv_download(
+    output$csv <- generate_csv_download(
       data = reactive({
         req(history())
         columns <- intersect(c("name_symbol", "open", "high", "low", "close", "volume", "market_cap"), names(history()))

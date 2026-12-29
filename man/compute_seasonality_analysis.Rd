@@ -68,5 +68,5 @@ history <- data.frame(
 analysis <- compute_seasonality_analysis(history = history, period = "month")
 analysis$groups
 analysis$p_value
-seasonality_text(analysis = analysis)
+generate_seasonality_text(analysis = analysis)
 }

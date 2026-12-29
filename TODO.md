@@ -4,20 +4,10 @@
 
 - **Rebuild** the site (`docs/`), `golemcrypto.pdf` and the tarball with `generate_package.R`, and
   `manifest.json` with `r_manifest_update_all`: they still show the garch functions,
-  `compute_kupiec_test()` and `compute_volume_ratio()` as internal.
-- **Names without a verb, for you to decide**: they were not on the rename sheet of 2026-12-17.
-  A rename also changes the tests, `_pkgdown.yml`, the vignettes and the copies in
-  golemstockindices and golemmarkets.
-  - tables: `drawdown_table()`, `seasonality_table()`, `listings_table()`;
-  - page text: `drawdown_text()`, `seasonality_text()`, `volatility_text()`, `forecast_text()`,
-    `updated_text()` and the smaller helpers (`days_text()`, `money_text()`, `price_text()`,
-    `p_text()`, `how_often()`, `move_verdict()`, `volume_verdict()`, `volatility_level()`,
-    `group_label()`, `group_line()`). AGENTS.md may count them as page pieces named for what
-    they return. `csv_download()` returns a download handler;
-  - `long_date()` and `short_date()`: `format_long_date()` and `format_short_date()` would match
-    `format_number()`.
-  Kept on purpose: `fetch_listings()`, `download_history()`, `has_gaps()` and `keep_history()`
-  start with a verb that says what they do, and `with_seed()` follows the idiom of withr.
+  `compute_kupiec_test()` and `compute_volume_ratio()` as internal, and the old names of the
+  functions that now start with a verb, such as `volatility_text()`. The build leaves the pages
+  of the old names in `docs/reference/` (19, each as `.html` and `.md`): delete those that have
+  no page in `man/` any more.
 - **Examples that use the API**: the example of `get_listings()` runs without `try()` and uses one
   credit when `COINMARKETCAP_APIKEY` is set (R CMD check does not see the key). Wrap it in
   `if (interactive())` if you do not want that.

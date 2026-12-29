@@ -127,12 +127,12 @@ analysis <- compute_volatility_analysis(history = history)
 analysis$month$level
 analysis$recent$days
 analysis$forecast$days
-volatility_text(analysis = analysis)
+generate_volatility_text(analysis = analysis)
 # the volatility of the last week, and the move of the last day
 week <- compute_volatility_analysis(
   history = history,
   month_days = 7,
   recent_days = 1
 )
-volatility_text(analysis = week)$month$headline
+generate_volatility_text(analysis = week)$month$headline
 }

@@ -49,7 +49,7 @@ mod_volatility_ui <- function(id) {
   return(result)
 }
 ##########################################################################################
-# VOLATILITY TAB: SERVER
+# RUN THE VOLATILITY TAB
 ##########################################################################################
 #' @title Run the Volatility tab
 #' @description Analyzes the price history of the coin selected in the Timeseries tab with
@@ -62,6 +62,8 @@ mod_volatility_ui <- function(id) {
 #'   [mod_timeseries_server()]
 #' @param dark_mode reactive returning `"light"` or `"dark"`, the mode of the app
 #' @return none; called for its side effect of registering the module server
+#' @importFrom bslib layout_columns breakpoints
+#' @importFrom plotly renderPlotly
 #' @keywords internal
 #' @examplesIf interactive()
 #' # the module on a page of its own, without the styles of the app
@@ -92,7 +94,7 @@ mod_volatility_server <- function(id, history, dark_mode) {
     })
 
     output$summary <- renderUI({
-      text <- volatility_text(analysis = analysis())
+      text <- generate_volatility_text(analysis = analysis())
       bslib::layout_columns(
         col_widths = bslib::breakpoints(sm = 12, lg = 6, xl = 4),
         class = "mt-2",
@@ -104,7 +106,7 @@ mod_volatility_server <- function(id, history, dark_mode) {
 
     output$plot <- plotly::renderPlotly(plot_volatility(analysis = analysis(), mode = dark_mode()))
 
-    output$csv <- csv_download(
+    output$csv <- generate_csv_download(
       data = reactive(compute_volatility_daily(analysis = analysis())),
       stem = reactive(paste0(generate_file_stem(label = analysis()$coin), "-volatility"))
     )

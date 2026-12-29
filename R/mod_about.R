@@ -1,5 +1,5 @@
 ##########################################################################################
-# TEXT OF THE ABOUT TAB
+# READ THE TEXT OF THE ABOUT TAB
 ##########################################################################################
 #' @title Read the text of the About tab
 #' @description Reads `inst/app/about.md` and fills in how often the data are downloaded
@@ -8,8 +8,8 @@
 #' @return Markdown text, as one string
 #' @keywords internal
 #' @examples
-#' cat(substr(golemcrypto:::about_text(), 1, 300))
-about_text <- function() {
+#' cat(substr(golemcrypto:::get_about_text(), 1, 300))
+get_about_text <- function() {
   text <- paste(readLines(app_sys("app/about.md"), encoding = "UTF-8"), collapse = "\n")
   values <- c(refresh_minutes = refresh_minutes, history_minutes = history_minutes, coins_hours = coins_minutes / 60)
   for (name in names(values)) {
@@ -18,20 +18,21 @@ about_text <- function() {
   return(text)
 }
 ##########################################################################################
-# ABOUT TAB: UI
+# BUILD THE ABOUT TAB
 ##########################################################################################
 #' @title Build the About tab
 #' @description Builds what each tab shows and how its numbers are calculated, from
-#'   [about_text()], with an example of the linear and log axes of the Compare tab where
+#'   [get_about_text()], with an example of the linear and log axes of the Compare tab where
 #'   the text marks its place.
 #' @param id module namespace id, a string
 #' @return `div` of Shiny UI elements
+#' @importFrom plotly plotlyOutput
 #' @keywords internal
 #' @examples
 #' shiny::fluidPage(golemcrypto:::mod_about_ui(id = "about"))
 mod_about_ui <- function(id) {
   ns <- NS(id)
-  text <- strsplit(about_text(), "<!-- scales example -->", fixed = TRUE)[[1]]
+  text <- strsplit(get_about_text(), "<!-- scales example -->", fixed = TRUE)[[1]]
   result <- div(
     class = "about",
     markdown(text[1]),

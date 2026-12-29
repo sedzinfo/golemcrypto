@@ -73,7 +73,7 @@ test_that("the treemap shows n/a for a missing 24h change", {
 
 test_that("price changes are shaded with see-through colors that suit both modes", {
   expect_equal(generate_change_colors(c(0, 1), gain = TRUE), c("rgba(25,135,84,0.000)", "rgba(25,135,84,0.750)"))
-  styles <- as.character(listings_table(listings)$x$options$rowCallback)
+  styles <- as.character(generate_listings_table(listings)$x$options$rowCallback)
   expect_match(styles, "rgba(220,53,69,", fixed = TRUE)
   expect_match(styles, "rgba(25,135,84,", fixed = TRUE)
   expect_no_match(styles, "black")
@@ -81,8 +81,8 @@ test_that("price changes are shaded with see-through colors that suit both modes
   expect_equal(treemap$textfont$color, "#dee2e6")
 })
 
-test_that("listings_table() renames the columns shown in the table", {
-  table <- listings_table(listings)
+test_that("generate_listings_table() renames the columns shown in the table", {
+  table <- generate_listings_table(listings)
   expect_true(all(c("price", "change_24h", "market_cap") %in% names(table$x$data)))
 })
 
@@ -95,7 +95,7 @@ test_that("the seasonality chart and table have a bar and a row per group, in th
   expect_equal(built$layout$xaxis$type, "category")
   expect_equal(as.character(built$data[[1]]$x), as.character(analysis$groups$group))
   expect_equal(built$layout$shapes[[1]]$y0, 50)
-  table <- seasonality_table(analysis)$x$data
+  table <- generate_seasonality_table(analysis)$x$data
   expect_equal(names(table), c("Week of the year", "Returns", "Mean", "Median", "Up", "Best", "Worst"))
   expect_equal(table[[1]], seq_len(nrow(analysis$groups)))
 })

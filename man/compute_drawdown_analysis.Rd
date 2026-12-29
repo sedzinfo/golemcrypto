@@ -71,5 +71,5 @@ history <- data.frame(
 analysis <- compute_drawdown_analysis(history = history)
 analysis$now$drawdown_pct
 analysis$episodes
-drawdown_text(analysis = analysis)
+generate_drawdown_text(analysis = analysis)
 }
