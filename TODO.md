@@ -1,9 +1,15 @@
 # TODO
 
+## Live app
+
+- On 2026-12-30 Connect Cloud shows "Content Unavailable" (error 402) in place of all five apps
+  there, probably because the usage credits of the month are used up ([limits](https://docs.posit.co/connect-cloud/user/usage.html)).
+  When the app runs again, check that its chart titles are in the middle; if not, publish it again.
+
 ## Help pages
 
-- **Rebuild** the site (`docs/`), the tarball and `manifest.json` (`r_prepare_all` makes them all):
-  they are from before the chart titles went to the middle.
+- **Rebuild** the site (`docs/`) with `r_prepare_all golemcrypto -Only install,pkgdown`: its charts
+  are from before the titles went to the middle.
 - **Pages of old function names** in `docs/reference/`, such as `volatility_text.html`, which a build
   leaves there (19, each as `.html` and `.md`): delete those that have no page in `man/` any more.
   `compute_rolling_sd.html` is a redirect that each build makes: it stays.
