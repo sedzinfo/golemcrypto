@@ -54,14 +54,14 @@ text <- generate_volatility_text(analysis = analysis)
 text$month$headline
 #> [1] "Volatility of the last 30 days: high"
 writeLines(strwrap(paste("-", text$month$points), width = 70, exdent = 2))
-#> - 90.5% a year, against 44.5% in the year before and a median of
+#> - 90.4% a year, against 44.5% in the year before and a median of
 #>   55.8% for all 30-day periods since 2013: the 85th percentile.
 #> - Its variance is 4.1 times that of the year before, significant in
 #>   both tests: the whole month was rougher.
 #> - The largest day, 4 Dec (−14.03%), was 6.5 standard deviations of
 #>   the year before: rare, as days that large come about once every 4.2
 #>   years.
-#> - The return of the 30 days, −17.5%, is in the 13th percentile of all
+#> - The return of the 30 days, −19.9%, is in the 10th percentile of all
 #>   30-day periods: a weak month.
 ```
 
@@ -74,13 +74,13 @@ the forecast ranges of the next closes:
 ``` r
 analysis$forecast$days
 #>         date    sigma      low   low_50   median  high_50     high
-#> 1 2026-12-29 3.705979 45781.96 48200.62 48985.17 49782.48 52412.49
-#> 2 2026-12-30 3.726318 44524.49 47784.95 48997.58 50244.57 53967.97
-#> 3 2026-12-31 3.746423 43541.51 47470.60 49010.41 50596.43 55128.51
-#> 4 2027-01-01 3.766299 42790.38 47234.94 49036.11 50921.97 56232.43
-#> 5 2027-01-02 3.785950 42008.43 47031.35 49074.29 51187.56 57181.20
-#> 6 2027-01-03 3.805380 41444.31 46827.81 49085.44 51441.06 58050.64
-#> 7 2027-01-04 3.824593 40855.36 46660.59 49091.48 51667.62 58972.52
+#> 1 2026-12-30 3.592484 45006.09 47308.10 48053.46 48810.56 51307.17
+#> 2 2026-12-31 3.613610 43829.96 46916.67 48062.09 49243.62 52800.15
+#> 3 2027-01-01 3.634461 42818.32 46632.59 48076.87 49568.30 53975.13
+#> 4 2027-01-02 3.655043 42148.07 46405.96 48113.57 49864.30 55070.87
+#> 5 2027-01-03 3.675361 41419.40 46204.84 48126.88 50142.29 55858.70
+#> 6 2027-01-04 3.695420 40811.19 46034.01 48123.98 50388.71 56700.96
+#> 7 2027-01-05 3.715227 40273.50 45872.16 48147.12 50590.57 57594.18
 ```
 
 [`plot_volatility()`](https://sedzinfo.github.io/golemcrypto/reference/plot_volatility.md)
@@ -113,9 +113,9 @@ ask about the last week and the last day:
 ``` r
 week <- compute_volatility_analysis(history = btc, month_days = 7, recent_days = 1)
 generate_volatility_text(analysis = week)$month$headline
-#> [1] "Volatility of the last 7 days: elevated"
+#> [1] "Volatility of the last 7 days: normal"
 generate_volatility_text(analysis = week)$recent$headline
-#> [1] "Last day, 28 Dec: −0.6%, a normal fall"
+#> [1] "Last day, 29 Dec: −1.9%, a normal fall"
 ```
 
 [`plot_volatility()`](https://sedzinfo.github.io/golemcrypto/reference/plot_volatility.md)
@@ -142,15 +142,15 @@ earlier falls of 20% or more with how long they took to recover:
 falls <- compute_drawdown_analysis(history = btc)
 now <- generate_drawdown_text(analysis = falls)$now
 now$headline
-#> [1] "Now: −60.8% from the all-time high, in its 4th deepest fall"
+#> [1] "Now: −61.5% from the all-time high, in its 4th deepest fall"
 writeLines(strwrap(paste("-", now$points), width = 70, exdent = 2))
-#> - The all-time high: $124,753 on 6 Oct 2025, 448 days ago. The lowest
+#> - The all-time high: $124,753 on 6 Oct 2025, 449 days ago. The lowest
 #>   close since: $43,018 on 5 Dec 2026, −65.5%.
-#> - Back to the high takes a rise of +154.8% from the last close of
-#>   $48,965.
+#> - Back to the high takes a rise of +159.7% from the last close of
+#>   $48,033.
 #> - Earlier falls as deep as −65.5% or deeper: 3. They got back to
 #>   their high 847 to 1,127 days (median 1,080) after the peak, and 469
-#>   to 721 days (median 716) after the trough. This fall has lasted 448
+#>   to 721 days (median 716) after the trough. This fall has lasted 449
 #>   days so far.
 ```
 
@@ -169,7 +169,7 @@ head(falls$episodes[, columns])
 #> 1 2013-12-04  2015-01-14 -84.52852    2017-01-04       1127   FALSE
 #> 2 2017-12-16  2018-12-15 -83.39901    2020-11-30       1080   FALSE
 #> 3 2021-11-08  2022-11-21 -76.63456    2024-03-04        847   FALSE
-#> 4 2025-10-06  2026-12-05 -65.51706          <NA>        448    TRUE
+#> 4 2025-10-06  2026-12-05 -65.51706          <NA>        449    TRUE
 #> 5 2021-04-13  2021-07-20 -53.06185    2021-10-19        189   FALSE
 #> 6 2013-04-29  2013-07-05 -52.65601    2013-10-15        169   FALSE
 ```
@@ -265,7 +265,7 @@ turn <- compute_seasonality_analysis(history = btc, period = "turn")
 generate_seasonality_text(analysis = turn)$groups$headline
 #> [1] "Turn of the month: mean +0.26% a day; rest of the month: +0.18%"
 generate_seasonality_text(analysis = turn)$chance$headline
-#> [1] "The differences between the turn of the month and the rest of the month could well be chance (p = 0.18)"
+#> [1] "The differences between the turn of the month and the rest of the month could well be chance (p = 0.17)"
 ```
 
 ## Dark mode and saving

@@ -31,10 +31,10 @@ by `problem`, or `NULL` when there is no `time`
 
 ``` r
 golemcrypto:::generate_updated_text(time = Sys.time())
-#> [1] "Data: CoinMarketCap, updated 18:39"
+#> [1] "Data: CoinMarketCap, updated 10:15"
 golemcrypto:::generate_updated_text(
   time = Sys.time(),
   problem = "The market data cannot be downloaded right now."
 )
-#> [1] "Data: CoinMarketCap, updated 18:39. The market data cannot be downloaded right now."
+#> [1] "Data: CoinMarketCap, updated 10:15. The market data cannot be downloaded right now."
 ```

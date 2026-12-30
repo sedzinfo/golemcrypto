@@ -3008,7 +3008,7 @@
       "checksum": "51c68e8b81eb22adcbc380bb8dee01ef"
     },
     "inst/app/www/styles.css": {
-      "checksum": "fa07d819daa9a2c470ec66e6ee64576a"
+      "checksum": "64cc641ab335624ad480ae651c2c361c"
     },
     "inst/js/fit_y_axes.js": {
       "checksum": "16c7b01e6fe39a305f7703e47a8ee8c2"
@@ -3038,10 +3038,10 @@
       "checksum": "c51f9f4eafb1810f8513339ae1e4910e"
     },
     "R/fct_plots.R": {
-      "checksum": "cc99a342db70b4453c04bfe177e9dea8"
+      "checksum": "dffa1f11c232ae2609c986adeb6c4b9c"
     },
     "R/fct_seasonality.R": {
-      "checksum": "83f323c224306e10b8e71167c12eeb96"
+      "checksum": "020297460c4dade0740b32d53ce1d09e"
     },
     "R/fct_volatility.R": {
       "checksum": "7354e61c9cad4c1ee35e766b23902404"
@@ -3083,10 +3083,10 @@
       "checksum": "75f4a33fb5451a6770219c39b68e50dd"
     },
     "R/utils_helpers.R": {
-      "checksum": "d7f860ac1855203c5345819a40dfec10"
+      "checksum": "222ab8285ffab02894b9ad039bb4fcf8"
     },
     "TODO.md": {
-      "checksum": "c0d826fd96696c0cfc0097d1fd5fec3e"
+      "checksum": "f72b8388f442f8c4a556fb9f45e77380"
     }
   },
   "users": null

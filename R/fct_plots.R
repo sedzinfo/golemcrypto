@@ -207,15 +207,12 @@ plot_timeseries <- function(history, mode = "light", averages = c(50, 200), show
   }
   result <- chart %>%
     plotly::layout(
-      # three rows above the chart, at distances in pixels, so that they fit a phone and stay apart
-      # at any height of the chart: plotly's toolbar, which a phone always shows, the title with the
-      # Linear and Log buttons at its right, and the range buttons
-      title = list(
-        text = unique(history$name), x = 0.01, xanchor = "left",
-        y = 1, yanchor = "top", yref = "container", pad = list(t = 45)
-      ),
+      # four rows above the chart, at distances in pixels, so that they fit a phone and stay apart
+      # at any height of the chart: plotly's toolbar, which a phone always shows, the title, the
+      # Linear and Log buttons, and the range buttons
+      title = generate_chart_title(text = unique(history$name)),
       # the legend makes its own room under the slider
-      margin = list(t = 94, b = 0),
+      margin = list(t = 112, b = 0),
       legend = list(orientation = "h", x = 0.5, xanchor = "center", y = 0, yanchor = "bottom", yref = "container"),
       updatemenus = list(list(
         type = "buttons",
@@ -294,11 +291,7 @@ plot_compare <- function(prices, mode = "light", base = NULL) {
       # three rows above the chart, at distances in pixels, so that they fit a phone and stay apart
       # at any height of the chart: plotly's toolbar, which a phone always shows, the title, with a
       # second line when there is a base, and the buttons
-      title = list(
-        text = title, x = 0.01, xanchor = "left",
-        # plotly draws a title of several lines 12 pixels higher
-        y = 1, yanchor = "top", yref = "container", pad = list(t = if (is.null(base)) 32 else 44)
-      ),
+      title = generate_chart_title(text = title),
       margin = list(t = if (is.null(base)) 90 else 110),
       legend = list(orientation = "h", x = 0.5, xanchor = "center", y = 0, yanchor = "bottom", yref = "container"),
       # the day in full on hover: with years in view plotly shows only the month
@@ -439,7 +432,10 @@ plot_treemap <- function(listings, mode = "light") {
     textfont = list(color = generate_text_color(mode = mode)),
     hovertemplate = "%{label}<br>Market cap: $%{value:,.0f}<br>24h: %{text}<extra></extra>"
   ) %>%
-    plotly::layout(title = "Top 100 by market cap, colored by 24h change") %>%
+    plotly::layout(
+      title = generate_chart_title(text = "Top 100 by market cap, colored by 24h change"),
+      margin = list(t = 60)
+    ) %>%
     plot_theme(mode = mode)
   return(result)
 }
@@ -480,7 +476,8 @@ plot_returns_calendar <- function(calendar, label = NULL, mode = "light") {
     hovertemplate = "%{x} %{y}<br>%{z:.2f}%<extra></extra>"
   ) %>%
     plotly::layout(
-      title = paste(c("Monthly returns", label), collapse = ": "),
+      title = generate_chart_title(text = paste(c("Monthly returns", label), collapse = ": ")),
+      margin = list(t = 60),
       # the grid would show through the faint and the empty months
       xaxis = list(title = "", showgrid = FALSE),
       yaxis = list(title = "", type = "category", showgrid = FALSE)
@@ -550,9 +547,9 @@ plot_volatility <- function(analysis, mode = "light", days = 90, context_days = 
   }
   # the day in full on hover: with years in view plotly shows only the month
   upper <- plotly::layout(upper, yaxis = list(title = "% a year", ticksuffix = "%"), xaxis = list(title = "", hoverformat = "%Y-%m-%d"))
-  title <- paste0(analysis$coin, ": volatility")
+  title <- generate_chart_title(text = paste0(analysis$coin, ": volatility"))
   if (is.null(analysis$garch)) {
-    result <- plotly::layout(upper, title = list(text = title, x = 0.01, xanchor = "left"), legend = list(orientation = "h", x = 0.5, xanchor = "center")) %>%
+    result <- plotly::layout(upper, title = title, margin = list(t = 60), legend = list(orientation = "h", x = 0.5, xanchor = "center")) %>%
       plot_theme(mode = mode) %>%
       compact_traces()
     return(result)
@@ -577,10 +574,10 @@ plot_volatility <- function(analysis, mode = "light", days = 90, context_days = 
   ahead <- plot_forecast(analysis = analysis, mode = mode, context_days = context_days)
   result <- plotly::subplot(upper, lower, ahead, nrows = 3, heights = c(0.38, 0.31, 0.31), titleY = TRUE, margin = 0.05) %>%
     plotly::layout(
-      title = list(text = title, x = 0.01, xanchor = "left"),
+      title = title,
       # below the dates of the lower panel, which plotly would otherwise draw it over
       legend = list(orientation = "h", x = 0.5, xanchor = "center", y = 0, yanchor = "bottom", yref = "container"),
-      margin = list(b = 90),
+      margin = list(t = 60, b = 90),
       bargap = 0.2
     ) %>%
     plot_theme(mode = mode) %>%
@@ -769,9 +766,9 @@ plot_drawdowns <- function(analysis, mode = "light") {
   chart$x$layout$shapes <- shapes
   result <- chart %>%
     plotly::layout(
-      title = list(text = paste0(analysis$coin, ": falls from the all-time high"), x = 0.01, xanchor = "left"),
+      title = generate_chart_title(text = paste0(analysis$coin, ": falls from the all-time high")),
       legend = list(orientation = "h", x = 0.5, xanchor = "center", y = 0, yanchor = "bottom", yref = "container"),
-      margin = list(b = 60),
+      margin = list(t = 60, b = 60),
       # the day in full on hover: with years in view plotly shows only the month
       xaxis = list(title = "", hoverformat = "%Y-%m-%d")
     ) %>%
@@ -931,9 +928,9 @@ plot_seasonality <- function(analysis, mode = "light") {
   ))
   result <- chart %>%
     plotly::layout(
-      title = list(text = paste0(analysis$coin, ": ", words$title), x = 0.01, xanchor = "left"),
+      title = generate_chart_title(text = paste0(analysis$coin, ": ", words$title)),
       legend = list(orientation = "h", x = 0.5, xanchor = "center", y = 0, yanchor = "bottom", yref = "container"),
-      margin = list(b = 60),
+      margin = list(t = 60, b = 60),
       xaxis = list(title = "", type = "category", categoryorder = "array", categoryarray = x)
     ) %>%
     plot_theme(mode = mode)

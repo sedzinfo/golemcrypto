@@ -146,6 +146,28 @@ generate_button_colors <- function(mode) {
   return(result)
 }
 ##########################################################################################
+# GENERATE THE TITLE OF A CHART
+##########################################################################################
+#' @title Generate the title of a chart
+#' @description Generates the title of a plotly chart, in the middle of the chart and under
+#' plotly's toolbar.
+#' @details Phones and tablets always show the toolbar, so the title has a row of its own under
+#' it. The distance to the top is in pixels, so the titles of all the charts are at the same
+#' height. A chart needs a top margin of 60 pixels for a title of one line, and of 20 more for
+#' each further line.
+#' @param text text of the title, in which `<br>` starts a new line
+#' @return list for the `title` of [plotly::layout()]
+#' @noRd
+#' @examples
+#' golemcrypto:::generate_chart_title(text = "Bitcoin (BTC): volatility")
+generate_chart_title <- function(text) {
+  # plotly draws a title of several lines 12 pixels higher
+  top <- if (any(grepl("<br>", text, fixed = TRUE))) 44 else 32
+  # plotly puts a title without an x in the middle
+  result <- list(text = text, y = 1, yanchor = "top", yref = "container", pad = list(t = top))
+  return(result)
+}
+##########################################################################################
 # STOP WHEN A PRICE HISTORY HOLDS MORE THAN ONE COIN
 ##########################################################################################
 #' @title Stop when a price history holds more than one coin

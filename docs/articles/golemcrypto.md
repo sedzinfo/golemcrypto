@@ -53,12 +53,12 @@ year ago by default. CoinMarketCap’s data starts on 29 April 2013:
 btc <- get_history(labels = "Bitcoin (BTC)", start_date = as.Date("2013-04-29"))
 tail(btc[, c("timestamp", "open", "high", "low", "close", "volume")])
 #>       timestamp     open     high      low    close      volume
-#> 4987 2026-12-23 47983.52 48069.12 46096.20 46998.79 22898838403
 #> 4988 2026-12-24 46998.79 49911.22 46879.44 49187.50 33588266492
 #> 4989 2026-12-25 49187.50 50651.16 49085.50 49856.13 26154965306
 #> 4990 2026-12-26 49856.13 50077.01 48647.76 49297.64 15459813232
 #> 4991 2026-12-27 49297.64 50279.95 48911.81 49236.99 16169151815
 #> 4992 2026-12-28 49236.99 49387.65 47681.77 48965.03 20503881754
+#> 4993 2026-12-29 48965.03 49233.66 47689.91 48033.08 19065091317
 ```
 
 Each coin’s prices are kept on disk between R sessions. Later calls
@@ -132,9 +132,9 @@ indicators <- data.frame(
 )
 tail(indicators, 3)
 #>            date    close   middle    upper    lower      rsi
-#> 4990 2026-12-26 49297.64 47013.60 50516.11 43511.09 47.72720
 #> 4991 2026-12-27 49236.99 47105.28 50737.39 43473.17 47.56641
 #> 4992 2026-12-28 48965.03 47188.65 50910.05 43467.26 46.80508
+#> 4993 2026-12-29 48033.08 47069.30 50511.09 43627.51 44.19458
 ```
 
 ## Compare coins
@@ -152,12 +152,12 @@ history <- get_history(labels = c("Bitcoin (BTC)", "Ethereum (ETH)", "Solana (SO
 prices <- compute_normalized_prices(history = history)
 tail(prices[, c("name_symbol", "timestamp", "close", "index")])
 #>       name_symbol  timestamp    close    index
-#> 1090 Solana (SOL) 2026-12-23 59.14508 48.03652
-#> 1091 Solana (SOL) 2026-12-24 61.25763 49.75230
-#> 1092 Solana (SOL) 2026-12-25 61.36127 49.83647
-#> 1093 Solana (SOL) 2026-12-26 59.92849 48.67279
-#> 1094 Solana (SOL) 2026-12-27 59.74681 48.52524
-#> 1095 Solana (SOL) 2026-12-28 60.01306 48.74148
+#> 1090 Solana (SOL) 2026-12-24 61.25763 49.03304
+#> 1091 Solana (SOL) 2026-12-25 61.36127 49.11600
+#> 1092 Solana (SOL) 2026-12-26 59.92849 47.96914
+#> 1093 Solana (SOL) 2026-12-27 59.74681 47.82373
+#> 1094 Solana (SOL) 2026-12-28 60.01306 48.03684
+#> 1095 Solana (SOL) 2026-12-29 59.27905 47.44931
 plot_compare(prices = prices)
 ```
 
@@ -197,7 +197,7 @@ tail(returns, 3)
 #>         Jan    Feb   Mar    Apr   May    Jun  Jul   Aug  Sep   Oct    Nov    Dec
 #> 2024   0.75  43.72 16.56 -15.00 11.30  -7.13 3.10 -8.74 7.39 10.87  37.36  -3.13
 #> 2025   9.61 -17.61 -2.16  14.12 11.07   2.39 8.05 -6.50 5.38 -3.95 -17.49  -3.19
-#> 2026 -10.16 -14.79  1.85  11.83 -3.57 -20.41 7.27 25.05 6.37 -7.32 -23.12 -17.76
+#> 2026 -10.16 -14.79  1.85  11.83 -3.57 -20.41 7.27 25.05 6.37 -7.32 -23.12 -19.32
 plot_returns_calendar(calendar = returns, label = "Bitcoin (BTC)")
 ```
 

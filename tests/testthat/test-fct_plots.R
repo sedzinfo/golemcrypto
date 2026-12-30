@@ -190,8 +190,39 @@ test_that("the title, the buttons and the legend stay apart on a phone, at any h
   expect_equal(unlist(tools), c("select2d", "lasso2d"))
   # the Linear and Log buttons are above the range buttons, whose labels are short
   expect_gt(timeseries$updatemenus[[1]]$pad$b, 20)
+  # the title is above the Linear and Log buttons, which are 33 pixels high: in the middle of their
+  # row, a long name would run under them on a phone
+  buttons_top <- timeseries$margin$t - timeseries$updatemenus[[1]]$pad$b - 33
+  expect_gt(buttons_top, timeseries$title$pad$t + 17)
   labels <- vapply(range_buttons, function(button) if (is.null(button$label)) button$step else button$label, "")
   expect_equal(labels, c("1y", "YTD", "6m", "3m", "1m", "7d", "all"))
   # a line under the title has a height of its own
   expect_gt(with_note$margin$t, compare$margin$t)
+})
+
+test_that("every chart has its title in the middle, between plotly's toolbar and the chart", {
+  alpha <- history[history$name_symbol == "Alpha (A)", ]
+  long <- garch_history(400)
+  volatility <- compute_volatility_analysis(long)
+  charts <- list(
+    timeseries = plot_timeseries(alpha),
+    compare = plot_compare(compute_normalized_prices(history)),
+    treemap = plot_treemap(listings),
+    calendar = plot_returns_calendar(compute_monthly_returns(alpha)),
+    seasonality = plot_seasonality(compute_seasonality_analysis(long, "month")),
+    volatility = plot_volatility(volatility),
+    volatility_without_garch = plot_volatility(replace(volatility, "garch", list(NULL))),
+    drawdowns = plot_drawdowns(compute_drawdown_analysis(long))
+  )
+  for (chart in names(charts)) {
+    layout <- plotly::plotly_build(charts[[chart]])$x$layout
+    expect_true(nzchar(layout$title$text), label = chart)
+    # plotly puts a title without an x in the middle
+    expect_false(any(c("x", "xanchor") %in% names(layout$title)), label = chart)
+    # under the toolbar, 26 pixels high, which a phone always shows, and above the chart: a title of
+    # one line ends 17 pixels lower
+    expect_equal(layout$title[c("y", "yanchor", "yref")], list(y = 1, yanchor = "top", yref = "container"), label = chart)
+    expect_gt(layout$title$pad$t, 26, label = chart)
+    expect_gt(layout$margin$t, layout$title$pad$t + 17, label = chart)
+  }
 })

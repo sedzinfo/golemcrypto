@@ -45,10 +45,10 @@ use your API credits.
 library(golemcrypto)
 listings <- get_listings()
 listings$time
-#> [1] "2026-12-29 18:40:20 EET"
+#> [1] "2026-12-30 10:16:36 EET"
 head(listings$data$name_symbol, 10)
-#>  [1] "Bitcoin (BTC)"      "Ethereum (ETH)"     "Tether USDt (USDT)" "USDC (USDC)"        "BNB (BNB)"          "XRP (XRP)"          "Solana (SOL)"       "TRON (TRX)"         "Hyperliquid (HYPE)"
-#> [10] "Zcash (ZEC)"
+#>  [1] "Bitcoin (BTC)"      "Ethereum (ETH)"     "Tether USDt (USDT)" "USDC (USDC)"        "BNB (BNB)"          "XRP (XRP)"          "Solana (SOL)"       "TRON (TRX)"         "Zcash (ZEC)"       
+#> [10] "Hyperliquid (HYPE)"
 names(listings$data)
 #>  [1] "name_symbol"                  "USD_price"                    "USD_volume_24h"               "USD_volume_change_24h"        "USD_percent_change_24h"       "USD_percent_change_7d"       
 #>  [7] "USD_percent_change_30d"       "USD_percent_change_60d"       "USD_percent_change_90d"       "USD_market_cap"               "USD_market_cap_dominance"     "USD_fully_diluted_market_cap"

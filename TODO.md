@@ -2,12 +2,11 @@
 
 ## Help pages
 
-- **Rebuild** the site (`docs/`), `golemcrypto.pdf` and the tarball with `generate_package.R`, and
-  `manifest.json` with `r_manifest_update_all`: they still show the garch functions,
-  `compute_kupiec_test()` and `compute_volume_ratio()` as internal, and the old names of the
-  functions that now start with a verb, such as `volatility_text()`. The build leaves the pages
-  of the old names in `docs/reference/` (19, each as `.html` and `.md`): delete those that have
-  no page in `man/` any more.
+- **Rebuild** the site (`docs/`), the tarball and `manifest.json` (`r_prepare_all` makes them all):
+  they are from before the chart titles went to the middle.
+- **Pages of old function names** in `docs/reference/`, such as `volatility_text.html`, which a build
+  leaves there (19, each as `.html` and `.md`): delete those that have no page in `man/` any more.
+  `compute_rolling_sd.html` is a redirect that each build makes: it stays.
 - **Examples that use the API**: the example of `get_listings()` runs without `try()` and uses one
   credit when `COINMARKETCAP_APIKEY` is set (R CMD check does not see the key). Wrap it in
   `if (interactive())` if you do not want that.
@@ -24,24 +23,25 @@
 
 A change to a chart also goes into its copies in golemstockindices and golemmarkets.
 
-- **Titles under plotly's toolbar, in the app**: phones and tablets always show the toolbar, and it
-  covers the titles of `plot_returns_calendar()`, `plot_seasonality()`, `plot_volatility()` and
-  `plot_drawdowns()`; only `plot_timeseries()` and `plot_compare()` keep a row free for it. Every
-  pkgdown site moves it above the chart on touch screens (`sedzinfo.github.io/pkgdown/sites.css`).
-  One rule for every app in `sedzinfo.github.io/shiny/apps.css`? golemstockindices' TODO.md asks
-  the same.
+- **Long titles on phones**: the titles of `plot_drawdowns()` and `plot_seasonality()` lose 10 to
+  26 px at each end for World Liberty Financial USD (USD1) and Artificial Superintelligence Alliance
+  (FET). The other 48 of 50 large coins fit from 360 px on. Break such a title after the name of the
+  coin, or leave it?
+- **Phones narrower than 352 px**, such as the outer screen of a folding phone: in
+  `plot_volatility()`, `plot_drawdowns()` and `plot_seasonality()` the last button of plotly's
+  toolbar goes to a second row, where a long title runs under it. Without the box and lasso tools,
+  which `plot_timeseries()` already leaves out, the toolbar fits one row.
 - **Icons of plotly's toolbar in the articles**: pkgdown's rule `.icon {float: right}`, made for its
   own icons, catches these too: each group stands in reverse order, with no gaps. This line in
   `sedzinfo.github.io/pkgdown/sites.css` puts them right on every site:
   `.js-plotly-plot .modebar-btn .icon {float: none;}`
-- **Long names in `plot_timeseries()`**: on a phone of 360 px the name of a coin has 208 px beside
-  the Linear and Log buttons, and runs under them when it is longer: 1,258 of the 7,619 coins,
-  none of them in the top 100. Cut those names, or leave them?
 - **Volume axis of `plot_timeseries()` in the app, on phones**: its labels (300B, 200B, 100B, 0) run
   into each other, as the panel is only 28 px high. `nticks = 3` leaves two of them, but on a
   laptop too, where all four fit.
 - **`plot_compare()`** with 9 or 10 coins, which the app allows, warns "n too large, allowed
   maximum for palette Set2 is 8". The colors are fine.
+- **Pictures of the README** (`man/figures/`: crypto1, 3, 6, 7, 8 and 9): the chart titles are still
+  at the left. Take them again.
 - **pkgdown/assets/card.png**, the picture that links to the site show: it has the app of before
   the Bollinger bands and the RSI (November 2026), with the old places of the buttons.
   `dev/card.R` of rexplainerdashboard draws such a card.
